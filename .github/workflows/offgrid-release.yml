@@ -189,7 +189,8 @@ jobs:
           "${fetch[@]}" -o "$dir/$name.zip" "https://nodejs.org/dist/v$version/$name.zip"
           "${fetch[@]}" -o "$dir/SHASUMS256.txt" "https://nodejs.org/dist/v$version/SHASUMS256.txt"
           (cd "$dir" && grep " $name.zip$" SHASUMS256.txt | sha256sum -c -)
-          dest="${XDG_CACHE_HOME:-$HOME/.cache}/tsdown/node/v$version/win-${{ matrix.arch }}"
+          # tsdown caches target Node binaries under %LOCALAPPDATA%\tsdown\Caches on Windows.
+          dest="$(cygpath -u "$LOCALAPPDATA")/tsdown/Caches/node/v$version/win-${{ matrix.arch }}"
           mkdir -p "$dest"
           unzip -p "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
 
