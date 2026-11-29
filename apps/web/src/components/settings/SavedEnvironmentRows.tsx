@@ -506,7 +506,7 @@ function CloudLinkSwitch({
   );
 }
 
-/** Tunnel meter, plus the upgrade prompt after the relay refuses a tunnel at the cap. */
+/** Tunnel meter, plus an alert after the relay refuses a tunnel at the cap. */
 function OffgridConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | null }) {
   const usage = useManagedTunnelUsage();
   const accountPage = useOffgridConnectAccountPage();
@@ -530,11 +530,7 @@ function OffgridConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: numb
         limit={usage.limit}
         action={
           // At the cap the alert below carries the same actions.
-          !openAccountPage || showLimitAlert ? null : usage.upgrade ? (
-            <InlineButton onClick={() => openAccountPage("t3-chat")}>
-              <T>Get more tunnels</T>
-            </InlineButton>
-          ) : usage.used >= usage.limit ? (
+          !openAccountPage || showLimitAlert ? null : usage.used >= usage.limit ? (
             <InlineButton onClick={() => openAccountPage("offgrid-connect")}>
               <T>Manage tunnels</T>
             </InlineButton>
@@ -549,8 +545,6 @@ function OffgridConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: numb
           {meter}
           {showLimitAlert ? (
             <TunnelLimitAlert
-              upgrade={usage.upgrade}
-              onLinkT3Chat={openAccountPage ? () => openAccountPage("t3-chat") : null}
               onManageTunnels={openAccountPage ? () => openAccountPage("offgrid-connect") : null}
             />
           ) : null}
@@ -733,10 +727,14 @@ function ConfiguredCloudLinkRow({
                     "Sign in to make this environment available to your other devices through Offgrid Connect.",
                   )
                 : linkRevoked
-                  ? gt("This environment was removed from Offgrid Connect. Turn it on to link it again.")
+                  ? gt(
+                      "This environment was removed from Offgrid Connect. Turn it on to link it again.",
+                    )
                   : managedTunnelActive
                     ? reachability?.status === "unreachable"
-                      ? gt("Offgrid Connect is on, but other devices cannot reach this environment.")
+                      ? gt(
+                          "Offgrid Connect is on, but other devices cannot reach this environment.",
+                        )
                       : reachability?.status === "reachable"
                         ? gt(
                             "This environment is available to your other devices through Offgrid Connect.",
@@ -788,7 +786,9 @@ function ConfiguredCloudLinkRow({
           description={
             signedOut
               ? gt("Sign in to send activity to mobile notifications and Live Activities.")
-              : gt("Send activity to mobile notifications and Live Activities without Offgrid Connect.")
+              : gt(
+                  "Send activity to mobile notifications and Live Activities without Offgrid Connect.",
+                )
           }
           managed={connectDenial}
           control={

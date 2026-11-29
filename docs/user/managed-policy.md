@@ -220,7 +220,7 @@ The limit decides which modes Offgrid asks the provider for. It is not a sandbox
 
 - `desktop`: as the desktop app's own server.
 - `local-browser`: as a server only browsers on this machine reach, such as `offgrid serve`.
-- `remote`: reachable from phones, other computers, and app.t3.codes over the network.
+- `remote`: reachable from phones, other computers, and browsers over the network.
 
 `remote` is the line that matters. A server reachable from the network also accepts browsers on
 this machine, and the two local kinds differ only in how Offgrid was started. On machines with the

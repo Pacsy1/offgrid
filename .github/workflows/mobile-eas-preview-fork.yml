@@ -335,7 +335,7 @@ jobs:
       NODE_OPTIONS: --max-old-space-size=8192
       MOBILE_VERSION_POLICY: fingerprint
       FINGERPRINT: ${{ needs.preview.outputs.fingerprint }}
-      # Phones only: emulators use the development client from the native-client cache.
+      # Phones only: emulators use the locally built development client.
       ORG_GRADLE_PROJECT_reactNativeArchitectures: armeabi-v7a,arm64-v8a
     steps:
       - name: Confirm the PR is still open

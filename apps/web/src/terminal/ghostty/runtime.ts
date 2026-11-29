@@ -214,8 +214,9 @@ export class GhosttyRuntime {
       throw new Error(`Unable to load the libghostty-vt PTY trampoline (${response.status})`);
     }
     const result = await WebAssembly.instantiate(await response.arrayBuffer(), {
+      // The vendored trampoline binary imports this exact name; rebuild it before renaming.
       env: {
-        offgrid_write_pty: (_terminal: number, userdata: number, pointer: number, length: number) => {
+        t3_write_pty: (_terminal: number, userdata: number, pointer: number, length: number) => {
           const writer = this.ptyWriters.get(userdata);
           if (!writer || length === 0) return;
           writer(textDecoder.decode(new Uint8Array(this.memory.buffer, pointer, length)));

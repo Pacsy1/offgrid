@@ -42,7 +42,7 @@ without expanding shell expressions.
 ## Where agents run
 
 Registry agents always run on the machine that hosts your Offgrid server. That stays true when you
-connect through `app.t3.codes`, Offgrid Connect, or a relay.
+connect through a hosted web app, Offgrid Connect, or a relay.
 
 Agents install under `tools/<agent-id>/<version>/` inside Offgrid home. Offgrid verifies SHA-256 when the Registry entry
 provides one; entries without a checksum retain the Registry's HTTPS distribution guarantee.

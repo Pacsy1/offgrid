@@ -127,9 +127,8 @@ an active link between your account and the host.
   that is already connected, or run `offgrid auth connect-device approve <code>` on
   the host. See [Approve new devices](./remote-access.md#approve-new-devices).
 - **Your account reached its tunnel limit.** Remove an environment you do not
-  use from your Offgrid account's Offgrid Connect page, or
-  [link a paid T3 Chat account](./remote-access.md#more-machines-with-t3-chat)
-  for a higher limit. Then restart Offgrid on the host.
+  use from your Offgrid account's Offgrid Connect page, then restart Offgrid on the
+  host.
 
 ## The clock is off
 
@@ -146,8 +145,8 @@ This app needs a newer Offgrid on the host. Update Offgrid on the host. See
 
 | Error                                                     | Fix                                                                                                                                                                                                  |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `environment_link_limit_exceeded` or managed tunnel limit | Remove an unused environment or link a paid T3 Chat account, then restart Offgrid on the host.                                                                                                       |
-| `auth_invalid` or `invalid_bearer`                        | Run `offgrid connect login`. If credentials were revoked, run `offgrid connect logout`, then `offgrid connect` again. Restart the server after signing in.                                                          |
+| `environment_link_limit_exceeded` or managed tunnel limit | Remove an unused environment, then restart Offgrid on the host.                                                                                                                                      |
+| `auth_invalid` or `invalid_bearer`                        | Run `offgrid connect login`. If credentials were revoked, run `offgrid connect logout`, then `offgrid connect` again. Restart the server after signing in.                                           |
 | Expired or invalid link proof                             | Check the host's date and time, update Offgrid, then restart it.                                                                                                                                     |
 | HTTP 403 without a recognized error                       | If the host requires approval for new devices, update Offgrid on this device and approve it. Otherwise check relay access, proxies, and firewall rules. Keep any Cloudflare Ray ID for a bug report. |
 | HTTP 408, 429, or 5xx                                     | Wait a few minutes. Offgrid retries temporary failures on its own.                                                                                                                                   |
@@ -161,7 +160,7 @@ If Offgrid on the host disappears when SSH closes, see
 ## Report a problem
 
 If none of this helps, open an issue on
-[GitHub](https://github.com/pingdotgg/t3code/issues). Include:
+[GitHub](https://github.com/Pacsy1/offgrid/issues). Include:
 
 - The text from **Copy diagnostics** in the environment's **Details**.
 - The output of `offgrid connect status` on the host.

@@ -46,7 +46,7 @@ jobs:
       EXPO_TOKEN: ${{ secrets.EXPO_PREVIEW_TOKEN }}
       FINGERPRINT: ${{ inputs.fingerprint }}
       BUILD_TAG: mobile-android-preview-build/${{ inputs.fingerprint }}
-      # Phones only: emulators use the development client from the native-client cache.
+      # Phones only: emulators use the locally built development client.
       ORG_GRADLE_PROJECT_reactNativeArchitectures: armeabi-v7a,arm64-v8a
     steps:
       - name: Checkout

@@ -111,7 +111,6 @@ const WHOLE_TEXT_NAMES = new Set([
 const PROPER_NOUNS = [
   "Offgrid",
   "Offgrid Connect",
-  "T3 Chat",
   "GitHub",
   "GitLab",
   "Bitbucket",

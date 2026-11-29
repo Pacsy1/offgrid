@@ -15,9 +15,9 @@ and the model you picked. Sent messages have a **Copy prompt link** button too.
 You can also write a link by hand:
 
 ```
-https://app.t3.codes/new?prompt=Rate%20my%20swearing
-https://app.t3.codes/new?prompt=Fix%20the%20build&repo=owner/name&provider=codex&model=gpt-5.5
-https://app.t3.codes/new?pr=owner/name/123&prompt=Fix%20the%20failing%20check
+offgrid://new?prompt=Rate%20my%20swearing
+offgrid://new?prompt=Fix%20the%20build&repo=owner/name&provider=codex&model=gpt-5.5
+offgrid://new?pr=owner/name/123&prompt=Fix%20the%20failing%20check
 ```
 
 | Parameter  | Meaning                                                                       |
@@ -32,9 +32,8 @@ Encode the prompt for a URL. In JavaScript, use `encodeURIComponent`.
 
 ## Open a link
 
-On app.t3.codes, the link first asks where to open it: the desktop or mobile app, this browser
-when it is connected to a machine, or the download page. Select **Remember my choice** to skip
-this step next time.
+An `offgrid://` link opens the installed desktop app. If you run your own hosted web app
+(`OFFGRID_HOSTED_APP_URL`), links use its address instead and first ask where to open them.
 
 - **No `repo`**: the draft opens without a project, on the machine you used last.
 - **`repo`**: the draft opens in your most recently used project for that repository. A fork
@@ -47,7 +46,7 @@ this step next time.
   worktree. Offgrid checks the code out only after you confirm, because the checkout runs your
   setup script on it.
 
-A thread link with a prompt, such as `https://app.t3.codes/<environment>/<thread>?prompt=…`,
+A thread link with a prompt, such as `offgrid://threads/<environment>/<thread>?prompt=…`,
 puts the prompt in that thread's composer. If you already typed a draft there, Offgrid asks
 before it replaces it.
 
@@ -57,8 +56,7 @@ malicious.
 
 ## Share a thread
 
-**Copy thread** copies a link such as `https://app.t3.codes/threads/<environment>/<thread>`. Paste
-it anywhere, such as Slack, a GitHub comment, or your notes. On a phone with Offgrid installed, it
-opens the thread in the app. Elsewhere, opening it asks where to open it, like a prompt link, then
-opens the thread. Only someone connected to the machine that runs the thread can see it. In Offgrid,
+**Copy thread** copies a link such as `offgrid://threads/<environment>/<thread>`. Paste
+it anywhere, such as Slack, a GitHub comment, or your notes. Opening it on a computer with Offgrid
+installed opens the thread in the app. Only someone connected to the machine that runs the thread can see it. In Offgrid,
 a thread link in a message opens the thread in the app.

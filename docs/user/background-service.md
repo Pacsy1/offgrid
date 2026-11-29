@@ -8,8 +8,8 @@ do not need to keep a terminal open.
 Install the `offgrid` CLI first ([Install Offgrid](./install.md#command-line)), then
 run these commands on the machine that will host Offgrid:
 
-| Task                                  | Command                |
-| ------------------------------------- | ---------------------- |
+| Task                                  | Command                     |
+| ------------------------------------- | --------------------------- |
 | Set up access from your other devices | `offgrid up`                |
 | See how your other devices reach it   | `offgrid status`            |
 | Install and start                     | `offgrid service install`   |
@@ -50,7 +50,7 @@ Offgrid Connect, or directly once you choose the local network in `offgrid up` (
 your local network and Tailscale addresses, so the desktop and mobile apps on
 the same network connect directly instead of through Offgrid Connect. It still does
 not answer on public addresses. Anyone on the same network can reach the port,
-so a pairing code is all that keeps them out. The hosted web app at app.t3.codes
+so a pairing code is all that keeps them out. A hosted web app
 stays on Offgrid Connect, because browsers block plain HTTP from an HTTPS page.
 
 A service installed before `OFFGRID_LAN` existed keeps listening on the local
@@ -148,8 +148,8 @@ that session open.
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `linger-unavailable`                    | Run `loginctl show-user "$(id -un)" --property=Linger` and check that systemd-logind is available.                             |
 | `user-manager-unavailable`              | Run `systemctl --user status` in a login session for the service user; check your distribution's systemd user-session support. |
-| `service-disabled` or `service-stopped` | Read the log and, on Linux, `systemctl --user status offgrid.service`, then use the repair command printed by Offgrid.          |
-| `restart-pending`                       | A newer version is installed but the service still runs the previous one. Run `offgrid service restart`.                            |
+| `service-disabled` or `service-stopped` | Read the log and, on Linux, `systemctl --user status offgrid.service`, then use the repair command printed by Offgrid.         |
+| `restart-pending`                       | A newer version is installed but the service still runs the previous one. Run `offgrid service restart`.                       |
 
 On macOS, check **System Settings → General → Login Items** if the service no
 longer starts at login. If agent work cannot access Desktop, Documents, or

@@ -25,7 +25,7 @@ Yes.
 
 ## How much does Offgrid cost?
 
-Nothing. There's no way to pay us to use Offgrid. You bring your own sub. The source code is free and open source (MIT). You still pay your provider like you already do. Offgrid Connect is free too, for now. Every account can connect up to 3 machines running Offgrid. Phones and browsers that connect to them do not count. Need more? Link a paid T3 Chat account. [More machines](#can-i-connect-more-than-3-machines-with-offgrid-connect) We don't want to charge for this, but if the bill gets unacceptable we may have to change course. If you hit limits or have issues, you can always fork the source code (under your own branding), self host, or use Tailscale. [Install](./install.md)
+Nothing. There's no way to pay us to use Offgrid. You bring your own sub. The source code is free and open source (MIT). You still pay your provider like you already do. Offgrid runs no hosted service, so there is nothing else to pay for. Remote access works over your local network or Tailscale, or through an Offgrid Connect relay you deploy yourself. [Install](./install.md)
 
 ## Can I fork or redistribute Offgrid?
 
@@ -33,7 +33,7 @@ Yes. Offgrid's source code is MIT licensed, so you can fork, modify, and redistr
 
 ## Can I connect more than 3 machines with Offgrid Connect?
 
-Yes. Link your T3 Chat account and Offgrid Connect raises your limit: up to 10 machines with T3 Chat Pro, or 100 with Premier. Open your account menu in Offgrid, go to **T3 Chat**, and select **Link T3 Chat**. Sign in to T3 Chat and approve. The free T3 Chat plan keeps the normal limit of 3. [More machines with T3 Chat](./remote-access.md#more-machines-with-t3-chat)
+Each Offgrid Connect account links up to 3 machines by default. Whoever runs the relay can raise an account's limit in the relay database. Pairing over your local network or Tailscale has no limit.
 
 ## Why is my Claude 5-hour limit draining so fast?
 

@@ -25,7 +25,6 @@ import {
   withIdleCompaction,
 } from "@offgrid/contracts";
 import * as Predicate from "effect/Predicate";
-import * as Schema from "effect/Schema";
 import { deepMerge } from "./Struct.ts";
 import { createModelSelection, readCustomModelEntries } from "./model.ts";
 import {

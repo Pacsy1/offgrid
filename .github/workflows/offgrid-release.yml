@@ -134,11 +134,64 @@ jobs:
           fi
           gh release upload "$TAG" "${files[@]}" --clobber
 
+      # electron-updater reads one manifest per platform. The two Windows builds and the two macOS
+      # builds write the same manifest name, so suffix them here and merge them in `update_feed`.
+      - name: Collect updater files
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p updater-out
+          for file in release-out/*.yml release-out/*.blockmap release-out/*.zip; do
+            [[ "$file" == */builder-debug.yml ]] && continue
+            cp "$file" updater-out/
+          done
+          if [[ "${{ matrix.platform }}" == "mac" && "${{ matrix.arch }}" != "arm64" ]]; then
+            for manifest in updater-out/*-mac.yml; do mv "$manifest" "${manifest%.yml}-${{ matrix.arch }}.yml"; done
+          fi
+          if [[ "${{ matrix.platform }}" == "win" ]]; then
+            for manifest in updater-out/*.yml; do mv "$manifest" "${manifest%.yml}-win-${{ matrix.arch }}.yml"; done
+          fi
+          manifests=(updater-out/*.yml)
+          if [ "${#manifests[@]}" -eq 0 ]; then
+            echo "::error::The build produced no updater manifest."
+            ls -la release-out
+            exit 1
+          fi
+          ls -la updater-out
+
+      - name: Upload updater files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: updater-${{ matrix.platform }}-${{ matrix.arch }}
+          path: updater-out/*
+          if-no-files-found: error
+          compression-level: 0
+
       # The CLI archive reuses the server bundle, web client and resource monitor the installer built.
       - name: Apply web client branding for the CLI archive
         if: matrix.cli
         shell: bash
         run: node scripts/apply-web-brand-assets.ts production apps/server/dist/client
+
+      # The bundler unpacks its Node download with tar, and Git Bash's tar cannot open C: paths, so
+      # place a checksum-verified node.exe where the bundler looks for it.
+      - name: Install target Node.js for the Windows CLI executable
+        if: matrix.cli && matrix.platform == 'win'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p 'require("./package.json").engines.node')"
+          name="node-v$version-win-${{ matrix.arch }}"
+          dir="$RUNNER_TEMP/node-download"
+          mkdir -p "$dir"
+          fetch=(curl -fsSL --retry 5 --retry-all-errors --connect-timeout 10 --speed-limit 102400 --speed-time 30)
+          "${fetch[@]}" -o "$dir/$name.zip" "https://nodejs.org/dist/v$version/$name.zip"
+          "${fetch[@]}" -o "$dir/SHASUMS256.txt" "https://nodejs.org/dist/v$version/SHASUMS256.txt"
+          (cd "$dir" && grep " $name.zip$" SHASUMS256.txt | sha256sum -c -)
+          dest="${XDG_CACHE_HOME:-$HOME/.cache}/tsdown/node/v$version/win-${{ matrix.arch }}"
+          mkdir -p "$dest"
+          unzip -p "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
 
       - name: Build CLI single-executable
         if: matrix.cli
@@ -206,6 +259,42 @@ jobs:
           sha256sum "${archives[@]}" > SHA256SUMS
           cat SHA256SUMS
           gh release upload "$TAG" SHA256SUMS --clobber
+
+  # Without these manifests installed apps never see a new release. Runs only when every build
+  # succeeded, so the feed never offers an update one architecture cannot install.
+  update_feed:
+    name: Update feed
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Setup dependencies
+        uses: ./.github/actions/setup-ci-deps
+
+      - name: Download updater files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: updater-*
+          path: updater-assets
+          merge-multiple: true
+
+      - name: Merge updater manifests
+        run: node scripts/merge-release-update-manifests.ts updater-assets
+
+      - name: Attach updater files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          ls -la updater-assets
+          gh release upload "$TAG" updater-assets/*.yml updater-assets/*.blockmap updater-assets/*.zip --clobber
 
   packages:
     name: Flatpak and AUR

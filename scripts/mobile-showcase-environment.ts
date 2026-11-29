@@ -107,7 +107,7 @@ export const SHOWCASE_PROJECTS = [
     id: "offgrid",
     title: "Offgrid",
     directory: "offgrid",
-    repositoryUrl: "https://github.com/pingdotgg/t3code.git",
+    repositoryUrl: "https://github.com/Pacsy1/offgrid.git",
     favicon: PROJECT_FAVICONS.offgrid,
   },
   {
@@ -291,7 +291,7 @@ async function seedOffgridWorkspace(workspaceRoot: string): Promise<void> {
   );
   await initializeRepository({
     workspaceRoot,
-    repositoryUrl: "https://github.com/pingdotgg/t3code.git",
+    repositoryUrl: "https://github.com/Pacsy1/offgrid.git",
     commitMessage: "Show connected environments",
   });
   await runGit(workspaceRoot, ["checkout", "-b", "feat/remote-command-center"]);

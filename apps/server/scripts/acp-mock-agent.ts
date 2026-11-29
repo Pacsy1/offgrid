@@ -52,7 +52,8 @@ const decodeElicitationSchema = Schema.decodeUnknownSync(
 );
 const elicitationResponseLogPath = process.env.OFFGRID_ACP_ELICITATION_RESPONSE_LOG_PATH;
 const grokKillTaskShape = process.env.OFFGRID_ACP_GROK_KILL_TASK_SHAPE;
-const emitGrokBackgroundTaskPoll = process.env.OFFGRID_ACP_GROK_BACKGROUND_TASK_COMPLETION === "poll";
+const emitGrokBackgroundTaskPoll =
+  process.env.OFFGRID_ACP_GROK_BACKGROUND_TASK_COMPLETION === "poll";
 const emitForeignSessionUpdates = process.env.OFFGRID_ACP_EMIT_FOREIGN_SESSION_UPDATES === "1";
 const omitInitializeModelState = process.env.OFFGRID_ACP_OMIT_INITIALIZE_MODEL_STATE === "1";
 const completeFirstPromptOnCancel = process.env.OFFGRID_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL === "1";
@@ -61,7 +62,8 @@ const hangPromptForever = process.env.OFFGRID_ACP_HANG_PROMPT_FOREVER === "1";
 const agentVersion = process.env.OFFGRID_ACP_AGENT_VERSION ?? "0.0.0";
 const geminiApiKey = process.env.GEMINI_API_KEY;
 const idleError = process.env.OFFGRID_ACP_IDLE_ERROR;
-const emitTrackedToolCallKindThenHang = process.env.OFFGRID_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG;
+const emitTrackedToolCallKindThenHang =
+  process.env.OFFGRID_ACP_EMIT_TRACKED_TOOL_CALL_KIND_THEN_HANG;
 const clientFsProbePath = process.env.OFFGRID_ACP_CLIENT_FS_PROBE_PATH;
 const clientFsProbeLogPath = process.env.OFFGRID_ACP_CLIENT_FS_PROBE_LOG_PATH;
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
@@ -1398,9 +1400,9 @@ const program = Effect.gen(function* () {
                 type: "search",
                 query: "offgrid",
                 sources: [
-                  { type: "url", url: "https://t3.codes" },
-                  { type: "url", url: "https://t3.codes" },
-                  { type: "url", url: "https://github.com/pingdotgg/t3code" },
+                  { type: "url", url: "https://github.com/Pacsy1/offgrid" },
+                  { type: "url", url: "https://github.com/Pacsy1/offgrid" },
+                  { type: "url", url: "https://github.com/Pacsy1/offgrid" },
                 ],
               },
               id: "grok-web-search",
@@ -1410,13 +1412,13 @@ const program = Effect.gen(function* () {
           {
             sessionUpdate: "tool_call_update",
             toolCallId: "grok-web-fetch",
-            title: "Fetch: https://t3.codes",
+            title: "Fetch: https://github.com/Pacsy1/offgrid",
             kind: "fetch",
             status: "completed",
-            rawInput: { variant: "WebFetch", url: "https://t3.codes" },
+            rawInput: { variant: "WebFetch", url: "https://github.com/Pacsy1/offgrid" },
             rawOutput: {
               type: "WebFetch",
-              Content: { url: "https://t3.codes", content: "Offgrid page" },
+              Content: { url: "https://github.com/Pacsy1/offgrid", content: "Offgrid page" },
             },
             content: [{ type: "content", content: { type: "text", text: "Offgrid page" } }],
           },
