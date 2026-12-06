@@ -46,7 +46,6 @@ function loadDiagram(source: string): Promise<Diagram> {
   return load;
 }
 
-const MONOSPACE = Platform.OS === "ios" ? "Menlo" : "monospace";
 // Pele measures labels with metrics close to Helvetica when no canvas is available.
 const DIAGRAM_FONT = Platform.OS === "ios" ? "Helvetica" : "sans-serif";
 
@@ -103,7 +102,11 @@ const EXPORT_LONGEST_SIDE = 3072;
 
 /** Named by content, so a theme change never shows a stale image cached under the same URI. */
 async function writeDiagramImage(xml: string, base64: string): Promise<string> {
-  const file = new File(Paths.cache, "offgrid-diagrams", `${(Hash.string(xml) >>> 0).toString(36)}.png`);
+  const file = new File(
+    Paths.cache,
+    "offgrid-diagrams",
+    `${(Hash.string(xml) >>> 0).toString(36)}.png`,
+  );
   file.create({ intermediates: true, overwrite: true });
   await file.write(base64, { encoding: "base64" });
   return file.uri;
@@ -143,8 +146,8 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
     diagram?.status !== "error"
       ? null
       : diagram.reason === "load"
-        ? gt("The diagram renderer failed to load.")
-        : (diagram.message ?? gt("The diagram could not be rendered."));
+        ? gt`The diagram renderer failed to load.`
+        : (diagram.message ?? gt`The diagram could not be rendered.`);
   const svg =
     diagram?.status === "ready"
       ? mermaidSvgForNative(diagram.svg, {
@@ -157,7 +160,7 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
           "--pele-border": themeColorWithAlpha(textStyle.color, 0.28),
           "--pele-accent": textStyle.linkColor,
           "--pele-font": DIAGRAM_FONT,
-          "--pele-font-mono": MONOSPACE,
+          "--pele-font-mono": textStyle.monoFontFamily,
         })
       : null;
   const exportXml =
@@ -210,14 +213,14 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
           {svg ? (
             <CodeBlockHeaderButton
               icon={showCode ? "flowchart" : "chevron.left.forwardslash.chevron.right"}
-              label={showCode ? gt("Show diagram") : gt("Show code")}
+              label={showCode ? gt`Show diagram` : gt`Show code`}
               textStyle={textStyle}
               onPress={() => setShowCode((value) => !value)}
             />
           ) : null}
           <CodeBlockHeaderButton
             icon="doc.on.doc"
-            label={gt("Copy code")}
+            label={gt`Copy code`}
             textStyle={textStyle}
             onPress={() => copyTextWithHaptic(code)}
           />
@@ -238,8 +241,8 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
           <View style={styles.diagramRow}>
             <Pressable
               accessibilityRole="imagebutton"
-              accessibilityLabel={gt("{name} diagram", { name: "Mermaid" })}
-              accessibilityHint={gt("Opens the diagram full screen")}
+              accessibilityLabel={gt`${{ name: "Mermaid" }} diagram`}
+              accessibilityHint={gt`Opens the diagram full screen`}
               onPress={() => {
                 if (expansion) return;
                 void Haptics.selectionAsync();
@@ -259,7 +262,7 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
             selectable
             style={{
               color: textStyle.codeColor,
-              fontFamily: MONOSPACE,
+              fontFamily: textStyle.monoFontFamily,
               fontSize: codeFontSize,
               lineHeight: codeFontSize * 1.45,
             }}
