@@ -28,7 +28,11 @@ describe("ExecutionEnvironmentDescriptor", () => {
         }).capabilities.serverInstallation,
       ).toEqual(installation);
     }
-    const spaced = { kind: "offgrid-launcher", launcher: "/opt/bin/offgrid ", baseDir: " /data/offgrid " };
+    const spaced = {
+      kind: "offgrid-launcher",
+      launcher: "/opt/bin/offgrid ",
+      baseDir: " /data/offgrid ",
+    };
     expect(
       decodeDescriptor({
         ...descriptor,
