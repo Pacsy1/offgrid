@@ -51,7 +51,7 @@ const buildTimeClerkCliOAuthClientId = readBuildTimeValue(
     ? undefined
     : __OFFGRID_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__,
 );
-export function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
+function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
   const runtimeConfig = Config.NonEmptyString("OFFGRID_RELAY_URL");
   return (fallback ? runtimeConfig.pipe(Config.withDefault(fallback)) : runtimeConfig).pipe(
     Config.mapEffect(validateRelayUrl),

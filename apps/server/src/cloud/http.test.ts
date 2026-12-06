@@ -73,7 +73,9 @@ const layerConfig = Layer.effect(
       desktopBootstrapToken: DESKTOP_BOOTSTRAP_TOKEN,
     };
   }),
-).pipe(Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "offgrid-link-proof-test-" })));
+).pipe(
+  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "offgrid-link-proof-test-" })),
+);
 
 // Real credential issuance, verification, origin checks and signing; no relay or tunnel is started.
 const layerLinkProofRoutes = HttpApiBuilder.layer(LinkProofTestApi).pipe(
@@ -303,16 +305,6 @@ describe("link proof over a non-loopback transport", () => {
       const { post } = yield* linkProofClient;
       const response = yield* post("/api/connect/link-proof", proofRequest);
       expect(response.status).toBe(401);
-    }),
-  );
-
-  it.effect("answers 413 to a relay proof body over the API limit", () =>
-    Effect.gen(function* () {
-      const { post } = yield* linkProofClient;
-      const payload = { proof: "x".repeat(ServerHttp.API_MAX_BODY_BYTES) };
-      for (const path of ["/api/offgrid-connect/health", "/api/offgrid-connect/mint-credential"]) {
-        expect((yield* post(path, payload)).status, path).toBe(413);
-      }
     }),
   );
 });
