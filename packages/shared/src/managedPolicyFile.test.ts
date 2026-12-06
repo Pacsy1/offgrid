@@ -59,6 +59,10 @@ const machine = (
           ChildProcessSpawner.makeHandle({
             pid: ChildProcessSpawner.ProcessId(1),
             exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(result.exitCode)),
+            exitStatus: Effect.succeed({
+              _tag: "Exited",
+              code: ChildProcessSpawner.ExitCode(result.exitCode),
+            }),
             isRunning: Effect.succeed(false),
             kill: () => Effect.void,
             unref: Effect.succeed(Effect.void),
@@ -279,7 +283,11 @@ describe("readManagedPolicy", () => {
             disabledGroups,
           ),
         ),
-        { schemaVersion: 1, organization: "Société 日本 ✓", limits: { browserCookieImport: false } },
+        {
+          schemaVersion: 1,
+          organization: "Société 日本 ✓",
+          limits: { browserCookieImport: false },
+        },
       );
       // With nothing else configured, that is no policy rather than one missing Organization.
       assert.isUndefined(
