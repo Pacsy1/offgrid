@@ -8,6 +8,7 @@ export const SETTINGS_PAGE_TARGETS = [
   "SettingsAppearance",
   "SettingsLanguage",
   "SettingsNavigation",
+  "SettingsThreadRows",
   "SettingsOrganization",
   "SettingsProjectOverview",
   "SettingsEnvironmentSourceControl",
@@ -27,4 +28,3 @@ export const SETTINGS_PAGE_TARGETS = [
 ] as const;
 
 export type SettingsPageTarget = (typeof SETTINGS_PAGE_TARGETS)[number];
-
