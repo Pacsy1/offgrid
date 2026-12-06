@@ -53,7 +53,9 @@ export function useNewTaskProjectDefaults(project: EnvironmentProject | null) {
   );
   const offgridProjectFileData = offgridProjectFileQuery.data as ProjectReadFileResult | null;
   const offgridProjectFile =
-    offgridProjectFileData === null || offgridProjectFileData.exists === false || offgridProjectFileData.truncated
+    offgridProjectFileData === null ||
+    offgridProjectFileData.exists === false ||
+    offgridProjectFileData.truncated
       ? null
       : parseOffgridProjectFile(offgridProjectFileData.contents);
   const projectSettings = resolveProjectSettings(
