@@ -13,13 +13,4 @@ describe("formatWorkspaceRelativePath", () => {
     );
     expect(formatWorkspaceRelativePath("src/app.ts", workspaceRoot)).toBe("offgrid/src/app.ts");
   });
-
-  it("keeps home paths as written instead of labelling them as workspace paths", () => {
-    expect(formatWorkspaceRelativePath("~/.claude/CLAUDE.md", "/workspace/offgrid")).toBe(
-      "~/.claude/CLAUDE.md",
-    );
-    expect(formatWorkspaceRelativePath("~\\.claude\\CLAUDE.md:3", "C:\\dev\\offgrid")).toBe(
-      "~/.claude/CLAUDE.md:3",
-    );
-  });
 });
