@@ -76,12 +76,15 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
   const [tunnelLimit, setTunnelLimit] = useState<number | null>(null);
 
   const reportUpdateFailure = (cause: unknown, reason?: string) => {
-    const message = thrownErrorMessage(cause, m) ?? m(msg("Could not update Offgrid Connect access."));
+    const message =
+      thrownErrorMessage(cause, m) ?? m(msg("Could not update Offgrid Connect access."));
     const traceId = findErrorTraceId(cause);
-    console.error("[offgrid-connect] Could not update Offgrid Connect", { message, traceId, cause });
-    setOperationError(
-      traceId ? m(msg("{message} Trace ID: {traceId}", { message, traceId })) : message,
-    );
+    console.error("[offgrid-connect] Could not update Offgrid Connect", {
+      message,
+      traceId,
+      cause,
+    });
+    setOperationError(traceId ? m(msg`${{ message }} Trace ID: ${{ traceId }}`) : message);
     toastManager.add(
       stackedThreadToast({
         type: "error",
@@ -170,7 +173,11 @@ export function useCloudLinkController(environmentId: EnvironmentId | null) {
           reportUpdateFailure(
             cause,
             relayKeptLink
-              ? m(msg("Disconnected here, but Offgrid Connect still lists it. Remove it in Account."))
+              ? m(
+                  msg(
+                    "Disconnected here, but Offgrid Connect still lists it. Remove it in Account.",
+                  ),
+                )
               : undefined,
           );
         }
