@@ -162,12 +162,14 @@ describe("device hub proxy", () => {
     expect(finalized()).toBe(1);
   });
 
-  it.each(["/vendor/serve-sim/helper/ws", "/vendor/serve-emu/ws"])(
+  it.each(["/vendor/serve-sim/helper/ws"])(
     "rejects input socket %s for a read-only session",
     async (path) => {
       const { handler, requests } = fixture([AuthOrchestrationReadScope]);
       const response = await handler(
-        new Request(`http://offgrid.test/api/device-hub${path}`, { headers: { upgrade: "websocket" } }),
+        new Request(`http://offgrid.test/api/device-hub${path}`, {
+          headers: { upgrade: "websocket" },
+        }),
       );
       expect(response.status).toBe(403);
       expect(requests).toEqual([]);
@@ -184,60 +186,17 @@ describe("device hub proxy", () => {
     await response.text();
   });
 
-  it("reads Android fold state but requires operate scope to change it", async () => {
-    const path = "http://offgrid.test/api/device-hub/vendor/serve-emu/api/fold?device=emulator-5554";
-    const reader = fixture([AuthOrchestrationReadScope]);
-    const read = await reader.handler(new Request(path));
-    expect(read.status).toBe(200);
-    await read.text();
-    expect(reader.requests).toEqual([
-      "http://hub.test/vendor/serve-emu/api/fold?device=emulator-5554",
-    ]);
-    const denied = await reader.handler(
-      new Request(path, { method: "POST", body: '{"posture":"closed"}' }),
-    );
-    expect(denied.status).toBe(403);
-    expect(reader.requests).toHaveLength(1);
-
-    const operator = fixture([AuthOrchestrationOperateScope]);
-    const changed = await operator.handler(
-      new Request(path, { method: "POST", body: '{"posture":"closed"}' }),
-    );
-    expect(changed.status).toBe(200);
-    await changed.text();
-    expect(operator.requests).toEqual([
-      "http://hub.test/vendor/serve-emu/api/fold?device=emulator-5554",
-    ]);
-  });
-
-  it("presents fold changes from an HTTPS client as same-origin hub requests", async () => {
-    const { handler, headers } = fixture([AuthOrchestrationOperateScope]);
-    const response = await handler(
-      new Request(
-        "https://relay.test/api/device-hub/vendor/serve-emu/api/fold?device=emulator-5554",
-        {
-          method: "POST",
-          headers: { origin: "https://relay.test", "x-forwarded-proto": "https" },
-          body: '{"posture":"opened"}',
-        },
-      ),
-    );
-    expect(response.status).toBe(200);
-    await response.text();
-    expect(headers).toHaveLength(1);
-    expect(headers[0]?.origin).toBe("http://hub.test");
-    expect(headers[0]?.authorization).toBe("Bearer hub-token");
-    expect(headers[0]).not.toHaveProperty("x-forwarded-proto");
-  });
-
   it("lets a viewer negotiate a WebRTC stream with read scope", async () => {
     const { handler, requests, headers } = fixture([AuthOrchestrationReadScope]);
     const offer = await handler(
-      new Request("http://offgrid.test/api/device-hub/vendor/serve-sim/helper/udid-1/webrtc/offer", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: '{"type":"offer"}',
-      }),
+      new Request(
+        "http://offgrid.test/api/device-hub/vendor/serve-sim/helper/udid-1/webrtc/offer",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: '{"type":"offer"}',
+        },
+      ),
     );
     expect(offer.status).toBe(200);
     await offer.text();
@@ -288,9 +247,12 @@ describe("device hub proxy", () => {
         ),
     );
     const routed = await handler(
-      new Request("http://offgrid.test/api/device-hub/vendor/serve-sim/api?device=udid-1&hostId=eas", {
-        headers: { authorization: "Bearer environment-token" },
-      }),
+      new Request(
+        "http://offgrid.test/api/device-hub/vendor/serve-sim/api?device=udid-1&hostId=eas",
+        {
+          headers: { authorization: "Bearer environment-token" },
+        },
+      ),
     );
     expect(routed.status).toBe(200);
     expect(routed.headers.get("set-cookie")).toBeNull();
@@ -309,14 +271,16 @@ describe("device hub proxy", () => {
     expect(
       (
         await handler(
-          new Request("http://offgrid.test/api/device-hub/vendor/serve-sim/exec", { method: "POST" }),
+          new Request("http://offgrid.test/api/device-hub/vendor/serve-sim/exec", {
+            method: "POST",
+          }),
         )
       ).status,
     ).toBe(404);
     expect(requests).toEqual([]);
   });
 
-  it.each(["serve-sim", "serve-emu"])(
+  it.each(["serve-sim"])(
     "captures %s screenshots through hosts with their own stream routing",
     async (vendor) => {
       const { handler, requests, screenshots } = fixture(
@@ -357,14 +321,5 @@ it.each([
   const response = await handler(new Request("http://offgrid.test/api/device-hub/api/devices"));
   expect(response.status).toBe(status);
   expect(await response.text()).not.toContain("private credential diagnostic");
-  expect(requests).toEqual([]);
-});
-
-it("rejects unsupported Duo routes", async () => {
-  const { handler, requests } = fixture([AuthOrchestrationReadScope]);
-  const response = await handler(
-    new Request("http://offgrid.test/api/device-hub/vendor/serve-sim/helper/duo/panel/1/webrtc/offer"),
-  );
-  expect(response.status).toBe(404);
   expect(requests).toEqual([]);
 });

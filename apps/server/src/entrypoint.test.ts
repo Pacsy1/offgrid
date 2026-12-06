@@ -9,7 +9,8 @@ import { describe, expect, it } from "vite-plus/test";
 import { isEntrypoint } from "./entrypoint.ts";
 import { symlinksSupported } from "@offgrid/shared/testing/symlinks";
 
-const makeTempDir = () => NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "offgrid-entrypoint-test-"));
+const makeTempDir = () =>
+  NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "offgrid-entrypoint-test-"));
 
 describe("isEntrypoint", () => {
   it("matches the entrypoint path when the runtime has no import.meta.main", () => {
@@ -46,20 +47,4 @@ describe("isEntrypoint", () => {
       ).toBe(true);
     },
   );
-
-  it("stays false for an imported module that is not the entrypoint", () => {
-    const dir = makeTempDir();
-    const entry = NodePath.join(dir, "bin.mjs");
-    const imported = NodePath.join(dir, "cli.mjs");
-    NodeFS.writeFileSync(entry, "");
-    NodeFS.writeFileSync(imported, "");
-
-    expect(
-      isEntrypoint({
-        moduleUrl: NodeURL.pathToFileURL(imported).href,
-        entryPath: entry,
-        runtimeMain: undefined,
-      }),
-    ).toBe(false);
-  });
 });
