@@ -3,7 +3,7 @@ import type { ChangeRequestTerminology } from "@offgrid/client-runtime/source-co
 import type { PullRequestActor } from "@offgrid/contracts";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import { Image } from "expo-image";
-import { useGT } from "gt-react-native";
+import { useGT, select } from "gt-react-native";
 import { View } from "react-native";
 import { useResolveClassNames } from "uniwind";
 
@@ -22,12 +22,14 @@ export function PullRequestReadStatus(props: {
     <AppActivityIndicator className="my-12" colorClassName="accent-icon" />
   ) : props.error ? (
     <EmptyState
-      title={gt(
-        "Couldn't load this {term, select, mr {merge request} cr {change request} other {pull request}}",
+      title={gt`Couldn't load this ${select(
+        { term: changeRequestTermKind(props.terminology) },
         {
-          term: changeRequestTermKind(props.terminology),
+          mr: "merge request",
+          cr: "change request",
+          other: "pull request",
         },
-      )}
+      )}`}
       detail={props.error}
       variant="plain"
     />
@@ -81,7 +83,9 @@ export function PullRequestDiffStats(props: {
   return (
     <View className="shrink-0 flex-row items-center gap-2">
       {!props.compact || props.additions > 0 ? (
-        <Text className={cn(textSize, "font-offgrid-medium tabular-nums text-adaptive-emerald-600-400")}>
+        <Text
+          className={cn(textSize, "font-offgrid-medium tabular-nums text-adaptive-emerald-600-400")}
+        >
           +{props.additions.toLocaleString()}
         </Text>
       ) : null}

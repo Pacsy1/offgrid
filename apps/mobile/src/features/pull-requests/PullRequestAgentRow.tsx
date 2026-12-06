@@ -1,7 +1,7 @@
 import type { PullRequestDetail } from "@offgrid/contracts";
 import { Menu } from "../../components/ui/Menu";
 import { PullRequestCardRow } from "./PullRequestControls";
-import type { PullRequestAgentTask } from "./pullRequestAgentTasks";
+import type { PullRequestAgentTask } from "@offgrid/client-runtime/pull-request-agent-tasks";
 import { usePullRequestAgentActions } from "./usePullRequestAgentActions";
 import type { PullRequestParams } from "./usePullRequestDiff";
 
