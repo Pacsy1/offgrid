@@ -1,6 +1,10 @@
 import type { FilesystemEntryMetadata } from "@offgrid/contracts";
 import { filePreviewDelimiter } from "@offgrid/shared/delimitedPreview";
-import { joinPath, resolvePathLinkTarget } from "@offgrid/shared/fileLinks";
+import {
+  joinPath,
+  resolveMarkdownLinkPath,
+  resolvePathLinkTarget,
+} from "@offgrid/shared/fileLinks";
 import {
   isWorkspaceAudioPreviewPath,
   isWorkspaceVideoPreviewPath,
@@ -65,6 +69,17 @@ export function resolveFileLinkPath(
     return isAbsolutePath(expanded) ? expanded : null;
   }
   return isAbsolutePath(targetPath) ? targetPath : normalizeRelativePath(targetPath);
+}
+
+export function resolveMarkdownFileLinkPath(
+  workspaceRoot: string,
+  markdownDirectory: string,
+  targetPath: string,
+): string | null {
+  if (targetPath.startsWith("~/") || targetPath.startsWith("~\\")) {
+    return resolveFileLinkPath(workspaceRoot, targetPath);
+  }
+  return resolveMarkdownLinkPath(targetPath, markdownDirectory);
 }
 
 export function resolveWorkspaceRelativeFilePath(
