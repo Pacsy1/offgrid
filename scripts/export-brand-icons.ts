@@ -746,11 +746,7 @@ export const exportBrandIconsCommand = Command.make(
     ),
   },
   ({ check }) => exportBrandIcons(check).pipe(Effect.scoped),
-).pipe(
-  Command.withDescription(
-    "Export the app icon assets from the Icon Composer project.",
-  ),
-);
+).pipe(Command.withDescription("Export the app icon assets from the Icon Composer project."));
 
 if (import.meta.main) {
   Command.run(exportBrandIconsCommand, { version: "0.0.0" }).pipe(

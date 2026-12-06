@@ -386,7 +386,8 @@ fi
 first_offgrid="$(command -v offgrid 2>/dev/null | tr -s / || true)"
 case "$first_offgrid" in "" | "${bin_dir}/offgrid") first_offgrid= ;; esac
 if [ -n "$first_offgrid" ]; then
-  printf '  Another offgrid at %s runs first, so run %s%s/offgrid%s to use this one.\n\n' "$first_offgrid" "$bold" "$bin_dir" "$reset"
+  shown="$(printf '%sx' "${bin_dir}/offgrid" | sed "s/'/'\\\\''/g")"
+  printf "  Another offgrid at %s runs first, so run %s'%s'%s to use this one.\\n\\n" "$first_offgrid" "$bold" "${shown%x}" "$reset"
 else
   case ":${PATH}:" in
     *":${bin_dir}:"* | *":${bin_dir}/:"*) printf '  Run %st3%s to use Offgrid here, or %st3 up%s to use it from your other devices.\n\n' "$bold" "$reset" "$bold" "$reset" ;;
