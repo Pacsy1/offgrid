@@ -25,6 +25,7 @@ import {
   type ThreadId,
 } from "@offgrid/contracts";
 import type { MuseSettings } from "../settings.ts";
+import { imageMimeTypeFromBytes } from "@offgrid/shared/image";
 import { AgentScope } from "@offgrid/shared/AgentScope";
 import { getModelSelectionStringOptionValue } from "@offgrid/shared/model";
 import { formatDuration } from "@offgrid/shared/orchestrationTiming";
@@ -1957,7 +1958,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             ? {
                 mcpServers: {
                   // Muse's required default fails runs if Offgrid tools are unreachable; make them optional.
-                  "offgrid": {
+                  offgrid: {
                     transport: "streamableHttp",
                     mode: "optional",
                     url: mcpSession.endpoint,
@@ -2070,7 +2071,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             parts.push({
               type: "image",
               base64Data: Buffer.from(bytes).toString("base64"),
-              mediaType: attachment.mimeType,
+              mediaType: imageMimeTypeFromBytes(bytes) ?? attachment.mimeType,
             });
           }
         if (!parts.length) return yield* protocolError("Muse needs text or an image");
