@@ -1,4 +1,6 @@
 {
   "platforms": ["android"],
-  "android": { "modules": ["expo.modules.offgridagentnotifications.OffgridAgentNotificationsModule"] }
+  "android": {
+    "modules": ["expo.modules.offgridagentnotifications.OffgridAgentNotificationsModule"]
+  }
 }

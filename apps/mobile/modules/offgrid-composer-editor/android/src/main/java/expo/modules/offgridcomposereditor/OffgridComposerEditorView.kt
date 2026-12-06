@@ -284,6 +284,7 @@ class OffgridComposerEditorView(context: Context, appContext: AppContext) : Expo
   }
 
   fun setFontFamily(fontFamily: String) {
+    chipTypeface = OffgridContextChip.typefaceFor(fontFamily)
     editor.typeface = if (fontFamily.contains("Mono", ignoreCase = true)) {
       Typeface.MONOSPACE
     } else {
@@ -291,6 +292,7 @@ class OffgridComposerEditorView(context: Context, appContext: AppContext) : Expo
     }
     applyLineHeight()
     editor.applyPlaceholder()
+    applyTokenSpans()
   }
 
   fun setFontSize(fontSize: Float) {
@@ -489,6 +491,8 @@ class OffgridComposerEditorView(context: Context, appContext: AppContext) : Expo
       x >= minOf(left, right) && x <= maxOf(left, right)
   }
 
+  private var chipTypeface = OffgridContextChip.typefaceFor("DMSans-Regular")
+
   private fun applyTokenSpans() {
     val editable = editor.text ?: return
     editable.getSpans(
@@ -511,6 +515,7 @@ class OffgridComposerEditorView(context: Context, appContext: AppContext) : Expo
               tintsIcon = token.tintsIcon
             ),
             fontSize = editor.textSize,
+            chipTypeface = chipTypeface,
             color = OffgridContextChip.color(token.accent, editor.currentTextColor),
             maximumWidth = (
               editor.width.takeIf {
@@ -906,7 +911,8 @@ internal class SelectionAwareEditText(
   private fun pasteContextOrImages(): Boolean {
     val payload = OffgridComposerClipboard.read(context)
     return when {
-      payload["html"]?.contains("data-offgrid-context-fragment=") == true -> pasteContext(payload)
+      !payload["fragment"].isNullOrEmpty() ||
+        payload["html"]?.contains("data-offgrid-context-fragment=") == true -> pasteContext(payload)
       pasteImagesOrInterceptedText() -> true
       isSingleItemClip() && OffgridComposerClipboard.hasThreadLink(payload["text"].orEmpty()) ->
         pasteContext(payload)
