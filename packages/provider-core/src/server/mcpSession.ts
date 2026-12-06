@@ -1,11 +1,56 @@
-import type { EnvironmentId, ProviderInstanceId, ThreadId } from "@offgrid/contracts";
+import type {
+  EnvironmentId,
+  ProviderInstanceId,
+  ResolvedMcpServer,
+  ThreadId,
+} from "@offgrid/contracts";
 import type * as Effect from "effect/Effect";
 
 /**
- * Sent by MCP clients that cannot defer tools themselves. The Offgrid MCP server then
- * lists only a core set plus `tool_search`, which lists the rest on demand.
+ * Sent by MCP clients that cannot defer tools themselves. `"deferred"` lists a core set plus
+ * `tool_search` (for clients that reload on `notifications/tools/list_changed`); `"deferred-proxy"`
+ * keeps a fixed core set plus `tool_search` (with schemas) and `tool_call` (for clients that
+ * freeze their toolbox per turn).
  */
 export const MCP_TOOL_EXPOSURE_HEADER = "offgrid-tool-exposure";
+/** Sent on Codex's direct-only MCP registration so `tools/list` returns only its direct pair. */
+export const MCP_DIRECT_TOOLS_HEADER = "offgrid-direct-tools";
+export const CODEX_DIRECT_ONLY_OFFGRID_TOOLS = ["offgrid_thread_wait", "delegate_task"] as const;
+export const CODEX_DIRECT_ONLY_OFFGRID_TOOL_SET: ReadonlySet<string> = new Set(
+  CODEX_DIRECT_ONLY_OFFGRID_TOOLS,
+);
+
+export type McpToolExposureMode = "deferred" | "deferred-proxy";
+
+export function parseMcpToolExposureMode(
+  value: string | undefined,
+): McpToolExposureMode | undefined {
+  const trimmed = value?.trim();
+  return trimmed === "deferred" || trimmed === "deferred-proxy" ? trimmed : undefined;
+}
+
+/**
+ * The user's tools for one thread, resolved from settings and the thread's overrides when the
+ * session is prepared. Adapters add the servers next to `offgrid` and hide
+ * the skills where their provider can.
+ */
+export interface McpProviderSessionTools {
+  /** Enabled servers with secrets materialized, sorted by name. */
+  readonly servers: ReadonlyArray<ResolvedMcpServer>;
+  /** Skill names hidden from the agent, sorted. */
+  readonly disabledSkills: ReadonlyArray<string>;
+  /**
+   * Changes whenever `servers` or `disabledSkills` do, without exposing a
+   * secret. Adapters compare it to decide when a live process is stale.
+   */
+  readonly fingerprint: string;
+}
+
+export const EMPTY_MCP_PROVIDER_SESSION_TOOLS: McpProviderSessionTools = {
+  servers: [],
+  disabledSkills: [],
+  fingerprint: "",
+};
 
 export interface McpProviderSessionConfig {
   readonly environmentId: EnvironmentId;
@@ -20,6 +65,13 @@ export interface McpProviderSessionConfig {
   readonly agentDeviceEnvironment?: Readonly<Record<string, string>>;
   /** True while a delegated task this thread started will wake it with its result. */
   readonly hasPendingWake?: Effect.Effect<boolean>;
+  /** The user's servers and skill switches; absent means none. */
+  readonly tools?: McpProviderSessionTools;
+  /**
+   * Labs MCP gateway: whether Offgrid must sign this routed server in again before it can serve it.
+   * Its failed startup then gets a Sign in card, which a plain gateway refusal never shows.
+   */
+  readonly gatewaySignInRequired?: (server: string) => Effect.Effect<boolean>;
 }
 
 export function withAgentDeviceEnvironment(
