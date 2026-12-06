@@ -1,7 +1,7 @@
 import type { UsageProviderKind } from "@offgrid/contracts";
 import type { TranscriptUsageFormat } from "@offgrid/provider-core/server/usage";
 import { piUsageFormat } from "@offgrid/provider-pi/server/usage";
-import { grokUsageFormat } from "@offgrid/provider-grok/server/usage";
+import { grokUsageFormat } from "./grokTranscriptUsage.ts";
 import { museUsageFormat } from "@offgrid/provider-muse/server/usage";
 
 import { claudeUsageFormat } from "../provider/Drivers/claudeUsage.ts";
