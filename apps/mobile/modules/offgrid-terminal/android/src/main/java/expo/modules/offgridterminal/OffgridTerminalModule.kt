@@ -34,6 +34,10 @@ class OffgridTerminalModule : Module() {
         view.fontSize = fontSize.toFloat()
       }
 
+      Prop("fontFamily") { view: OffgridTerminalView, fontFamily: String ->
+        view.fontFamily = fontFamily
+      }
+
       Prop("focusRequest") { view: OffgridTerminalView, focusRequest: Double ->
         view.focusRequest = focusRequest
       }

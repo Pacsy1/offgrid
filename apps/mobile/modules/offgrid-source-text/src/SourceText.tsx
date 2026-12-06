@@ -50,7 +50,12 @@ export function SourceText({ style, children, nativeTextRef, ...props }: SourceT
   }
   return (
     <TextAncestorContext.Provider value={contextValue}>
-      <OffgridSourceTextNativeComponent allowFontScaling selectable {...props} style={flattenedStyle}>
+      <OffgridSourceTextNativeComponent
+        allowFontScaling
+        selectable
+        {...props}
+        style={flattenedStyle}
+      >
         {runs}
       </OffgridSourceTextNativeComponent>
     </TextAncestorContext.Provider>
