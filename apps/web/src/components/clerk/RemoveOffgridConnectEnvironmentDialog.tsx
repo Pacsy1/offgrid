@@ -51,7 +51,7 @@ export function RemoveOffgridConnectEnvironmentDialog({
       <T>Offgrid Connect settings</T>
     </InlineButton>
   ) : (
-    gt("Offgrid Connect settings")
+    gt`Offgrid Connect settings`
   );
 
   return (
@@ -75,11 +75,11 @@ export function RemoveOffgridConnectEnvironmentDialog({
             <AlertDialogDescription>
               {shown.registration === "registered" ? (
                 <T>
-                  It stays on your Offgrid Connect account and keeps its host space. Deregister it in{" "}
-                  <Var>{accountPageLink}</Var> to free it.
+                  It stays on your Offgrid Connect account and keeps its host space. Deregister it
+                  in <Var>{accountPageLink}</Var> to free it.
                 </T>
               ) : shown.registration === "unregistered" ? (
-                gt("It's no longer on your Offgrid Connect account.")
+                gt`It's no longer on your Offgrid Connect account.`
               ) : (
                 <T>
                   This doesn't change your Offgrid Connect account. To deregister it there, use{" "}
