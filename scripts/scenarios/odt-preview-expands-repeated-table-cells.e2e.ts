@@ -21,7 +21,11 @@ test(
   WEB,
   async ({ offgrid, app, screen, browser }) => {
     const project = await offgrid.project("demo", { "decisions.odt": await repeatedTableOdt() });
-    const thread = await offgrid.thread({ project, title: "Review decisions", messages: ["Start"] });
+    const thread = await offgrid.thread({
+      project,
+      title: "Review decisions",
+      messages: ["Start"],
+    });
     await offgrid.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 

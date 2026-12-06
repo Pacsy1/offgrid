@@ -23,8 +23,16 @@ test(
       const origin = `http://${host}`;
       const project = await offgrid.project("demo");
       const first = await offgrid.thread({ project, title: "First browser", messages: ["first"] });
-      const second = await offgrid.thread({ project, title: "Second browser", messages: ["second"] });
-      const history = await offgrid.thread({ project, title: "History check", messages: ["third"] });
+      const second = await offgrid.thread({
+        project,
+        title: "Second browser",
+        messages: ["second"],
+      });
+      const history = await offgrid.thread({
+        project,
+        title: "History check",
+        messages: ["third"],
+      });
       await offgrid.open(first);
 
       // Load the second app before either visit, with an independent store and shared storage.

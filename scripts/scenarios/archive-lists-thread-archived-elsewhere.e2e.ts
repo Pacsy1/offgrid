@@ -97,7 +97,11 @@ test(
     try {
       await runPromise(settings.apply);
       const project = await offgrid.project("demo");
-      const thread = await offgrid.thread({ project, title: "Archived elsewhere", messages: ["first"] });
+      const thread = await offgrid.thread({
+        project,
+        title: "Archived elsewhere",
+        messages: ["first"],
+      });
       await offgrid.open("/settings/archived");
       await expect(screen.getByText("No archived threads")).toBeVisible();
 
