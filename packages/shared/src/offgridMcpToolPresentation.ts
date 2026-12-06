@@ -57,6 +57,9 @@ export type OffgridMcpToolSummaryAction =
   | "environment-update"
   | "theme-read"
   | "theme-set"
+  | "mcp-server-list"
+  | "mcp-server-update"
+  | "mcp-server-remove"
   | "attachment-prepare"
   | "attachment-discard"
   | "attachment-send"
@@ -77,6 +80,7 @@ export type OffgridMcpToolSummaryAction =
   | "list-thread-issues"
   | "read-pr"
   | "list-repo-prs"
+  | "search-repo-prs"
   | "create-pr"
   | "update-pr"
   | "respond-pr"
@@ -114,6 +118,18 @@ const OFFGRID_MCP_SERVER_ALIASES = new Set([
   "offgrid-direct",
   "offgrid_direct",
 ]);
+
+// `server: null` removes the server, so that call reads as a removal.
+const MCP_SERVER_REMOVE = tool(
+  ["Remove", "Removing", "Removed", "an MCP server"],
+  "mcp-server-remove",
+);
+
+const PULL_REQUEST_SEARCH = tool(
+  ["Search", "Searching", "Searched", "pull requests"],
+  "search-repo-prs",
+  "pull-request",
+);
 
 const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
   link_pull_request: tool(
@@ -227,7 +243,10 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
   ),
   request_secret: tool(["Ask for", "Asking for", "Asked for", "a secret"], "secret-request"),
   create_threads: tool(["Create", "Creating", "Created", "Offgrid threads"], "thread-create"),
-  offgrid_thread_start: tool(["Start", "Starting", "Started", "an Offgrid thread"], "thread-create"),
+  offgrid_thread_start: tool(
+    ["Start", "Starting", "Started", "an Offgrid thread"],
+    "thread-create",
+  ),
   offgrid_thread_list: tool(["List", "Listing", "Listed", "Offgrid threads"], "thread-list"),
   offgrid_thread_read: tool(["Read", "Reading", "Read", "an Offgrid thread"], "thread-read"),
   offgrid_thread_send: tool(["Send", "Sending", "Sent", "to an Offgrid thread"], "thread-send"),
@@ -248,7 +267,10 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
     ["Hand off", "Handing off", "Handed off", "thread to a git worktree"],
     "worktree-handoff",
   ),
-  offgrid_worktree_status: tool(["Get", "Getting", "Got", "thread worktree status"], "worktree-status"),
+  offgrid_worktree_status: tool(
+    ["Get", "Getting", "Got", "thread worktree status"],
+    "worktree-status",
+  ),
   preview_status: tool(["Get", "Getting", "Got", "preview browser status"], "browser", "browser"),
   preview_open: tool(
     ["Open", "Opening", "Opened", "a page in the preview browser"],
@@ -368,7 +390,10 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
     ["Cancel", "Canceling", "Requested cancellation of", "a queued run"],
     "queue-cancel",
   ),
-  offgrid_queue_reorder: tool(["Reorder", "Reordering", "Reordered", "a queued run"], "queue-reorder"),
+  offgrid_queue_reorder: tool(
+    ["Reorder", "Reordering", "Reordered", "a queued run"],
+    "queue-reorder",
+  ),
   offgrid_queue_promote_to_steer: tool(
     ["Steer with", "Steering with", "Requested steering with", "a queued message"],
     "queue-steer",
@@ -377,7 +402,10 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
     ["List", "Listing", "Listed", "pending questions"],
     "question-list",
   ),
-  offgrid_pending_request_read: tool(["Read", "Reading", "Read", "pending questions"], "question-read"),
+  offgrid_pending_request_read: tool(
+    ["Read", "Reading", "Read", "pending questions"],
+    "question-read",
+  ),
   offgrid_pending_request_respond: tool(
     ["Answer", "Answering", "Answered", "pending questions"],
     "question-respond",
@@ -386,23 +414,49 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
     ["Read", "Reading", "Read", "thread configuration"],
     "thread-configuration",
   ),
-  offgrid_thread_configure: tool(["Use", "Using", "Used", "thread model settings"], "thread-configure"),
+  offgrid_thread_configure: tool(
+    ["Use", "Using", "Used", "thread model settings"],
+    "thread-configure",
+  ),
   offgrid_thread_transfer: tool(["Use", "Using", "Used", "thread transfers"], "thread-fork"),
-  offgrid_thread_fork: tool(["Fork", "Forking", "Requested a fork of", "this thread"], "thread-fork"),
+  offgrid_thread_fork: tool(
+    ["Fork", "Forking", "Requested a fork of", "this thread"],
+    "thread-fork",
+  ),
   offgrid_thread_merge_back: tool(
     ["Merge", "Merging", "Requested a merge of", "thread context"],
     "thread-merge",
   ),
-  offgrid_thread_search: tool(["Search", "Searching", "Searched", "thread content"], "thread-search"),
-  offgrid_thread_transfers: tool(["Read", "Reading", "Read", "thread transfers"], "thread-transfers"),
-  offgrid_thread_organize: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
-  offgrid_thread_update: tool(["Update", "Updating", "Updated", "Offgrid thread metadata"], "thread-update"),
+  offgrid_thread_search: tool(
+    ["Search", "Searching", "Searched", "thread content"],
+    "thread-search",
+  ),
+  offgrid_thread_transfers: tool(
+    ["Read", "Reading", "Read", "thread transfers"],
+    "thread-transfers",
+  ),
+  offgrid_thread_organize: tool(
+    ["Organize", "Organizing", "Organized", "a thread"],
+    "thread-organize",
+  ),
+  offgrid_thread_update: tool(
+    ["Update", "Updating", "Updated", "Offgrid thread metadata"],
+    "thread-update",
+  ),
   offgrid_worktree_list: tool(["List", "Listing", "Listed", "workspace branches"], "worktree-list"),
   offgrid_preview_list: tool(["List", "Listing", "Listed", "preview tabs"], "browser", "browser"),
-  offgrid_preview_close: tool(["Close", "Closing", "Closed", "a preview tab"], "browser", "browser"),
+  offgrid_preview_close: tool(
+    ["Close", "Closing", "Closed", "a preview tab"],
+    "browser",
+    "browser",
+  ),
   offgrid_environment_read: tool(
     ["Read", "Reading", "Read", "environment preferences"],
     "environment-read",
+  ),
+  offgrid_thread_handoff: tool(
+    ["Ask", "Asking", "Asked", "to move this thread to another environment"],
+    "thread-update",
   ),
   offgrid_environment_links: tool(
     ["List", "Listing", "Listed", "linked environments"],
@@ -422,10 +476,25 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
   ),
   offgrid_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   offgrid_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
-  offgrid_thread_launch: tool(["Launch", "Launching", "Launched", "a project thread"], "thread-create"),
+  offgrid_mcp_servers_read: tool(["List", "Listing", "Listed", "MCP servers"], "mcp-server-list"),
+  offgrid_mcp_server_update: tool(
+    ["Set up", "Setting up", "Set up", "an MCP server"],
+    "mcp-server-update",
+  ),
+  offgrid_thread_launch: tool(
+    ["Launch", "Launching", "Launched", "a project thread"],
+    "thread-create",
+  ),
+  offgrid_thread_import: tool(
+    ["Import", "Importing", "Imported", "a thread from another environment"],
+    "thread-create",
+  ),
   offgrid_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),
   offgrid_project_read: tool(["Read", "Reading", "Read", "a project"], "project-read"),
-  offgrid_project_create: tool(["Register", "Registering", "Registered", "a project"], "project-create"),
+  offgrid_project_create: tool(
+    ["Register", "Registering", "Registered", "a project"],
+    "project-create",
+  ),
   offgrid_project_update: tool(["Update", "Updating", "Updated", "a project"], "project-update"),
   offgrid_project_delete: tool(["Delete", "Deleting", "Deleted", "a project"], "project-delete"),
   offgrid_project_clone: tool(["Clone", "Cloning", "Cloned", "a repository"], "project-clone"),
@@ -437,7 +506,10 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
     ["Discard", "Discarding", "Discarded", "a pending attachment"],
     "attachment-discard",
   ),
-  offgrid_thread_send_attachments: tool(["Send", "Sending", "Sent", "attachments"], "attachment-send"),
+  offgrid_thread_send_attachments: tool(
+    ["Send", "Sending", "Sent", "attachments"],
+    "attachment-send",
+  ),
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
@@ -514,9 +586,11 @@ const ACTION_TOOLS: Readonly<Record<string, (action: string) => string | undefin
   offgrid_queue: (action) => `offgrid_queue_${action}`,
   offgrid_pending_request: (action) => `offgrid_pending_request_${action}`,
   offgrid_thread_transfer: (action) =>
-    ({ fork: "offgrid_thread_fork", merge_back: "offgrid_thread_merge_back", status: "offgrid_thread_transfers" })[
-      action
-    ],
+    ({
+      fork: "offgrid_thread_fork",
+      merge_back: "offgrid_thread_merge_back",
+      status: "offgrid_thread_transfers",
+    })[action],
 };
 
 /** Pass the call's input so an action tool resolves to the labels and summary of its action. */
@@ -526,7 +600,13 @@ export function resolveOffgridMcpToolDefinition(
 ): OffgridMcpToolDefinition | null {
   const name = toolName == null ? null : resolveOffgridMcpToolName(toolName);
   if (name === null || !Object.hasOwn(OFFGRID_MCP_TOOLS, name)) return null;
-  const action = asSummaryInput(input)?.action;
+  const fields = asSummaryInput(input);
+  if (name === "pull_request_list") {
+    const query = fields?.query ?? asSummaryInput(fields?.args)?.query;
+    if (typeof query === "string" && query.trim() !== "") return PULL_REQUEST_SEARCH;
+  }
+  if (name === "offgrid_mcp_server_update" && fields?.server === null) return MCP_SERVER_REMOVE;
+  const action = fields?.action;
   const actionTool = typeof action === "string" ? ACTION_TOOLS[name]?.(action) : undefined;
   return actionTool !== undefined && Object.hasOwn(OFFGRID_MCP_TOOLS, actionTool)
     ? OFFGRID_MCP_TOOLS[actionTool]!

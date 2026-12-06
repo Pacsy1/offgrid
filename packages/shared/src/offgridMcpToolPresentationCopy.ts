@@ -1,7 +1,10 @@
 import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import type { M } from "gt-i18n";
 
-import { resolveOffgridMcpToolDefinition, type OffgridMcpToolPresentation } from "./offgridMcpToolPresentation.ts";
+import {
+  resolveOffgridMcpToolDefinition,
+  type OffgridMcpToolPresentation,
+} from "./offgridMcpToolPresentation.ts";
 
 // Same English as each tool's displayName; a name missing here shows as authored.
 const DISPLAY_NAMES: ReadonlyMap<string, string> = new Map([
@@ -16,6 +19,7 @@ const DISPLAY_NAMES: ReadonlyMap<string, string> = new Map([
   ["Read a review guide", msg("Read a review guide")],
   ["Read a pull request", msg("Read a pull request")],
   ["List pull requests", msg("List pull requests")],
+  ["Search pull requests", msg("Search pull requests")],
   ["Open a pull request", msg("Open a pull request")],
   ["Update a pull request", msg("Update a pull request")],
   ["Respond on a pull request", msg("Respond on a pull request")],
@@ -106,6 +110,9 @@ const DISPLAY_NAMES: ReadonlyMap<string, string> = new Map([
   ["Update environment preferences", msg("Update environment preferences")],
   ["Read themes", msg("Read themes")],
   ["Set the theme", msg("Set the theme")],
+  ["List MCP servers", msg("List MCP servers")],
+  ["Set up an MCP server", msg("Set up an MCP server")],
+  ["Remove an MCP server", msg("Remove an MCP server")],
   ["Launch a project thread", msg("Launch a project thread")],
   ["List projects", msg("List projects")],
   ["Read a project", msg("Read a project")],
@@ -125,7 +132,7 @@ const DISPLAY_NAMES: ReadonlyMap<string, string> = new Map([
 export function resolveOffgridMcpToolPresentation(
   toolName: string | null | undefined,
   input?: unknown,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): OffgridMcpToolPresentation | null {
   const definition = resolveOffgridMcpToolDefinition(toolName, input);
   if (definition === null) return null;

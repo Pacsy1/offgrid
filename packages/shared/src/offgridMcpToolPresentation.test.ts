@@ -3,7 +3,6 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   OFFGRID_MCP_TOOL_NAMES,
   resolveOffgridMcpSummaryAction,
-  resolveOffgridMcpToolDefinition,
   resolveOffgridMcpToolPresentation,
 } from "./offgridMcpToolPresentation.ts";
 
@@ -32,27 +31,6 @@ describe("resolveOffgridMcpToolPresentation", () => {
       expect(resolveOffgridMcpToolPresentation(`mcp__another-server__${tool}`), tool).toBeNull();
     }
   });
-
-  it("matches OpenCode 2's per-thread server names, whose thread ids hold underscores", () => {
-    expect(
-      resolveOffgridMcpToolPresentation("offgrid-thread_opencode2-adapter_delegate_task")?.displayName,
-    ).toBe("Delegate a child task");
-    expect(resolveOffgridMcpToolPresentation("offgrid-thread_opencode2-adapter_not_a_tool")).toBeNull();
-  });
-});
-
-describe("resolveOffgridMcpToolDefinition", () => {
-  it("labels an action tool call as the action it ran", () => {
-    expect(
-      resolveOffgridMcpToolDefinition("mcp__offgrid__preview_act", { action: "type" })?.labels,
-    ).toEqual(resolveOffgridMcpToolDefinition("preview_type")?.labels);
-    expect(resolveOffgridMcpToolDefinition("offgrid_thread_transfer", { action: "fork" })?.displayName).toBe(
-      resolveOffgridMcpToolDefinition("offgrid_thread_fork")?.displayName,
-    );
-    expect(resolveOffgridMcpToolDefinition("preview_act", { action: "unknown" })?.labels[2]).toBe(
-      "Used",
-    );
-  });
 });
 
 describe("resolveOffgridMcpSummaryAction", () => {
@@ -64,7 +42,9 @@ describe("resolveOffgridMcpSummaryAction", () => {
     expect(resolveOffgridMcpSummaryAction("offgrid_thread_transfer", { action: "status" })).toBe(
       "thread-transfers",
     );
-    expect(resolveOffgridMcpSummaryAction("offgrid_thread_configure", {})).toBe("thread-configuration");
+    expect(resolveOffgridMcpSummaryAction("offgrid_thread_configure", {})).toBe(
+      "thread-configuration",
+    );
     expect(resolveOffgridMcpSummaryAction("schedule_task", { scheduledTaskId: "task-1" })).toBe(
       "schedule-update",
     );

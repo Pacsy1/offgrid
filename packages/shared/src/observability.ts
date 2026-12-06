@@ -3,6 +3,18 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Logger from "effect/Logger";
 import * as Option from "effect/Option";
+import * as References from "effect/References";
+
+const ROUTINE_ATTRIBUTE = "offgrid.trace.routine";
+/** Marks high-volume bookkeeping spans. Offgrid exports no spans; the marker only labels them. */
+export const routineSpan = { [ROUTINE_ATTRIBUTE]: true } as const;
+
+/** Runs real work that a routine context (such as the workflow engine) calls without the routine marker. */
+export const withoutRoutineSpans = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  Effect.updateService(effect, References.TracerSpanAnnotations, (annotations) => {
+    const { [ROUTINE_ATTRIBUTE]: _, ...rest } = annotations;
+    return rest;
+  });
 
 function isStructuralTag(value: unknown): value is string {
   return (
