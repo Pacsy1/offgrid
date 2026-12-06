@@ -14,7 +14,7 @@ The result must be a 1024×1024 PNG with the classic macOS safe area: the opaque
 
 Do not edit the generated PNG or ICO files directly.
 
-## Android launcher and splash artwork
+## Android launcher artwork
 
 Android masks the central 72dp of a 108dp adaptive canvas, and the Android 12+ splash screen masks
 the central two thirds of a 288dp canvas, so the Icon Composer exports cannot be used directly:

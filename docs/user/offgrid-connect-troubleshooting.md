@@ -1,107 +1,50 @@
 # Offgrid Connect troubleshooting
 
-An Offgrid Connect connection goes through four parts, in this order:
+An Offgrid Connect connection passes through four stages:
 
 1. **This device** reaches Offgrid Connect over the internet.
-2. **Offgrid Connect** checks your sign-in and the host's link.
-3. **The host's tunnel** (cloudflared on the host) carries the request to the host.
+2. **Offgrid Connect** verifies your sign-in and host link.
+3. **The host's tunnel** (`cloudflared`) forwards the request to the host.
 4. **Offgrid on the host** answers.
 
-When a connection fails, open **Settings > Environments**, find the environment,
-and select **Details**. The first part marked as failed is the cause. Find its
-section below.
-
-To see the host's side, run `offgrid connect status` on the host, or open
-**Settings > Sharing & access** on the host. Both check the host's Offgrid Connect
-address from the host, and say why it fails. `offgrid connect` runs the same check
-when it finishes setup. This check cannot test another device's network. For a
-problem on one device, use **Details** on that device.
+When a connection fails, open **Settings → Environments**, select the environment, and choose **Details**—the first failed stage identifies the cause below. On the host itself, run `offgrid connect status` or check **Settings → Sharing & access**.
 
 ## The host's tunnel is offline
 
-Offgrid Connect could not reach the host's tunnel. This means one of these:
+Offgrid Connect could not reach the host's tunnel (host is asleep/offline, Offgrid isn't running, or outbound port 7844 is blocked).
 
-- The host is asleep, turned off, or offline.
-- Offgrid is not running on the host.
-- The host's network blocks the tunnel. See
-  [Port 7844 is blocked on the host](#port-7844-is-blocked-on-the-host).
-
-Fix:
-
-1. Make sure the host is awake and Offgrid runs on it.
-2. On the host, run `offgrid connect status`. It names the problem on the host's side.
-3. If the host was offline for a long time, Offgrid Connect removes its tunnel. Start
-   Offgrid on the host and update it to the latest version. It gets a new tunnel.
+1. Confirm the host is awake and running Offgrid.
+2. Run `offgrid connect status` on the host.
+3. If the host was offline for 7+ days on an older version, start and update Offgrid on the host to recreate its tunnel.
 
 ## Port 7844 is blocked on the host
 
-The tunnel on the host connects out to Cloudflare on port 7844, with TCP and
-UDP. Both tunnel protocols (QUIC and HTTP/2) use this port. When the host's
-network blocks it, the tunnel cannot start, but normal web traffic still works.
-The host looks online, so this problem is easy to miss.
+`cloudflared` connects outbound to Cloudflare on **TCP and UDP port 7844** (normal web traffic still works when 7844 is blocked).
 
-Common causes:
-
-- **A Tailscale exit node on the host.** All of the host's internet traffic goes
-  through the exit node, and that network blocks port 7844. Turn off the exit
-  node on the host with `tailscale set --exit-node=`, or allow outbound port
-  7844 on the exit node's network.
-- **A VPN on the host.** Work VPNs often block unknown ports. Ask for port 7844
-  to be allowed, or use a direct route instead (see below).
-- **A firewall or strict network.** Allow outbound TCP and UDP port 7844.
-
-If you cannot unblock the port, you can connect without Offgrid Connect. When the
-host and this device are on the same Tailscale network, add the host's
-Tailscale address as a direct route. See
-[Reach one machine several ways](./remote-access.md#reach-one-machine-several-ways).
+- **Tailscale exit node**: Run `tailscale set --exit-node=` on the host or allow outbound 7844 on the exit node.
+- **Work VPN / firewall**: Allow outbound TCP/UDP 7844, or bypass Offgrid Connect by adding a direct Tailscale route ([Reach one machine several ways](./remote-access.md#reach-one-machine-several-ways)).
 
 ## The tunnel works, but Offgrid does not answer
 
-The host's tunnel is up, but it cannot reach Offgrid on the host. Common causes:
+The tunnel is up, but Offgrid didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `OFFGRID_HOST` bound only a non-loopback IP).
 
-- Offgrid on the host stopped, crashed, or is still starting.
-- Offgrid restarted on a different port, for example after an update, and the
-  tunnel still points at the old port.
-- The server binds only one network address with `OFFGRID_HOST`. The tunnel
-  sends requests to `127.0.0.1`, so the server must also listen there.
-
-Fix: restart Offgrid on the host. For the background service, run
-`offgrid service restart`. Then run `offgrid connect status` on the host.
+Restart Offgrid on the host (`offgrid service restart` for a background service) and run `offgrid connect status`.
 
 ## The Offgrid Connect address does not resolve or answer
 
-The host's Offgrid Connect address did not resolve, refused the connection, failed a
-secure (TLS) connection, or did not answer in time.
+The host's Offgrid Connect address failed DNS, TLS, connection, or timed out.
 
-Fix:
-
-1. Make sure the host is awake and online.
-2. On the host, run `offgrid connect status`.
-3. If the check fails only on the host, check the host's DNS, VPN, or proxy.
-   If it says the host's network has an old cached answer, wait: it usually
-   clears within about 30 minutes.
-4. If it says the address no longer points to this machine's tunnel, the
-   environment was likely removed from Offgrid Connect. Link it again: on a desktop
-   host, turn **Offgrid Connect** off and on in **Settings > Sharing & access**. On a
-   command-line host, run `offgrid connect link`, then restart Offgrid.
+1. Confirm the host is online and run `offgrid connect status`.
+2. If only the host fails, check DNS/VPN/proxy (stale DNS caches clear in ~30 minutes).
+3. If the address no longer points to this host, re-link it: toggle **Offgrid Connect** off and on in **Settings → Sharing & access**, or run `offgrid connect link` and restart the server.
 
 ## This device can't reach Offgrid Connect
 
-The problem is on this device's network, not on the host. This device could
-not reach Offgrid Connect, or it reached Offgrid Connect but not the host's tunnel
-address.
+The issue is on the client device's network:
 
-Fix:
-
-1. Check this device's internet connection. On a captive or dead Wi-Fi network,
-   the device can look online but cannot reach anything.
-2. A VPN, firewall, ad blocker, or DNS filter on this device can block Offgrid
-   Connect. Turn it off for a moment to test.
-3. On iPhone, Connectivity Assist in the Wi-Fi settings can break Offgrid Connect.
-   Turn it off to test.
-4. Try another network, or add a direct route to the host, such as its
-   Tailscale address. See
-   [Reach one machine several ways](./remote-access.md#reach-one-machine-several-ways).
+1. Check for captive portals or dead Wi-Fi.
+2. Temporarily disable VPNs, firewalls, ad blockers, or DNS filters (on iPhone, test turning off Wi-Fi **Connectivity Assist**).
+3. Try another network or add a direct Tailscale route ([Reach one machine several ways](./remote-access.md#reach-one-machine-several-ways)).
 
 ## Sign-in, account, or link problems
 
@@ -132,14 +75,11 @@ an active link between your account and the host.
 
 ## The clock is off
 
-Offgrid Connect signs requests with short-lived proofs. When the clock on this
-device or the host is a few minutes wrong, Offgrid Connect rejects them. Turn on
-automatic date and time on both devices, then retry.
+Offgrid Connect uses short-lived signed proofs. Enable automatic date and time on both the host and client device, then retry.
 
 ## The host runs an older Offgrid
 
-This app needs a newer Offgrid on the host. Update Offgrid on the host. See
-[Updating Offgrid](./updating.md).
+Update Offgrid on the host machine ([Updating Offgrid](./updating.md)).
 
 ## Offgrid Connect returned an error
 
@@ -151,21 +91,14 @@ This app needs a newer Offgrid on the host. Update Offgrid on the host. See
 | HTTP 403 without a recognized error                       | If the host requires approval for new devices, update Offgrid on this device and approve it. Otherwise check relay access, proxies, and firewall rules. Keep any Cloudflare Ray ID for a bug report. |
 | HTTP 408, 429, or 5xx                                     | Wait a few minutes. Offgrid retries temporary failures on its own.                                                                                                                                   |
 
-After you fix a permanent rejection, restart the host's server with
-`offgrid service restart`. For a foreground server, stop it and run `offgrid serve` again.
-
-If Offgrid on the host disappears when SSH closes, see
-[background-service troubleshooting](./background-service.md#troubleshooting).
+After fixing a permanent error, restart the host (`offgrid service restart` or restart `offgrid serve`). If Offgrid stops when SSH disconnects, see [background-service troubleshooting](./background-service.md#troubleshooting).
 
 ## Report a problem
 
 If none of this helps, open an issue on
 [GitHub](https://github.com/Pacsy1/offgrid/issues). Include:
 
-- The text from **Copy diagnostics** in the environment's **Details**.
-- The output of `offgrid connect status` on the host.
-- The trace ID, if one is shown.
-- If the tunnel dropped earlier, the host's tunnel log, `relay-client.ndjson`
-  in the logs folder (`~/.t3/userdata/logs` by default). It records when the
-  tunnel connected, warned, exited, and restarted, with the tunnel token
-  removed.
+- **Copy diagnostics** from the environment's **Details**
+- Output of `offgrid connect status` on the host
+- Trace ID (if shown)
+- `~/.t3/userdata/logs/relay-client.ndjson` (tunnel tokens are already stripped)
