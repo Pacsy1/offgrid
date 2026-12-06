@@ -9,7 +9,11 @@ test(
   IOS,
   async ({ offgrid, app, screen, device }) => {
     const project = await offgrid.project("demo");
-    const { threadId } = await offgrid.thread({ project, title: "Latched keys", messages: ["hello"] });
+    const { threadId } = await offgrid.thread({
+      project,
+      title: "Latched keys",
+      messages: ["hello"],
+    });
     await offgrid.open();
     await screen.getByText("Latched keys", { exact: false }).first().waitFor({ timeout: 120_000 });
 

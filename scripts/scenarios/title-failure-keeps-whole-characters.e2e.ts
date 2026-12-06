@@ -25,7 +25,9 @@ test(
         return {
           fakeCodex: path.join(OFFGRID_HOME, "bin/fake-codex"),
           settingsPath: path.join(OFFGRID_HOME, "userdata/settings.json"),
-          originalSettings: yield* fs.readFileString(path.join(OFFGRID_HOME, "userdata/settings.json")),
+          originalSettings: yield* fs.readFileString(
+            path.join(OFFGRID_HOME, "userdata/settings.json"),
+          ),
         };
       }),
     );

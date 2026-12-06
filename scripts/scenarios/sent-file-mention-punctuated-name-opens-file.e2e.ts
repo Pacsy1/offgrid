@@ -20,8 +20,14 @@ test(
         return null;
       });
 
-    const project = await offgrid.project("demo", { [FILE]: "static void Main() {}\nProgram body\n" });
-    const thread = await offgrid.thread({ project, title: "Mention", messages: ["Show me around"] });
+    const project = await offgrid.project("demo", {
+      [FILE]: "static void Main() {}\nProgram body\n",
+    });
+    const thread = await offgrid.thread({
+      project,
+      title: "Mention",
+      messages: ["Show me around"],
+    });
     await offgrid.open(thread);
 
     const composer = screen.getByRole("textbox");
