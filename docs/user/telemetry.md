@@ -18,6 +18,9 @@ Every connection Offgrid makes on its own is listed here:
   from GitHub, at most once a day.
 - **Updates.** The desktop app checks this project's GitHub releases for new versions. Preview
   builds have no feed and never check.
+- **Managed Codex.** If you let Offgrid install and manage Codex for you, the server checks npm
+  for a newer Codex about once an hour and downloads it from OpenAI's GitHub releases. A Codex
+  you installed yourself is left alone.
 
 Everything else happens only when you use it: signing in to GitHub or another forge, cloning a
 repository, installing an agent, or opening a link.
@@ -39,10 +42,6 @@ When **Publish agent activity** is enabled on a host that has Offgrid Connect se
 project and thread titles, model names, activity status, and environment and thread identifiers to
 that relay for [mobile notifications and live activities](./mobile-notifications.md). It is off
 until you turn it on.
-
-To stop publishing, turn off **Publish agent activity** under **Settings > Sharing & access** on
-the host. Turning off notifications on a phone controls that phone's alerts, not the host's
-publishing setting.
 
 ## Correction in 1.0.0
 

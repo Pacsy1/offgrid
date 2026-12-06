@@ -36,6 +36,7 @@ import * as ProviderSessionManager from "../../apps/server/src/orchestration-v2/
 import * as ThreadManagementService from "../../apps/server/src/orchestration-v2/ThreadManagementService.ts";
 import * as PeerForwarding from "../../apps/server/src/peer/PeerForwarding.ts";
 import * as PeerLinkRequests from "../../apps/server/src/peer/PeerLinkRequests.ts";
+import * as ThreadHandoff from "../../apps/server/src/peer/handoff/ThreadHandoff.ts";
 import * as PeerLinks from "../../apps/server/src/peer/PeerLinks.ts";
 import * as RemoteDelegation from "../../apps/server/src/peer/RemoteDelegation.ts";
 import * as SqlitePersistence from "../../apps/server/src/persistence/Sqlite.ts";
@@ -103,7 +104,12 @@ export const makeBackgroundWait = Effect.fn("evaluateMcpToolUse.makeBackgroundWa
       Layer.provide(Layer.mock(ThreadMetadataMcpService.ThreadMetadataMcpService)({})),
       Layer.provide(threads),
       Layer.provide(Layer.mock(PeerForwarding.PeerForwarding)({})),
-      Layer.provide(Layer.mock(PeerLinkRequests.PeerLinkRequests)({})),
+      Layer.provide(
+        Layer.merge(
+          Layer.mock(PeerLinkRequests.PeerLinkRequests)({}),
+          Layer.mock(ThreadHandoff.ThreadHandoff)({}),
+        ),
+      ),
       Layer.provide(Layer.mock(PeerLinks.PeerLinks)({})),
       Layer.provide(Layer.mock(RemoteDelegation.RemoteDelegation)({})),
     ),
@@ -112,7 +118,8 @@ export const makeBackgroundWait = Effect.fn("evaluateMcpToolUse.makeBackgroundWa
   // The registry keeps each tool's handler; its public type lists only definitions.
   const tools = Context.get(context, McpServer.McpServer).tools as ReadonlyArray<Entry>;
   const entry = tools.find((tool) => tool.tool.name === "offgrid_background_wait");
-  if (entry === undefined) return yield* Effect.die(new Error("Offgrid has no offgrid_background_wait."));
+  if (entry === undefined)
+    return yield* Effect.die(new Error("Offgrid has no offgrid_background_wait."));
   const scope: McpInvocationContext.McpThreadInvocationScope = {
     environmentId: EnvironmentId.make("00000000-0000-4000-8000-0000000000e0"),
     requestNamespace: "mcp-tool-use-eval",
@@ -146,7 +153,9 @@ export const makeBackgroundWait = Effect.fn("evaluateMcpToolUse.makeBackgroundWa
       .flatMap((part) => (part.type === "text" ? [part.text] : []))
       .join("\n");
     if (text === "Tool execution failed due to an internal server error.") {
-      return yield* Effect.die(new Error("offgrid_background_wait hit a defect in Offgrid or the eval."));
+      return yield* Effect.die(
+        new Error("offgrid_background_wait hit a defect in Offgrid or the eval."),
+      );
     }
     return { text, isError: result.isError === true };
   });
