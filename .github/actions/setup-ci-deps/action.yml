@@ -42,19 +42,26 @@ runs:
     # this exact version is installed. A cache hit already has everything, so
     # skip setup-vp and do its remaining work here. This keeps npm outages from
     # failing jobs.
+    # A cache entry can restore without vp under $HOME (seen on Windows arm64); setup-vp then installs it.
     - name: Use cached Vite+
+      id: vp_cached
       if: steps.vp_cache.outputs.cache-hit == 'true'
       shell: bash
       run: |
+        if [ ! -e "$HOME/.vite-plus/bin/vp" ] && [ ! -e "$HOME/.vite-plus/bin/vp.exe" ]; then
+          echo "The Vite+ cache restored without vp; installing it instead."
+          exit 0
+        fi
         # GITHUB_PATH entries reach Windows processes raw, so a Git Bash /c/... path breaks them.
         if command -v cygpath >/dev/null; then cygpath -w "$HOME/.vite-plus/bin"; else echo "$HOME/.vite-plus/bin"; fi >> "$GITHUB_PATH"
         "$HOME/.vite-plus/bin/vp" env use "${{ steps.vp.outputs.node }}"
+        echo "ok=true" >> "$GITHUB_OUTPUT"
 
     # vp gives each Node.js download attempt 10 minutes by default, so one
     # stalled stream holds the job that long. It retries 3 times and resumes
     # partial bytes, so a shorter limit costs a slow download only a retry.
     - name: Setup Vite+
-      if: steps.vp_cache.outputs.cache-hit != 'true'
+      if: steps.vp_cached.outputs.ok != 'true'
       uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1.15.0
       env:
         VP_DOWNLOAD_TIMEOUT: "120"
@@ -65,7 +72,7 @@ runs:
 
     # vp downloads pnpm on first use, which would otherwise be after the save.
     - name: Fetch pnpm
-      if: steps.vp.outputs.version != '' && steps.vp_cache.outputs.cache-hit != 'true'
+      if: steps.vp.outputs.version != '' && steps.vp_cached.outputs.ok != 'true'
       shell: bash
       run: vp pm cache dir
 
