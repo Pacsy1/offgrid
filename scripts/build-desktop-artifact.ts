@@ -1100,8 +1100,8 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
   ];
 }
 
-// The server compile cache and the Cursor SDK binaries add about 50 files to the Windows payload.
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 120;
+// Loose files slow NSIS installs. Web assets over LARGE_ASSET_BYTES count toward this too.
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 90;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {
@@ -3741,7 +3741,12 @@ export const validateWindowsPackagedPayload = Effect.fn(
     }
   }
 
-  const fileCount = yield* countPayloadFiles(packagedAppDir);
+  // Only builds made on Windows carry this cache: one small file per server chunk.
+  const compileCacheDir = path.join(resourcesDir, "server-compile-cache");
+  const compileCacheFiles = (yield* fs.exists(compileCacheDir))
+    ? yield* countPayloadFiles(compileCacheDir)
+    : 0;
+  const fileCount = (yield* countPayloadFiles(packagedAppDir)) - compileCacheFiles;
   if (fileCount > fileLimit) {
     return yield* new WindowsPackagedPayloadValidationError({
       reason: "file-limit-exceeded",
