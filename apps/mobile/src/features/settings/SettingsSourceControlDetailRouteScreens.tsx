@@ -9,11 +9,9 @@ import {
   sourceControlClients,
   sourceControlProviderSummary,
 } from "@offgrid/client-runtime/source-control-clients";
-import {
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type SourceControlProviderKind,
-} from "@offgrid/contracts";
+import { AuthSettingsWriteScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";

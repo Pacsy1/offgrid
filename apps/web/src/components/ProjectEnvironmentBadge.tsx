@@ -1,4 +1,5 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@offgrid/contracts/environment";
 import { useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";

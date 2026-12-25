@@ -1,5 +1,5 @@
 import { pullRequestChecksRefreshIntervalMs } from "@offgrid/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@offgrid/contracts";
+import type { PullRequestCheck } from "@offgrid/contracts/pullRequest";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

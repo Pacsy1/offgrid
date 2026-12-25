@@ -1,6 +1,7 @@
 import { canCreateProjectInEnvironment } from "@offgrid/client-runtime/operations/projects";
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/shell";
-import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@offgrid/contracts";
+import { AuthSourceControlWriteScope } from "@offgrid/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@offgrid/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@offgrid/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@offgrid/contracts/speech";
 import { expect } from "e2e";
 
 import { test, WEB } from "./offgrid.ts";
@@ -44,6 +44,7 @@ test(
     await offgrid.open("/settings/voice");
     await screen.getByRole("combobox", "Transcribe with").tap();
     await screen.getByRole("option").nth(1).tap();
+    await screen.getByRole("button", "Advanced", { exact: true }).tap();
     await screen.getByRole("button", /^Filter by language/).focus();
     await browser.keyboard.press("Enter");
     const search = browser.locator('[placeholder="Search languages"]');

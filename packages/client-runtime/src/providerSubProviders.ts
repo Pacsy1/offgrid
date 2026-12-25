@@ -1,4 +1,4 @@
-import type { ServerProviderSubProvider } from "@offgrid/contracts";
+import type { ServerProviderSubProvider } from "@offgrid/contracts/server";
 
 export interface SubProviderGroup<Model> {
   readonly subProvider: ServerProviderSubProvider;

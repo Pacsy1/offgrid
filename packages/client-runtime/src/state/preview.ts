@@ -1,8 +1,10 @@
-import { HtmlPreviewColor, WS_METHODS, type ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import { HtmlPreviewColor } from "@offgrid/contracts/preview";
+import { WS_METHODS } from "@offgrid/contracts/rpc";
 import type { HtmlRenderTheme } from "@offgrid/shared/htmlRender";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import {

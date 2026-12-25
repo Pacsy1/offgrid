@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@offgrid/contracts";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import type { ClientSettings } from "@offgrid/contracts/settings";
 import { msg, type Msg } from "gt-react";
 
@@ -103,6 +103,8 @@ function loadNotificationBuffer(context: AudioContext, url: string): Promise<Aud
 
 /** Called from a gesture so browsers allow later background playback. */
 export function unlockNotificationAudio() {
+  // Firefox's dom.webaudio.enabled=false removes AudioContext.
+  if (typeof AudioContext === "undefined") return;
   const firstUnlock = audioContext === undefined;
   audioContext ??= new AudioContext();
   void audioContext.resume().catch(() => undefined);

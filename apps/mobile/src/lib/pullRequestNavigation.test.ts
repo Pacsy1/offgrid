@@ -1,4 +1,4 @@
-import { ProjectId } from "@offgrid/contracts";
+import { ProjectId } from "@offgrid/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestCandidateForIssueLink } from "./pullRequestNavigation";

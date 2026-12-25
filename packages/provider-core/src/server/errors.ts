@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import * as Schema from "effect/Schema";
 
 export class ProviderDriverError extends Schema.TaggedError<ProviderDriverError>()(

@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@offgrid/contracts";
+import type { DesktopBridge } from "@offgrid/contracts/ipc";
 
 const SNAP_SHOT_FOCUS_EVENT = "offgrid:focus-composer";
 

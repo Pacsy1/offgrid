@@ -1,20 +1,23 @@
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@offgrid/contracts/device";
+import type {
+  ProviderInstanceConfig,
+  ProviderInstanceId,
+} from "@offgrid/contracts/providerInstance";
 import {
   AntigravitySettings,
   ClaudeSettings,
   CloudSpeechCredentials,
   CodexSettings,
-  EasDeviceHostConfig,
-  type ProviderInstanceConfig,
-  type ProviderInstanceId,
-  type ServerSettings,
-  type SettingsSecretValue,
-  SimlockDeviceHostConfig,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-  type UsageLimitSourceId,
-  isSecretReference,
   secretSettingsFields,
-} from "@offgrid/contracts";
+  type ServerSettings,
+} from "@offgrid/contracts/settings";
+import {
+  type SettingsSecretValue,
+  isSecretReference,
+} from "@offgrid/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@offgrid/contracts/usageLimitSourceId";
 import * as Predicate from "effect/Predicate";
 import { acpRegistryClient } from "@offgrid/provider-acp-registry/client";
 import { cursorClient } from "@offgrid/provider-cursor/client";

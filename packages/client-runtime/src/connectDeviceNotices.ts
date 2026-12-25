@@ -1,4 +1,4 @@
-import type { AuthConnectDevice } from "@offgrid/contracts";
+import type { AuthConnectDevice } from "@offgrid/contracts/auth";
 
 /**
  * Offgrid Connect device keys first seen on a host after `seenThrough`, a host-clock watermark each

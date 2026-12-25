@@ -1,9 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProviderDriverKind } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
 import { T, Var } from "gt-react";
 import { InfoIcon } from "lucide-react";
 
-import { serverEnvironment } from "../../state/server";
+import { providersIgnoringCheckedAtAtom } from "../../state/server";
 import { Alert, AlertDescription } from "../ui/alert";
 
 const PROVIDER_NAMES = new Map<string, string>([
@@ -19,13 +20,15 @@ export function MultipleAccountsNote({
   readonly environmentId: EnvironmentId;
   readonly driver: ProviderDriverKind;
 }) {
-  const providers = useAtomValue(serverEnvironment.providersValueAtom(environmentId));
   const providerName = PROVIDER_NAMES.get(driver);
-  const hasSignedInAccount =
-    providerName !== undefined &&
-    providers?.some(
-      (provider) => provider.driver === driver && provider.auth.status === "authenticated",
-    );
+  const hasSignedInAccount = useAtomValue(
+    providersIgnoringCheckedAtAtom(environmentId),
+    (providers) =>
+      providerName !== undefined &&
+      providers.some(
+        (provider) => provider.driver === driver && provider.auth.status === "authenticated",
+      ),
+  );
   if (!hasSignedInAccount) return null;
   return (
     <Alert variant="info" role="note">

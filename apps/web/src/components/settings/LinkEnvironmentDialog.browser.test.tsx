@@ -1,8 +1,8 @@
 import { ANOTHER_ADDRESS } from "@offgrid/client-runtime/link-request";
-import { EnvironmentId } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { page, userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 

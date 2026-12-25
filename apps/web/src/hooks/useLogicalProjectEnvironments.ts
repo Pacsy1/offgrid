@@ -1,11 +1,8 @@
 import { availableScratchWorkspaceRoot } from "@offgrid/client-runtime/operations/projects";
 import { isScratchProject } from "@offgrid/client-runtime/state/projects";
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/shell";
-import {
-  type EnvironmentId,
-  type ProjectId,
-  resolveEnvironmentMachineKind,
-} from "@offgrid/contracts";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@offgrid/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import {

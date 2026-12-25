@@ -1,21 +1,24 @@
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@offgrid/contracts/device";
 import {
-  CLOUD_SPEECH_LABELS,
-  CloudSpeechProvider,
-  EasDeviceHostConfig,
-  isSecretReference,
-  secretReferencesInSettings,
   type ServerSettings,
-  SimlockDeviceHostConfig,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/settings";
+import {
+  isSecretReference,
+  secretReferencesInSettings,
+} from "@offgrid/contracts/settingsSecretValue";
+import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@offgrid/contracts/speech";
 import { getProviderClient } from "@offgrid/client-runtime/provider-clients";
 import { sourceControlClients } from "@offgrid/client-runtime/source-control-clients";
-import { msg } from "gt-react";
+import { mSource, msg } from "gt-react";
 
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 
-import { deriveProviderSettingsFields, type SettingsFormDefinition } from "./ProviderSettingsForm";
+import {
+  deriveProviderSettingsFields,
+  type SettingsFormDefinition,
+} from "@offgrid/client-runtime/provider-settings-form";
 
 type SecretUseSettings = Pick<
   ServerSettings,
@@ -37,7 +40,7 @@ interface SecretProviderUse {
 export function secretProviderUses(
   settings: SecretUseSettings,
   providerId: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): ReadonlyArray<SecretProviderUse> {
   const uses = (
     definition: SettingsFormDefinition,

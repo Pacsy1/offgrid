@@ -1,12 +1,6 @@
-import {
-  EventId,
-  NodeId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ThreadId,
-  TurnItemId,
-  type OrchestrationV2DomainEvent,
-} from "@offgrid/contracts";
+import { EventId, NodeId, ThreadId, TurnItemId } from "@offgrid/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@offgrid/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

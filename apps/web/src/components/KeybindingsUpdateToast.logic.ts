@@ -1,4 +1,4 @@
-import type { ServerConfigStreamEvent } from "@offgrid/contracts";
+import type { ServerConfigStreamEvent } from "@offgrid/contracts/server";
 
 const KEYBINDINGS_TOAST_COOLDOWN_MS = 2_000;
 

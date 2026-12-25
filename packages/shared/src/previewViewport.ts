@@ -1,9 +1,9 @@
-import type {
-  PreviewAutomationResizeInput,
-  PreviewViewportPresetId,
-  PreviewViewportSetting,
-} from "@offgrid/contracts";
-import { PREVIEW_VIEWPORT_PRESET_IDS } from "@offgrid/contracts";
+import {
+  type PreviewViewportPresetId,
+  type PreviewViewportSetting,
+  PREVIEW_VIEWPORT_PRESET_IDS,
+} from "@offgrid/contracts/preview";
+import type { PreviewAutomationResizeInput } from "@offgrid/contracts/previewAutomation";
 
 export interface PreviewViewportPreset {
   readonly id: PreviewViewportPresetId;

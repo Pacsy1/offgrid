@@ -2,7 +2,7 @@ import {
   ConnectionTransientError,
   PrimaryConnectionTarget,
 } from "@offgrid/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import { ConnectionCatalogDocument, Persistence } from "@offgrid/client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

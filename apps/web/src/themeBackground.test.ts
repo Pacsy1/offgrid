@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const query = vi.hoisted(() => vi.fn());

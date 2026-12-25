@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@offgrid/contracts";
+import { resolveAccessEnvironmentId } from "@offgrid/client-runtime/environment-access";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
-import { resolveAccessEnvironmentId } from "./ConnectionsSettings.logic";
 import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";
 
 /**

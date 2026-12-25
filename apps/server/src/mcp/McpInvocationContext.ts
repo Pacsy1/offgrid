@@ -1,16 +1,17 @@
+import type { AuthMcpClientAccess } from "@offgrid/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type {
+  OrchestrationV2LinkedSender,
+  OrchestrationV2ThreadReference,
+} from "@offgrid/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@offgrid/contracts/orchestratorMcp";
 import {
-  type AgentFeedbackMode,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
   McpCapabilityUnavailableError,
-  OrchestratorMcpFailure,
   PreviewAutomationUnavailableError,
-  type ProviderInstanceId,
-  type ProviderInteractionMode,
-  type OrchestrationV2LinkedSender,
-  type RuntimeMode,
-  type ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/previewAutomation";
+import type { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@offgrid/contracts/providerPolicy";
+import type { AgentFeedbackMode } from "@offgrid/contracts/settings";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -80,6 +81,16 @@ export const LINK_EXPIRES_AT_HEADER = "offgrid-link-expires-at";
  */
 export const SENDER_THREAD_HEADER = "offgrid-sender-thread";
 
+/** A header because older peers reject unknown tool arguments. */
+export const QUESTION_CURSOR_HEADER = "offgrid-question-cursor";
+
+/**
+ * `Offgrid-Link-Label: <URI-encoded name>`: a linked environment's current name. The
+ * session keeps the name it had when it paired, so a rename reaches here this way.
+ * Read only from a linked client.
+ */
+export const LINK_LABEL_HEADER = "offgrid-link-label";
+
 export interface ClientModes {
   readonly runtimeMode: RuntimeMode;
   readonly interactionMode: ProviderInteractionMode;
@@ -148,13 +159,14 @@ export const withRuntimeModeCeiling = (
 
 /** Thread callers default to their own thread; client callers need thread for tools that act as the caller. */
 export interface McpInvocationScope {
+  readonly questionCursor?: string | undefined;
   readonly environmentId: EnvironmentId;
   readonly capabilities: ReadonlySet<McpCapability>;
   readonly issuedAt: number;
   readonly requestNamespace: string;
   readonly thread: McpThreadCaller | undefined;
   readonly client: McpClientCaller | undefined;
-  /** False while the Linked environments beta is off here; `/mcp` reads it per request. */
+  /** False while a managed policy turns links off here. */
   readonly linkedEnvironments?: boolean;
   /** The Agent feedback mode here; `/mcp` reads it per request. Unset is off. */
   readonly agentFeedback?: AgentFeedbackMode;
@@ -162,6 +174,8 @@ export interface McpInvocationScope {
   readonly runtimeModeCeiling?: RuntimeMode | undefined;
   /** True while Labs → Workflows is on here; `/mcp` reads it per request. Unset is off. */
   readonly workflows?: boolean;
+  /** True while Labs → Thread groups is on here; `/mcp` reads it per request. Unset is off. */
+  readonly threadGroups?: boolean;
   /**
    * The origin this `/mcp` request reached, e.g. an Offgrid Connect tunnel. Hosted clients cannot
    * see the URL they were configured with, so links they must fetch carry it. Unset in-process.
@@ -172,6 +186,12 @@ export interface McpInvocationScope {
   /** Set from `offgrid-tool-exposure` when an ACP client defers optional Offgrid MCP tools. */
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
+
+/** The thread whose agent is calling: one here, or a linked environment's calling through its link. */
+export const callerThread = (
+  scope: Pick<McpInvocationScope, "thread" | "client">,
+): OrchestrationV2ThreadReference | undefined =>
+  scope.thread === undefined ? scope.client?.senderThread : { threadId: scope.thread.threadId };
 
 /**
  * Offgrid renders `offgrid-thread://` links as thread chips. Other MCP clients cannot open them, so
@@ -245,11 +265,18 @@ export const linkedCallersOnly = (): boolean => {
   return scope?.client?.linked === true;
 };
 
-/** `McpSchema.EnabledWhen` for tools that only serve links, hidden while the beta is off. */
+/** `McpSchema.EnabledWhen` for tools that only serve links, hidden while a policy turns them off. */
 export const hiddenWhileLinksOff = (): boolean => {
   const fiber = Fiber.getCurrent();
   const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
   return scope?.linkedEnvironments !== false;
+};
+
+/** `McpSchema.EnabledWhen` for thread group tools. Discovery only: the handler refuses the call too. */
+export const hiddenWhileThreadGroupsOff = (): boolean => {
+  const fiber = Fiber.getCurrent();
+  const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
+  return scope?.threadGroups === true;
 };
 
 /** `McpSchema.EnabledWhen` for workflow event types: outside clients only, while Workflows is on. */

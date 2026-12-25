@@ -1,7 +1,5 @@
-import {
-  OrchestrationDispatchCommandError,
-  OrchestrationV2ThreadLaunchError,
-} from "@offgrid/contracts";
+import { OrchestrationDispatchCommandError } from "@offgrid/contracts/orchestrationDispatch";
+import { OrchestrationV2ThreadLaunchError } from "@offgrid/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 
 const isOrchestrationDispatchCommandError = Schema.is(OrchestrationDispatchCommandError);

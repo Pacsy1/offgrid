@@ -4,7 +4,7 @@ import {
   type IssueComment,
   type IssueEvent,
   type IssueState,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/issue";
 import {
   IssueTrackerError,
   type IssueScopeTarget,

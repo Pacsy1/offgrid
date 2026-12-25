@@ -2,8 +2,8 @@
 import type {
   ProviderInstanceConfigMap,
   ProviderInstanceId,
-  SecretReference,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/providerInstance";
+import type { SecretReference } from "@offgrid/contracts/secretReference";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

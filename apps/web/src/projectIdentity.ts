@@ -1,5 +1,5 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@offgrid/contracts";
+import type { ProjectIconColor } from "@offgrid/contracts/project";
 import { projectMonogram } from "@offgrid/shared/projectMonogram";
 
 export interface ProjectIdentity {

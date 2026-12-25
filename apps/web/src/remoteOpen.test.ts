@@ -4,7 +4,8 @@ import {
   SshConnectionProfile,
   SshConnectionTarget,
 } from "@offgrid/client-runtime/connection";
-import { buildRemoteOpenUrl, EnvironmentId } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { buildRemoteOpenUrl } from "@offgrid/contracts/editor";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 

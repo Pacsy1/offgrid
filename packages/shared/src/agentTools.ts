@@ -1,4 +1,6 @@
-import type { ServerSettings, ThreadToolOverrides } from "@offgrid/contracts";
+import type { ThreadToolOverrides } from "@offgrid/contracts/agentTools";
+import type { ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ServerSettings } from "@offgrid/contracts/settings";
 
 import { mergeProjectDisabledSkills } from "./projectSettings.ts";
 
@@ -7,6 +9,46 @@ type EffectiveTools = Pick<ServerSettings, "disabledSkills" | "mcpServers">;
 export function isSkillDisabled(disabledSkills: ReadonlyArray<string>, name: string): boolean {
   const lowered = name.toLowerCase();
   return disabledSkills.some((entry) => entry.toLowerCase() === lowered);
+}
+
+/** Whether Offgrid itself gives agents a server named `name`, on the environment or in any project. */
+export function isOffgridMcpServer(
+  settings: Pick<ServerSettings, "mcpServers" | "projectSettingsOverrides">,
+  name: string,
+): boolean {
+  return (
+    Object.hasOwn(settings.mcpServers, name) ||
+    Object.values(settings.projectSettingsOverrides).some(
+      (project) => project?.mcpServers?.[name]?.transport !== undefined,
+    )
+  );
+}
+
+/**
+ * Whether Offgrid's agent sessions skip the agent's own server `name`. A server Offgrid gives agents has its
+ * own switch in `mcpServers`, so the list never reaches it.
+ */
+export function isAgentMcpServerOff(
+  settings: Pick<
+    ServerSettings,
+    "disabledAgentMcpServers" | "mcpServers" | "projectSettingsOverrides"
+  >,
+  name: string,
+): boolean {
+  return settings.disabledAgentMcpServers.includes(name) && !isOffgridMcpServer(settings, name);
+}
+
+/** Whether a command server starts with every session. A project's own server has its own choice. */
+export function mcpServerStartsEagerly(
+  settings: Pick<ServerSettings, "eagerMcpServers" | "projectSettingsOverrides">,
+  projectId: ProjectId | null | undefined,
+  name: string,
+): boolean {
+  const own =
+    projectId == null
+      ? undefined
+      : settings.projectSettingsOverrides[projectId]?.mcpServers?.[name];
+  return (own?.transport && own.eager) ?? settings.eagerMcpServers.includes(name);
 }
 
 function switchesEqual(

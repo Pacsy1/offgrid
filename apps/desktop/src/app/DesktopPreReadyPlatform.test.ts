@@ -16,6 +16,7 @@ const {
   execFileSyncMock,
   readFileSyncMock,
   symlinkSyncMock,
+  readlinkSyncMock,
 } = vi.hoisted(() => ({
   appendSwitchMock: vi.fn(),
   getSwitchValueMock: vi.fn(),
@@ -28,10 +29,12 @@ const {
   execFileSyncMock: vi.fn(),
   readFileSyncMock: vi.fn(),
   symlinkSyncMock: vi.fn(),
+  readlinkSyncMock: vi.fn(),
 }));
 
 vi.mock("electron", () => ({
   app: {
+    on: vi.fn(),
     setDesktopName: setDesktopNameMock,
     getVersion: () => "0.0.37",
     isPackaged: true,
@@ -54,6 +57,7 @@ vi.mock("node:fs", () => ({
   writeFileSync: writeFileSyncMock,
   copyFileSync: copyFileSyncMock,
   symlinkSync: symlinkSyncMock,
+  readlinkSync: readlinkSyncMock,
 }));
 
 vi.mock("node:child_process", () => ({
@@ -76,6 +80,7 @@ describe("DesktopPreReadyPlatform", () => {
     execFileSyncMock.mockReset();
     readFileSyncMock.mockReset().mockReturnValue("{}");
     symlinkSyncMock.mockReset();
+    readlinkSyncMock.mockReset();
   });
 
   it.effect.each([
@@ -120,6 +125,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
+                OFFGRID_HOME: " /home/alice/.offgrid-desktop ",
               }),
             ),
           ),
@@ -128,6 +134,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.equal(identity.desktopName, "com.offgrid.Offgrid.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.offgrid.Offgrid/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
+        assert.include(identity.handler ?? "", "OFFGRID_HOME='/home/alice/.offgrid-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=Offgrid (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/offgrid;");
         assert.include(
@@ -184,4 +191,32 @@ describe("DesktopPreReadyPlatform", () => {
       ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
     },
   );
+
+  it.effect("keeps the .deb entry on the link a running instance registered", () => {
+    vi.stubEnv("VITE_DEV_SERVER_URL", "");
+    getSwitchValueMock.mockReturnValue("");
+    const execPath = process.execPath;
+    process.execPath = "/opt/Offgrid (Beta)/offgrid";
+    readlinkSyncMock.mockReturnValue(process.execPath);
+
+    return Effect.scoped(
+      Effect.gen(function* () {
+        yield* Layer.build(
+          DesktopPreReadyPlatform.layer.pipe(
+            Layer.provide(Layer.succeed(HostProcess.Platform, "linux")),
+            Layer.provide(DesktopConfig.layerTest({ XDG_DATA_HOME: "/xdg" })),
+          ),
+        );
+        const entry = writeFileSyncMock.mock.calls.find(([path]) => path.endsWith(".desktop"))?.[1];
+        assert.include(String(entry), "Exec=/xdg/com.offgrid.Offgrid/offgrid %U");
+      }),
+    ).pipe(
+      Effect.ensuring(
+        Effect.sync(() => {
+          process.execPath = execPath;
+          vi.unstubAllEnvs();
+        }),
+      ),
+    );
+  });
 });

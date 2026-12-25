@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { formatAttachmentSize } from "@offgrid/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { useMessages } from "gt-react";

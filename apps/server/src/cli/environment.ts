@@ -1,11 +1,11 @@
+import { AuthMcpClientAccess } from "@offgrid/contracts/auth";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { ENVIRONMENT_NAME_MAX_LENGTH } from "@offgrid/contracts/environment";
 import {
-  AuthMcpClientAccess,
-  ENVIRONMENT_NAME_MAX_LENGTH,
-  EnvironmentId,
   PeerLinkError,
   peerLinkFailureKind,
   type PeerLinkSummary,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/peerLink";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -21,7 +21,6 @@ import * as CliError from "effect/cli/CliError";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 import * as GlobalFlag from "effect/cli/GlobalFlag";
-import * as FetchHttpClient from "effect/http/FetchHttpClient";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../config.ts";
@@ -60,13 +59,7 @@ const runWithPeerLinks = Effect.fn("environment.runWithPeerLinks")(function* <A,
     ),
     Effect.provide(
       PeerLinks.layer.pipe(
-        Layer.provide(
-          Layer.mergeAll(
-            ServerSecretStore.layer,
-            SqlitePersistence.layerCliConfig,
-            FetchHttpClient.layer,
-          ),
-        ),
+        Layer.provide(Layer.mergeAll(ServerSecretStore.layer, SqlitePersistence.layerCliConfig)),
         Layer.provide(ServerEnvironment.layer.pipe(Layer.provide(ServerSecretStore.layer))),
         Layer.provide(
           ServerSettings.layer.pipe(
@@ -218,7 +211,7 @@ const environmentLinkCommand = Command.make("link", {
   ...authLocationFlags,
   url: Argument.String("url").pipe(
     Argument.withDescription(
-      "Where the other environment answers: its Offgrid Connect, Tailscale, LAN or loopback address.",
+      "Where the other environment answers: its Tailscale, LAN or loopback address.",
     ),
     Argument.optional,
   ),

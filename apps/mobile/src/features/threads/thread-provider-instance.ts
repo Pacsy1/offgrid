@@ -5,7 +5,7 @@ import {
   createThreadRowProviderInstanceResolver,
   type ThreadRowProviderInstance,
 } from "@offgrid/client-runtime/state/thread-provider-instance";
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 

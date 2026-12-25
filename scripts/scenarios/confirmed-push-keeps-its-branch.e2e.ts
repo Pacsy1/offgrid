@@ -58,7 +58,7 @@ test(
       }).pipe(Effect.scoped),
     );
     const thread = await offgrid.thread({ project, title: "Push work", messages: ["Start"] });
-    await offgrid.open(thread);
+    await offgrid.open(thread, { threadDetailsItems: { gitActions: true } });
     await screen.getByRole("button", "Git action options").tap();
     await screen.getByRole("menuitem", "Push", { exact: true }).tap();
     const confirm = screen.getByRole("button", "Push to main", { exact: true });

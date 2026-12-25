@@ -5,14 +5,15 @@ import { Image } from "expo-image";
 import { memo, useLayoutEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/models";
-import type { EnvironmentId, ProjectIconOverride } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ProjectIconOverride } from "@offgrid/contracts/project";
 import {
   getProjectFaviconCacheKey,
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
 } from "@offgrid/shared/projectFavicon";
 import { useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { projectFaviconUrlAtom } from "../state/assets";
 import {
@@ -132,7 +133,10 @@ function FallbackProjectFavicon(props: {
   );
 }
 
-function ProjectIconGlyphView(props: { readonly glyph: ProjectIconGlyph; readonly size: number }) {
+export function ProjectIconGlyphView(props: {
+  readonly glyph: ProjectIconGlyph;
+  readonly size: number;
+}) {
   const { glyph, size } = props;
   if (glyph.kind === "emoji") {
     return (

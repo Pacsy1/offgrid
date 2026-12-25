@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { EnvironmentId, McpServerName, ProviderInstanceId, ThreadId } from "@offgrid/contracts";
+import { McpServerName } from "@offgrid/contracts/agentTools";
+import { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 
 import { acpMcpContext, acpUnnamedTextEndsInsideCode } from "./adapter.ts";
 

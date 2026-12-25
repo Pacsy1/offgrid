@@ -1,8 +1,6 @@
-import type {
-  ExecutionEnvironmentCapabilities,
-  ThreadId,
-  ThreadPullRequestKey,
-} from "@offgrid/contracts";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@offgrid/contracts/environment";
+import type { ThreadPullRequestKey } from "@offgrid/contracts/threadPullRequest";
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { normalizeThreadPullRequestKey } from "./threadPullRequests.ts";
 

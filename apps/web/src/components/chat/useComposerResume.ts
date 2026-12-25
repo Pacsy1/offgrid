@@ -1,12 +1,8 @@
-import { msg } from "gt-react";
+import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@offgrid/client-runtime/errors";
-import { m } from "~/i18n/messages";
-import {
-  type EnvironmentId,
-  type ProviderInteractionMode,
-  type RunId,
-  type RuntimeMode,
-} from "@offgrid/contracts";
+
+import type { EnvironmentId, RunId } from "@offgrid/contracts/baseSchemas";
+import type { ProviderInteractionMode, RuntimeMode } from "@offgrid/contracts/providerPolicy";
 import type { EnvironmentThreadShell } from "@offgrid/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
@@ -56,6 +52,7 @@ interface ComposerResumeInput {
  * in its queue. Shares the per-route send lock with the composer's send paths.
  */
 export function useComposerResume(input: ComposerResumeInput) {
+  const m = useMessages();
   const {
     environmentId,
     routeThreadKey,

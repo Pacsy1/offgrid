@@ -3,10 +3,12 @@ import {
   COMPOSER_CONTEXT_PAGE_URL_MAX_CHARS,
   COMPOSER_CONTEXT_SHORT_STRING_MAX_CHARS,
   COMPOSER_CONTEXT_TAG_NAME_MAX_CHARS,
-  type PickedElementPayload,
-  type PickedElementStackFrame,
-  type PreviewAnnotationPayload,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/composerContext";
+import type {
+  PickedElementPayload,
+  PickedElementStackFrame,
+  PreviewAnnotationPayload,
+} from "@offgrid/contracts/ipc";
 import { splitsSurrogatePair } from "@offgrid/shared/assistantCitations";
 
 const ELEMENT_CONTEXT_HTML_PREVIEW_LIMIT = 4000;
@@ -23,7 +25,7 @@ export interface ElementContextSelection {
   styles: string;
 }
 
-function truncateString(value: string, limit: number): string {
+export function truncateString(value: string, limit: number): string {
   if (value.length <= limit) return value;
   const cut = Math.max(0, limit - 1);
   return `${value.slice(0, splitsSurrogatePair(value, cut) ? cut - 1 : cut)}…`;

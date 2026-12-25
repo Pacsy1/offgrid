@@ -1,5 +1,5 @@
 import * as SecretResolverCore from "@offgrid/secret-provider-core/server/SecretResolver";
-import type { ServerSettings } from "@offgrid/contracts";
+import type { ServerSettings } from "@offgrid/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

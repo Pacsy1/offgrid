@@ -1,4 +1,4 @@
-import type { ManagedPolicyDocument } from "@offgrid/contracts";
+import type { ManagedPolicyDocument } from "@offgrid/contracts/managedPolicy";
 import {
   WINDOWS_POLICY_KEY,
   WINDOWS_POLICY_GROUPS,
@@ -76,7 +76,7 @@ const policies = (): ReadonlyArray<Policy> => [
   {
     id: "Clients",
     title: "Allowed clients",
-    help: "What may connect to Offgrid on this machine.\n\nWithout Remote, Offgrid only listens on this machine, does not create pairing links, signs out devices that paired earlier, and turns Offgrid Connect off. Check at least one client.\n\nDisabled or Not Configured: no restriction.",
+    help: "What may connect to Offgrid on this machine.\n\nWithout Remote, Offgrid only listens on this machine, does not create pairing links, and signs out devices that paired earlier. Check at least one client.\n\nDisabled or Not Configured: no restriction.",
     elements: [
       {
         kind: "checkbox",
@@ -102,12 +102,6 @@ const policies = (): ReadonlyArray<Policy> => [
     ],
   },
   {
-    id: "Connect",
-    title: "Allow Offgrid Connect",
-    help: "Disabled turns Offgrid Connect off and unlinks this machine. Other remote access still follows Allowed clients.\n\nEnabled or Not Configured leaves Offgrid Connect available.",
-    toggle: "Connect",
-  },
-  {
     id: "WebhookTasks",
     title: "Allow webhook tasks",
     help: "Disabled stops scheduled tasks from using webhook triggers. Existing webhook tasks are kept but do not run.",
@@ -130,6 +124,18 @@ const policies = (): ReadonlyArray<Policy> => [
     title: "Allow project worktree layout commands",
     help: "Disabled stops Offgrid from running the worktreeLayout commands a project's offgrid.json declares, whether or not a user approved them. Such a project gets no new worktree threads; existing thread folders are restored and removed without the project's commands.",
     toggle: "WorktreeLayoutCommands",
+  },
+  {
+    id: "LinkedEnvironments",
+    title: "Allow linked environments",
+    help: "Disabled stops this machine from linking to other environments and from accepting links. Existing links stop working but can still be unlinked.",
+    toggle: "LinkedEnvironments",
+  },
+  {
+    id: "McpGateway",
+    title: "Allow the MCP gateway",
+    help: "Disabled stops Offgrid from signing in to MCP servers and from starting its command servers on demand in Claude sessions. Agents sign in and start servers themselves.",
+    toggle: "McpGateway",
   },
   {
     id: "AllowedDrivers",

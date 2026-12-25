@@ -50,9 +50,9 @@ export function resolveCloudPublicConfig(extra: ExpoExtra = Constants.expoConfig
   } satisfies CloudPublicConfig;
 }
 
+/** Offgrid ships without Connect; see the web app's `cloud/publicConfig.ts`. */
 export function hasCloudPublicConfig(): boolean {
-  const config = resolveCloudPublicConfig();
-  return Boolean(config.clerk.publishableKey && config.clerk.jwtTemplate && config.relay.url);
+  return false;
 }
 
 export function resolveRelayClerkTokenOptions() {

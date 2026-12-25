@@ -1,4 +1,4 @@
-import { ThreadId } from "@offgrid/contracts";
+import { ThreadId } from "@offgrid/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

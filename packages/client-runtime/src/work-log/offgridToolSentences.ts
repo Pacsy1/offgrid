@@ -1996,4 +1996,38 @@ const OFFGRID_TOOL_SENTENCES: ReadonlyMap<string, OffgridToolSentence> = new Map
         )}`,
     },
   ],
+  [
+    "Write\nWriting\nWrote\nT3 feedback",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Writing Offgrid feedback",
+            completed: "Wrote Offgrid feedback",
+            failed: "Failed to write Offgrid feedback",
+            declined: "Declined to write Offgrid feedback",
+            stopped: "Stopped writing Offgrid feedback",
+            other: "Writing Offgrid feedback",
+          },
+        )}`,
+    },
+  ],
+  [
+    "Search\nSearching\nSearched\nT3 tools",
+    {
+      detail: ({ status }: { status: string }) =>
+        msg`${select(
+          { status },
+          {
+            inProgress: "Searching Offgrid tools",
+            completed: "Searched Offgrid tools",
+            failed: "Failed to search Offgrid tools",
+            declined: "Declined to search Offgrid tools",
+            stopped: "Stopped searching Offgrid tools",
+            other: "Searching Offgrid tools",
+          },
+        )}`,
+    },
+  ],
 ]);

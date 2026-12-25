@@ -1,4 +1,5 @@
-import type { ComposerContextRecord, EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@offgrid/contracts/composerContext";
 import { imageMimeType } from "@offgrid/shared/image";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { composerImageGallery } from "./composerImageGallery";

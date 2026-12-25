@@ -1,14 +1,17 @@
 import type {
   EnvironmentCloudLinkStateResult,
   EnvironmentConnectReachability,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/environmentHttp";
 import type { Discovery } from "@offgrid/client-runtime/relay";
 import type { RelayManagedEndpoint } from "@offgrid/contracts/relay";
 
-import { msg } from "gt-react";
+import { mSource, msg } from "gt-react";
 
-import { isManagedTunnelActive, offgridConnectMcpUrl } from "~/cloud/offgridConnectState";
-import { m, type MessageResolver } from "~/i18n/messages";
+import {
+  isManagedTunnelActive,
+  offgridConnectMcpUrl,
+} from "@offgrid/client-runtime/offgrid-connect-state";
+import type { MessageResolver } from "~/i18n/messages";
 
 type Unreachable = Extract<EnvironmentConnectReachability, { readonly status: "unreachable" }>;
 
@@ -54,7 +57,7 @@ export function resolveMcpGate(
     /** A check run for this gate: its answer, "checking" until it has one, or null if it failed. */
     readonly reachability: EnvironmentConnectReachability | "checking" | null;
   },
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): McpGate {
   if (input.signedIn === undefined) return { kind: "checking" };
   if (!input.signedIn) return { kind: "sign-in" };

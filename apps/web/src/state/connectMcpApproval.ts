@@ -3,7 +3,7 @@ import {
   createConnectMcpApprovalCommand,
 } from "@offgrid/client-runtime/state/connectMcpApproval";
 import { runAtomCommand, squashAtomCommandFailure } from "@offgrid/client-runtime/state/runtime";
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

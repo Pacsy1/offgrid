@@ -1,4 +1,5 @@
-import { EnvironmentId, ProviderInstanceId } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import * as Schema from "effect/Schema";
 import { oauthCallbackUrl } from "./oauthCallback.ts";
 import { providerAuthReturnUrl } from "./providerAuthReturnUrl.ts";

@@ -1,17 +1,16 @@
-import {
-  DefaultThemePreference,
-  EnvironmentThemeFile,
-  EnvironmentThemeId,
-  OrchestratorMcpFailure,
-} from "@offgrid/contracts";
+import { OrchestratorMcpFailure } from "@offgrid/contracts/orchestratorMcp";
+import { EnvironmentThemeFile, EnvironmentThemeId } from "@offgrid/contracts/server";
+import { DefaultThemePreference } from "@offgrid/contracts/settings";
 import * as Schema from "effect/Schema";
-import { Tool, Toolkit } from "effect/ai";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 import * as EnvironmentTheme from "../../../environmentTheme.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
 
 const Appearance = Schema.Literals(["light", "dark", "system"]);
+const SidebarRowLayout = Schema.Record(Schema.String, Schema.Array(Schema.String));
 
 const shared = {
   failure: OrchestratorMcpFailure,
@@ -27,7 +26,7 @@ const shared = {
 const ThemeReadTool = Tool.make("offgrid_theme_read", {
   ...shared,
   description:
-    "Read Offgrid's own themes and the guide to restyle it: color roles and CSS selectors. Call before `offgrid_theme_set`.",
+    "Read Offgrid's own themes, sidebar row layout, and the guide to change them: color roles, CSS selectors, row items. Call before `offgrid_theme_set`.",
   parameters: Schema.Struct({
     themeId: Schema.optionalKey(
       EnvironmentThemeId.annotate({ description: "Also return this published theme's file." }),
@@ -35,6 +34,7 @@ const ThemeReadTool = Tool.make("offgrid_theme_read", {
   }),
   success: Schema.Struct({
     current: DefaultThemePreference,
+    sidebarRowLayout: SidebarRowLayout,
     builtIn: Schema.Array(Schema.String),
     published: Schema.Array(
       Schema.Struct({
@@ -55,11 +55,12 @@ const ThemeReadTool = Tool.make("offgrid_theme_read", {
 const ThemeSetTool = Tool.make("offgrid_theme_set", {
   ...shared,
   description:
-    "Restyle Offgrid itself, only when the user asks. With `theme`, publish it as `themeId` (same id updates it) and switch this server's web app and this machine's desktop app to it, not remote desktop apps. Without `theme`, switch to a built-in or published `themeId`. `appearance` sets light, dark, or system mode. Live full-access or default caller thread only.",
+    "Restyle Offgrid itself, only when the user asks. With `theme`, publish it as `themeId` (same id updates it) and switch this server's web app and this machine's desktop app to it, not remote desktop apps. Without `theme`, switch to a built-in or published `themeId`. `appearance` sets light, dark, or system mode. `sidebarRowLayout` arranges thread rows in the sidebar and mobile list; see `offgrid_theme_read`'s guide. Live full-access or default caller thread only.",
   parameters: Schema.Struct({
     themeId: Schema.optionalKey(EnvironmentThemeId),
     theme: Schema.optionalKey(EnvironmentThemeFile),
     appearance: Schema.optionalKey(Appearance),
+    sidebarRowLayout: Schema.optionalKey(SidebarRowLayout),
   }),
   success: Schema.Struct({
     themeId: Schema.optionalKey(EnvironmentThemeId),

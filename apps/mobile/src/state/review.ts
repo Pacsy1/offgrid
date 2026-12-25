@@ -1,7 +1,8 @@
 import { createReviewEnvironmentAtoms } from "@offgrid/client-runtime/state/review";
-import type { EnvironmentId, ReviewDiffPreviewSource } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ReviewDiffPreviewSource } from "@offgrid/contracts/review";
 import * as Effect from "effect/Effect";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

@@ -10,17 +10,16 @@ import {
 import { foldPullRequestCompletionSearch } from "@offgrid/shared/pullRequestComposerTrigger";
 import { resolveFilesystemReadAccess } from "@offgrid/client-runtime/state/filesystem";
 import { environmentSession } from "./session";
-import { useEnvironmentPresentation } from "./presentation";
+import { useEnvironmentConnection } from "./presentation";
 import { mergeBranchRefPages, type VcsRefTarget } from "@offgrid/client-runtime/state/vcs";
-import type {
-  EnvironmentId,
-  OrchestrationV2ProjectedTurnItem,
-  ProjectId,
-  ThreadPullRequestLink,
-  VcsListRefsInput,
-  VcsListRefsResult,
-  VcsRef,
-} from "@offgrid/contracts";
+import {
+  type EnvironmentId,
+  type ProjectId,
+  trimAsciiWhitespace,
+} from "@offgrid/contracts/baseSchemas";
+import type { VcsListRefsInput, VcsListRefsResult, VcsRef } from "@offgrid/contracts/git";
+import type { OrchestrationV2ProjectedTurnItem } from "@offgrid/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@offgrid/contracts/threadPullRequest";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -31,13 +30,14 @@ import {
   type ThreadSearchResultsState,
   type ThreadSearchScope,
 } from "@offgrid/client-runtime/state/thread-search";
-import { THREAD_SEARCH_QUERY_MAX_LENGTH, trimAsciiWhitespace } from "@offgrid/contracts";
 import { messageSearchTokens } from "@offgrid/shared/paletteSearch";
+import { normalizeThreadSearchQuery } from "@offgrid/shared/String";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { turnItemDetailRevision } from "@offgrid/client-runtime/work-log/item-detail";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useEffect, useMemo, useState } from "react";
 
 import { appAtomRegistry } from "./atom-registry";
@@ -239,7 +239,7 @@ export function useThreadSearch(
   readonly failed: boolean;
 } {
   // A pasted wall of text searches by its start rather than failing the request.
-  const normalizedQuery = query.trim().slice(0, THREAD_SEARCH_QUERY_MAX_LENGTH).trim();
+  const normalizedQuery = normalizeThreadSearchQuery(query);
   const scopedEnvironmentIds =
     scope.projectIdsByEnvironment === undefined
       ? environmentIds
@@ -482,11 +482,11 @@ export function useComposerPathSearch(target: ComposerPathSearchTarget) {
       ? null
       : environmentSession.sessionStateAtom(debouncedTarget.environmentId),
   );
-  const fileEnvironment = useEnvironmentPresentation(debouncedTarget.environmentId);
+  const fileEnvironment = useEnvironmentConnection(debouncedTarget.environmentId);
   const fileAccess = resolveFilesystemReadAccess(
     {
       isCatalogReady: fileEnvironment.isReady,
-      connection: fileEnvironment.presentation?.connection ?? null,
+      connection: fileEnvironment.connection,
       session: fileAccessSession.data,
       sessionError: fileAccessSession.error,
     },

@@ -1,4 +1,4 @@
-import type { ProviderOptionSelection } from "@offgrid/contracts";
+import type { ProviderOptionSelection } from "@offgrid/contracts/model";
 import { appAtomRegistry } from "./atom-registry";
 import {
   modelOptionMemoryAtom,

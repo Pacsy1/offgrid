@@ -1,7 +1,7 @@
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
-import { OffgridProjectFile } from "@offgrid/contracts";
+import { OffgridProjectFile } from "@offgrid/contracts/offgridProjectFile";
 
 import { fromLenientJson } from "./schemaJson.ts";
 

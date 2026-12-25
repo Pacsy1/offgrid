@@ -1,4 +1,5 @@
-import { ProviderDriverKind, type ServerProvider } from "@offgrid/contracts";
+import { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider } from "@offgrid/contracts/server";
 import { compareSemverVersions } from "@offgrid/shared/semver";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

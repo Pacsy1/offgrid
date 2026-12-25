@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import { msg, useMessages } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

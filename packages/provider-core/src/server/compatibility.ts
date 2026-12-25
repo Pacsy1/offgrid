@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProviderCompatibilityAdvisory } from "@offgrid/contracts";
+import type { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
+import type { ServerProviderCompatibilityAdvisory } from "@offgrid/contracts/server";
 import * as Effect from "effect/Effect";
 
 /** Rates a detected provider version against the host's compatibility policy. */

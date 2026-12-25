@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 
 /** Desktop ids must distinguish environments and server restarts; server tab ids are process-local. */
 export function previewRuntimeTabId(

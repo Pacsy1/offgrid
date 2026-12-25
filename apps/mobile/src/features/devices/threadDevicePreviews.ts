@@ -1,4 +1,5 @@
-import type { DeviceServiceState, ThreadId } from "@offgrid/contracts";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { DeviceServiceState } from "@offgrid/contracts/device";
 
 /** Host identity is part of the selection because Android serials repeat across hosts. */
 export function threadDevicePreviews(state: DeviceServiceState | null, threadId: ThreadId) {

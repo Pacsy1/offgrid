@@ -1,5 +1,5 @@
 import { scopeThreadRef } from "@offgrid/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -8,7 +8,7 @@ import {
   useComposerDraftStore,
 } from "../../composerDraftStore";
 import { imageContextReference } from "../../lib/composerContextRecords";
-import { ensureInlineContextReferences } from "../../lib/composerContextReferences";
+import { ensureInlineContextReferences } from "@offgrid/client-runtime/composer-editor/inline-context-references";
 import { insertAttachmentReferencesForDraft } from "./composerAttachmentReferences";
 
 afterEach(() => {

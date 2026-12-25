@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { writeFakeCli } from "@offgrid/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Duration from "effect/Duration";

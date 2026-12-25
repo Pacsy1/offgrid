@@ -4,6 +4,7 @@ import { memo } from "react";
 
 import { cn } from "~/lib/utils";
 import { ComposerBanner } from "./ComposerBanner";
+import { STASH_TOGGLE_PROPS } from "./composerStashToggle";
 
 export const ComposerStashBadge = memo(function ComposerStashBadge(props: {
   count: number;
@@ -38,7 +39,7 @@ export const ComposerStashBadge = memo(function ComposerStashBadge(props: {
     >
       <ComposerBanner.Row
         render={<button type="button" />}
-        data-prompt-stash-badge="true"
+        {...STASH_TOGGLE_PROPS}
         aria-label={gt`Stashed prompts: ${{ count: props.count }}. Open stash.`}
         aria-expanded={props.menuOpen}
         className={cn(

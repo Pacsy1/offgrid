@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@offgrid/contracts";
+import type { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
 import { resolveModelShortName } from "@offgrid/client-runtime/provider-clients";
 
 export type ModelEsque = {

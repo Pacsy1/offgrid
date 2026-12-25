@@ -1,8 +1,6 @@
-import type {
-  EnvironmentId,
-  ProviderInstanceId,
-  ProviderRuntimeModeLimit,
-} from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ProviderRuntimeModeLimit } from "@offgrid/contracts/server";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

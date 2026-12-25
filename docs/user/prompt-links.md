@@ -28,8 +28,13 @@ offgrid://new?pr=owner/name/123&prompt=Fix%20the%20failing%20check
 
 ## How links open
 
-An `offgrid://` link opens the installed desktop app. If you run your own hosted web app
-(`OFFGRID_HOSTED_APP_URL`), links use its address instead and first ask where to open them.
+An `offgrid://` link opens the installed desktop app. If you run your own hosted web app (`OFFGRID_HOSTED_APP_URL`), its links first ask whether to use the desktop/mobile app or the current browser.
+
+- **No `repo`**: Opens a no-project draft on your last-used machine.
+- **`repo`**: Opens in your most recent project for that repo (or offers **Clone** / **Use without project**).
+- **`provider` / `model`**: Applied if configured; otherwise falls back to your default with a notice.
+- **`pr`**: Opens the thread linked to that PR, or prepares a new worktree draft on the PR branch after you confirm checkout.
+- **Thread prompt link** (`https://<your hosted app>/<environment>/<thread>?prompt=…`): Prefills that thread's composer (asks before overwriting an existing draft).
 
 `repo` and `pr` URLs work on any source control host Offgrid supports, such as GitLab or Bitbucket Cloud. Links to other hosts are refused, and a repository off GitHub is always shown with its host.
 

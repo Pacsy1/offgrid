@@ -1,5 +1,5 @@
-import type { ExecutionEnvironmentCapabilities } from "@offgrid/contracts";
-import { ThreadId } from "@offgrid/contracts";
+import { ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@offgrid/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 import { planThreadPullRequestMutation } from "./threadPullRequestCompatibility.ts";
 

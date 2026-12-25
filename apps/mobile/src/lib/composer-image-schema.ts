@@ -1,5 +1,6 @@
 import * as Schema from "effect/Schema";
-import { EnvironmentId, PastedTextAttachmentSource } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { PastedTextAttachmentSource } from "@offgrid/contracts/chatAttachment";
 
 export const DraftComposerImageAttachmentSchema = Schema.Struct({
   id: Schema.String,

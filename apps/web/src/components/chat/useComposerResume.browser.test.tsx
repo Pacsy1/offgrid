@@ -1,6 +1,7 @@
-import { EnvironmentId, ProviderInstanceId, RunId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, RunId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import type { AtomCommandResult } from "@offgrid/client-runtime/state/runtime";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

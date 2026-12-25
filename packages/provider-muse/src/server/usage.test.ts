@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@offgrid/contracts";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { totalTokens } from "@offgrid/provider-core/server/usage";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import { SpawnExecutableResolution } from "@offgrid/shared/shell";

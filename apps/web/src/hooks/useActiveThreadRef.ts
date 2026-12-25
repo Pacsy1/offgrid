@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@offgrid/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@offgrid/contracts";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import { useState } from "react";
 
 function toThreadRef(

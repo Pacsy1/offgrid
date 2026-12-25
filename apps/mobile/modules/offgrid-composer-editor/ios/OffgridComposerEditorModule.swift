@@ -121,6 +121,9 @@ public class OffgridComposerEditorModule: Module {
       Prop("placeholder") { (view: OffgridComposerEditorView, placeholder: String) in
         view.setPlaceholder(placeholder)
       }
+      Prop("placeholderHint") { (view: OffgridComposerEditorView, placeholderHint: String) in
+        view.setPlaceholderHint(placeholderHint)
+      }
       Prop("fontFamily") { (view: OffgridComposerEditorView, fontFamily: String) in
         view.setFontFamily(fontFamily)
       }

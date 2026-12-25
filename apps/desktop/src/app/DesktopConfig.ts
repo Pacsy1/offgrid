@@ -38,6 +38,8 @@ export const DesktopConfig = Config.all({
   xdgDataHome: trimmedString("XDG_DATA_HOME"),
   offgridHome: trimmedString("OFFGRID_HOME"),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
+  /** Development only: its own profile, so side-by-side dev windows don't share one or its lock. */
+  userDataDirectoryOverride: trimmedString("OFFGRID_DESKTOP_USER_DATA_DIR"),
   appUserModelIdOverride: trimmedString("OFFGRID_DESKTOP_APP_USER_MODEL_ID"),
   devRemoteOffgridServerEntryPath: trimmedString("OFFGRID_DEV_REMOTE_OFFGRID_SERVER_ENTRY_PATH"),
   configuredBackendPort: Config.Port("OFFGRID_PORT").pipe(Config.option),

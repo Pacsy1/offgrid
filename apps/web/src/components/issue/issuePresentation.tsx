@@ -1,4 +1,4 @@
-import type { IssueState, IssueTrackerKind } from "@offgrid/contracts";
+import type { IssueState, IssueTrackerKind } from "@offgrid/contracts/issue";
 import { sourceControlClients } from "@offgrid/client-runtime/source-control-clients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 

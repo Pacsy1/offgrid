@@ -1,10 +1,10 @@
+import { requireSettingsSecretLiteral } from "@offgrid/contracts/settingsSecretValue";
 import {
-  requireSettingsSecretLiteral,
   SourceControlProviderError,
   type ChangeRequest,
   type SourceControlProviderAuth,
   type SourceControlProviderDiscoveryItem,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/sourceControl";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import {
   isExecutableOnPath,

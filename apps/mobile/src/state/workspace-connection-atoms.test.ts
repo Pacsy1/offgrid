@@ -6,9 +6,11 @@ import {
 } from "@offgrid/client-runtime/connection";
 import type { EnvironmentCatalogState } from "@offgrid/client-runtime/state/connections";
 import type { EnvironmentShellSummary } from "@offgrid/client-runtime/state/shell";
-import { EnvironmentId, type ServerConfig } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ServerConfig } from "@offgrid/contracts/server";
 import * as Option from "effect/Option";
-import { Atom, AtomRegistry } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { createWorkspaceConnectionAtoms } from "./workspace-connection-atoms";
 import { projectWorkspaceState } from "./workspaceModel";

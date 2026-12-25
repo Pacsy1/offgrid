@@ -1,4 +1,5 @@
-import type { ApplicationStoredEvent, ThreadId } from "@offgrid/contracts";
+import type { ApplicationStoredEvent } from "@offgrid/contracts/applicationEvent";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
 
 import {
   isSubagentTranscriptEvent,

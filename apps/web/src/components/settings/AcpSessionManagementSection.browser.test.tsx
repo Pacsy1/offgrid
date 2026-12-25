@@ -1,13 +1,8 @@
-import {
-  AcpRegistryOperationError,
-  EnvironmentId,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ThreadId,
-  type ServerProvider,
-} from "@offgrid/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AcpRegistryOperationError } from "@offgrid/contracts/acpRegistry";
+import { EnvironmentId, ProjectId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider } from "@offgrid/contracts/server";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { RelayManagedEndpoint } from "@offgrid/contracts/relay";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";

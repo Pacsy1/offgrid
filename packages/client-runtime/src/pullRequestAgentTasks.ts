@@ -2,9 +2,9 @@ import {
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,
   ComposerContextId,
   type PullRequestContextMetadata,
-  type PullRequestLinkedThreadsResult,
   type ReviewCommentContextRecord,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/composerContext";
+import type { PullRequestLinkedThreadsResult } from "@offgrid/contracts/pullRequest";
 import { sanitizeComposerContextLabel } from "@offgrid/shared/composerContextReferences";
 
 import { sourceControlClients, type ChangeRequestTerminology } from "./sourceControlClients.ts";

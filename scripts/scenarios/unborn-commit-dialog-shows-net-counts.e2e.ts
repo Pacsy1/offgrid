@@ -25,7 +25,7 @@ test(
     await write("actual");
     const thread = await offgrid.thread({ project, title: "First commit", messages: ["first"] });
 
-    await offgrid.open(thread);
+    await offgrid.open(thread, { threadDetailsItems: { gitActions: true } });
     await screen.getByRole("button", "Git action options").tap();
     await screen.getByRole("menuitem", "Commit").tap();
     const row = screen.getByRole("button", "Open new.txt in editor");

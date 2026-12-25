@@ -1,4 +1,4 @@
-import type { KeybindingCommand } from "@offgrid/contracts";
+import type { KeybindingCommand } from "@offgrid/contracts/keybindings";
 
 import { isContextMenuOpen } from "../contextMenuFallback";
 

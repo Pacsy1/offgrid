@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { type ModelSelection, ProviderInstanceId } from "@offgrid/contracts";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";

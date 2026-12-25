@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, SourceControlProviderKind } from "@offgrid/contracts";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 import { nativePullRequestDestination as destination } from "../../lib/pullRequestNavigation";
 

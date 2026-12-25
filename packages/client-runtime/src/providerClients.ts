@@ -1,13 +1,9 @@
-import {
-  AntigravitySettings,
-  ClaudeSettings,
-  CodexSettings,
-  isProviderDriverKind,
-  ProviderDriverKind,
-} from "@offgrid/contracts";
+import { isProviderDriverKind, ProviderDriverKind } from "@offgrid/contracts/providerInstance";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@offgrid/contracts/settings";
 import { acpRegistryClient } from "@offgrid/provider-acp-registry/client";
 import { makeProviderClientRegistry, type ProviderIcon } from "@offgrid/provider-core/client";
 import { modelShortName } from "@offgrid/provider-core/modelShortName";
+import { copilotClient } from "@offgrid/provider-copilot/client";
 import { cursorClient } from "@offgrid/provider-cursor/client";
 import { fxClient } from "@offgrid/provider-fx/client";
 import { kiroClient } from "@offgrid/provider-kiro/client";
@@ -26,7 +22,14 @@ export const openRouterIcon: ProviderIcon = {
   ],
 };
 
-// xAI's mark, used by Grok Voice Transcribe.
+// ElevenLabs' two-bar mark from https://elevenlabs.io/brand.
+export const elevenLabsIcon: ProviderIcon = {
+  viewBox: "0 0 24 24",
+  fill: { light: "#000000", dark: "#FFFFFF" },
+  paths: [{ d: "M7 3h3.5v18H7zM13.5 3H17v18h-3.5z" }],
+};
+
+// xAI's mark, used by its speech APIs.
 export const xaiIcon: ProviderIcon = {
   viewBox: "0 0 24 24",
   fill: { light: "#0F0F0F", dark: "#F5F5F5" },
@@ -58,12 +61,14 @@ export const providerClients = makeProviderClientRegistry([
   cursorClient,
   fxClient,
   openCodeClient,
+  copilotClient,
   {
     driverKind: ProviderDriverKind.make("antigravity"),
     label: "Antigravity",
     modelFamilies: ["Gemini "],
     acpRegistryAgentIds: ["antigravity-acp"],
     settingsSchema: AntigravitySettings,
+    nativeCommandsShadowSkills: true,
   },
   kiroClient,
   museClient,

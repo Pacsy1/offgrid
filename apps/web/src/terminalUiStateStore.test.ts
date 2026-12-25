@@ -1,5 +1,5 @@
 import { scopeThreadRef, scopedThreadKey } from "@offgrid/client-runtime/environment";
-import { ThreadId } from "@offgrid/contracts";
+import { ThreadId } from "@offgrid/contracts/baseSchemas";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "./terminalUiStateStore";

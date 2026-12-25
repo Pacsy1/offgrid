@@ -1,4 +1,4 @@
-import type { ThreadId } from "@offgrid/contracts";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
 import { msg } from "gt-react";
 import {
   formatComposerContextReference,

@@ -1,4 +1,5 @@
-import { AuthOrchestrationReadScope, EnvironmentHttpApi } from "@offgrid/contracts";
+import { AuthOrchestrationReadScope } from "@offgrid/contracts/auth";
+import { EnvironmentHttpApi } from "@offgrid/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
@@ -14,7 +15,7 @@ export const layer = HttpApiBuilder.group(
     return handlers.handle(
       "diff",
       Effect.fn("environment.pullRequests.diff")(function* (args) {
-        yield* annotateEnvironmentRequest(args.endpoint.name);
+        yield* annotateEnvironmentRequest(args.endpoint.identifier);
         yield* requireEnvironmentScope(AuthOrchestrationReadScope);
         return yield* pullRequests.diff(args.payload);
       }),

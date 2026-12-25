@@ -1,9 +1,6 @@
-import {
-  AuthOrchestrationReadScope,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerConfig,
-} from "@offgrid/contracts";
+import { AuthOrchestrationReadScope } from "@offgrid/contracts/auth";
+import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerConfig } from "@offgrid/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveUsageAccess, unansweredUsageAccessRequests } from "./usageAccess.ts";

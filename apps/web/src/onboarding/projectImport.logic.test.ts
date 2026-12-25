@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, type AgentSessionProjectCandidate } from "@offgrid/contracts";
+import type { AgentSessionProjectCandidate } from "@offgrid/contracts/agentSessions";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

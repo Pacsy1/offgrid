@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@offgrid/contracts";
+import { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import type { ChangeRequestProjectIdentity } from "@offgrid/source-control-core/shared/definition";
 import {
   makeSourceControlDefinitionRegistry,

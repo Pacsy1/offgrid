@@ -1,13 +1,13 @@
+import type { EnvironmentId, ProjectId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import type {
   DesktopAppActivationFailure,
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-  EnvironmentId,
+} from "@offgrid/contracts/desktopAppActivation";
+import type {
   ExecutionEnvironmentPlatformOs,
-  ProjectId,
   ScopedProjectRef,
-  ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/environment";
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;

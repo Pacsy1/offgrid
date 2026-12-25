@@ -1,7 +1,7 @@
-import { msg } from "gt-react";
-import { m } from "~/i18n/messages";
+import { useMessages, msg } from "gt-react";
+
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/shell";
-import type { UnifiedSettings } from "@offgrid/contracts";
+import type { UnifiedSettings } from "@offgrid/contracts/settings";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { scopeProjectRef } from "@offgrid/client-runtime/environment";
 import { resolveProjectSettings } from "@offgrid/shared/projectSettings";
@@ -36,6 +36,7 @@ interface PullRequestDraftThreadInput {
  * worktree on the project's draft thread, reusing the one already open when there is one.
  */
 export function usePullRequestDraftThread(input: PullRequestDraftThreadInput) {
+  const m = useMessages();
   const {
     routeKind,
     draftId,

@@ -1,4 +1,5 @@
-import { MessageId, ThreadId, type WorktreeSetupSnapshot } from "@offgrid/contracts";
+import { MessageId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { WorktreeSetupSnapshot } from "@offgrid/contracts/worktreeSetup";
 import { resolveVisibleWorktreeSetup } from "@offgrid/client-runtime/worktree-setup";
 import { describe, expect, it } from "vite-plus/test";
 import * as DateTime from "effect/DateTime";

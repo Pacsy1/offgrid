@@ -1,4 +1,5 @@
-import { RunId, ThreadId, TurnItemId, type OrchestrationV2TurnItem } from "@offgrid/contracts";
+import { RunId, ThreadId, TurnItemId } from "@offgrid/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@offgrid/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

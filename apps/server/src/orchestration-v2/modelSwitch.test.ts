@@ -1,8 +1,6 @@
-import {
-  MessageId,
-  ProviderInstanceId,
-  type OrchestrationV2ThreadProjection,
-} from "@offgrid/contracts";
+import { MessageId } from "@offgrid/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@offgrid/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import { modelSwitchSince } from "./modelSwitch.ts";

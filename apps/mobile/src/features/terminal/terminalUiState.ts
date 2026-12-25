@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@offgrid/contracts";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 
 export interface TerminalGridSize {
   readonly cols: number;

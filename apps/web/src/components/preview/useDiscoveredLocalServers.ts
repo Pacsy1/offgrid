@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@offgrid/contracts/preview";
 import { isLoopbackHost } from "@offgrid/shared/preview";
 
-import type { EnvironmentId } from "@offgrid/contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 

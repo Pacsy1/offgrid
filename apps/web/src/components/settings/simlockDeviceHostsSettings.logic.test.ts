@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { SecretProviderId, type EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { SecretProviderId } from "@offgrid/contracts/secretReference";
 
 import {
   newSimlockDeviceHost,

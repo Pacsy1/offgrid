@@ -3,7 +3,7 @@ import {
   createPreviewStreamClient,
   type PreviewStreamClient,
 } from "@offgrid/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, ThreadId } from "@offgrid/contracts";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import { scopedThreadKey } from "@offgrid/client-runtime/environment";
 import { previewPdfAssetUrl } from "@offgrid/shared/preview";
 import { useSyncExternalStore } from "react";
@@ -132,6 +132,7 @@ export async function openServerPictureInPicture(input: {
         },
         onGone: onLeave,
         onHostSetup: onLeave,
+        onUnavailable: onLeave,
       },
     );
   };

@@ -1,5 +1,5 @@
 import { type ComposerImageAttachment, type DraftId } from "../../composerDraftStore";
-import { type ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import {
   getPendingSnapShotAnimations,
   pendingSnapShotAnimationIdsForTarget,

@@ -1,4 +1,4 @@
-import type { SnapShotAccessibilityNode, SnapShotSource } from "@offgrid/contracts";
+import type { SnapShotAccessibilityNode, SnapShotSource } from "@offgrid/contracts/chatAttachment";
 
 export function resizeSnapShotSource(
   source: SnapShotSource,

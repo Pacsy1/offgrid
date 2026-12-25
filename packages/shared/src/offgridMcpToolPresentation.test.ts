@@ -45,6 +45,12 @@ describe("resolveOffgridMcpSummaryAction", () => {
     expect(resolveOffgridMcpSummaryAction("offgrid_thread_configure", {})).toBe(
       "thread-configuration",
     );
+    expect(
+      resolveOffgridMcpSummaryAction("offgrid_thread_configure", {
+        toolName: "offgrid_thread_configure",
+        args: { modelSelection: { provider: "codex", model: "gpt-5" } },
+      }),
+    ).toBe("thread-configure");
     expect(resolveOffgridMcpSummaryAction("schedule_task", { scheduledTaskId: "task-1" })).toBe(
       "schedule-update",
     );

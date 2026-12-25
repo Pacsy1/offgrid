@@ -1,11 +1,11 @@
-import type {
-  DesktopPreviewTabState,
-  PreviewReportStatusInput,
-  PreviewSessionSnapshot,
-  ScopedThreadRef,
-  ThreadId,
-} from "@offgrid/contracts";
-import { truncatePreviewTitle } from "@offgrid/contracts";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import type { DesktopPreviewTabState } from "@offgrid/contracts/ipc";
+import {
+  type PreviewReportStatusInput,
+  type PreviewSessionSnapshot,
+  truncatePreviewTitle,
+} from "@offgrid/contracts/preview";
 import { useEffect, useEffectEvent, useRef } from "react";
 
 import { recordFaviconForThread } from "~/browserFaviconStore";

@@ -1,6 +1,6 @@
-import type { ScheduledTaskWebhookEndpoint } from "@offgrid/contracts";
+import type { ScheduledTaskWebhookEndpoint } from "@offgrid/contracts/scheduledTask";
 import { isLocalLoopbackHost } from "@offgrid/shared/hostClassification";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 export interface WebhookAddress {
@@ -12,7 +12,7 @@ export interface WebhookAddress {
 export function webhookAddress(
   endpoint: ScheduledTaskWebhookEndpoint,
   httpBaseUrl: string | null,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): WebhookAddress {
   if (endpoint.url !== null) {
     return { address: endpoint.url, copyable: true, note: null };
@@ -21,7 +21,11 @@ export function webhookAddress(
     return {
       address: endpoint.path,
       copyable: false,
-      note: resolve(msg("Link this environment to Offgrid Connect for a public URL.")),
+      note: resolve(
+        msg(
+          "Webhooks need an address that others can reach, for example over Tailscale or your own proxy.",
+        ),
+      ),
     };
   }
   const url = new URL(endpoint.path, httpBaseUrl);
@@ -30,11 +34,13 @@ export function webhookAddress(
     copyable: true,
     note: isLocalLoopbackHost(url.hostname)
       ? resolve(
-          msg("Only this computer can call this address. Link Offgrid Connect for a public URL."),
+          msg(
+            "Only this computer can call this address. Use Tailscale or your own proxy to reach it from elsewhere.",
+          ),
         )
       : resolve(
           msg(
-            "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link Offgrid Connect for a public URL.",
+            "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy.",
           ),
         ),
   };

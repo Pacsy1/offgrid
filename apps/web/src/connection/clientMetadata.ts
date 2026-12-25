@@ -1,9 +1,9 @@
 import type {
   AuthClientMetadataDeviceType,
   AuthClientPresentationMetadata,
-  ClientOs,
-  DesktopBridge,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/auth";
+import type { ClientOs } from "@offgrid/contracts/baseSchemas";
+import type { DesktopBridge } from "@offgrid/contracts/ipc";
 
 export interface BrowserIdentity {
   readonly userAgent: string;

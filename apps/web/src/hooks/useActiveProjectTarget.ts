@@ -1,5 +1,6 @@
 import { scopeThreadRef } from "@offgrid/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 
 import { useProjects } from "~/state/entities";
 

@@ -1,5 +1,6 @@
 import { useGT } from "gt-react-native";
-import type { EnvironmentId, ServerSettingsPatch } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@offgrid/contracts/settings";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

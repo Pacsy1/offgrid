@@ -1,11 +1,10 @@
-import type {
-  BranchNamingOptions,
-  ChatAttachment,
-  ModelSelection,
-  ProjectId,
-  PullRequestReviewGuide,
-  TextGenerationError,
-} from "@offgrid/contracts";
+import type { ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ChatAttachment } from "@offgrid/contracts/chatAttachment";
+import type { TextGenerationError } from "@offgrid/contracts/git";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
+import type { PullRequestReviewGuide } from "@offgrid/contracts/pullRequestReviewGuide";
+import type { BranchNamingOptions } from "@offgrid/contracts/settings";
+import type * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";
 
 import type { TextGenerationPolicy } from "./textGenerationPolicy.ts";
@@ -55,6 +54,8 @@ export interface BranchNameGenerationInput {
   attachments?: ReadonlyArray<ChatAttachment> | undefined;
   modelSelection: ModelSelection;
   projectId?: ProjectId | null | undefined;
+  /** Limits the model's answer, and separately any wait for a provider update. Startup is not counted. */
+  responseTimeout?: `${number} ${Duration.Unit}` | undefined;
 }
 
 export interface BranchNameGenerationResult {
@@ -77,6 +78,8 @@ export interface ThreadTitleGenerationInput {
 export interface ThreadTitleGenerationResult {
   title: string;
   needsRefinement?: boolean | undefined;
+  /** The model would not title the thread, so `title` is not one. */
+  declined?: boolean | undefined;
 }
 
 export interface ReviewGuideStackLayer {

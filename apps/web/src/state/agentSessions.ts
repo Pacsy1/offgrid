@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@offgrid/contracts";
+import { WS_METHODS } from "@offgrid/contracts/rpc";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,

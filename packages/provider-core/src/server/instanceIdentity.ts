@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProvider } from "@offgrid/contracts";
+import type { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider } from "@offgrid/contracts/server";
 
 import type { ProviderInstance } from "@offgrid/provider-core/server/driver";
 import type { ServerProviderDraft } from "@offgrid/provider-core/server/snapshotProbe";

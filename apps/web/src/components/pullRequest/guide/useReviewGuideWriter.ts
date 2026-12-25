@@ -1,10 +1,9 @@
-import type { EnvironmentId, PullRequestRef } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { PullRequestRef } from "@offgrid/contracts/pullRequest";
 import { squashAtomCommandFailure } from "@offgrid/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-react";
+import { useMessages, msg } from "gt-react";
 import { useState } from "react";
-
-import { m } from "~/i18n/messages";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
@@ -23,6 +22,7 @@ export function useReviewGuideWriter({
   reference: PullRequestRef;
   title: string | null;
 }) {
+  const m = useMessages();
   const query = useEnvironmentQuery(
     pullRequestEnvironment.reviewGuide({ environmentId, input: reference }),
   );

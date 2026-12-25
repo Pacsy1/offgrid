@@ -1,12 +1,11 @@
+import type { McpServerConfig } from "@offgrid/contracts/agentTools";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@offgrid/contracts/auth";
+import { ProjectId } from "@offgrid/contracts/baseSchemas";
 import {
-  AuthProvidersManageScope,
-  AuthSettingsWriteScope,
   DEFAULT_SERVER_SETTINGS,
-  ProjectId,
   requiredScopesForServerSettingsPatch,
   ServerSettings,
-  type McpServerConfig,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { applyThreadToolOverrides } from "./agentTools.ts";

@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@offgrid/contracts";
+import type { ScopedProjectRef } from "@offgrid/contracts/environment";
 import { resolveProjectSettings } from "@offgrid/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@offgrid/shared/usageLimits";
 

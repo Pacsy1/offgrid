@@ -1,4 +1,7 @@
-import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@offgrid/contracts";
+import type {
+  ThreadLinkedPullRequest,
+  ThreadPullRequestLink,
+} from "@offgrid/contracts/threadPullRequest";
 
 import { parseUrl } from "./url.ts";
 

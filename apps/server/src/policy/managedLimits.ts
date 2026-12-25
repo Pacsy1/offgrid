@@ -4,11 +4,8 @@
  *
  * @module managedLimits
  */
-import type {
-  ManagedPolicyClient,
-  ManagedPolicyDocument,
-  ServerAuthPolicy,
-} from "@offgrid/contracts";
+import type { ServerAuthPolicy } from "@offgrid/contracts/auth";
+import type { ManagedPolicyClient, ManagedPolicyDocument } from "@offgrid/contracts/managedPolicy";
 import {
   disableTailscaleServe,
   disableTailscaleServeTcp,

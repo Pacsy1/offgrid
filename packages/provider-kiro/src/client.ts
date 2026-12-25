@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@offgrid/contracts";
+import { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
 import { defineProviderClient } from "@offgrid/provider-core/client";
 
 import { KiroSettings } from "./settings.ts";

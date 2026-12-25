@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import { useNavigation } from "@react-navigation/native";
 import { useAdaptiveWorkspaceLayout } from "../adaptive-workspace-context";
 import { startOpeningEnvironmentThread } from "../../../state/threads";

@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@offgrid/contracts";
+import type { ServerProvider } from "@offgrid/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";

@@ -1,4 +1,4 @@
-import type { ThreadId } from "@offgrid/contracts";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 

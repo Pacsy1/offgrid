@@ -1,18 +1,18 @@
-// @effect-diagnostics nodeBuiltinImport:off - only node:perf_hooks exposes the event loop delay histogram, and node:os the load average.
 import * as NodeOS from "node:os";
 import * as NodePerfHooks from "node:perf_hooks";
 
-import type { ServerEventLoopStall } from "@offgrid/contracts";
+import type { ServerEventLoopStall } from "@offgrid/contracts/server";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Schedule from "effect/Schedule";
 import type * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 
-// Subtract the histogram's timer resolution; this can undercount stalls by up to RESOLUTION_MS.
-const RESOLUTION_MS = 1000;
+// Lag is measured against this timer, so a stall can be undercounted by up to LAG_TIMER_MS.
+const LAG_TIMER_MS = 1000;
 const STALL_THRESHOLD_MS = 2000;
 const SAMPLE_INTERVAL = "30 seconds";
 // Long enough that users felt it. Shorter stalls stay in the log only.
@@ -30,9 +30,9 @@ export class EventLoopMonitor extends Context.Reference<{
   defaultValue: () => ({ latestNoticeableStall: Effect.undefined }),
 }) {}
 
-/** Delay in ns, active time in ms, CPU in µs. */
+/** Delay and active time in ms, CPU in µs. */
 export interface EventLoopReadings {
-  readonly delayMaxNs: number;
+  readonly delayMaxMs: number;
   readonly activeMs: number;
   readonly utilization: number;
   readonly usage: Pick<
@@ -52,15 +52,34 @@ export interface EventLoopReadings {
   readonly cpuCount: number;
 }
 
-// Node skips the first gap after a reset, so a stall right at a sample boundary can be missed.
+/**
+ * Largest lateness of a fixed timer, with the pending gap included at each take. Node's
+ * `monitorEventLoopDelay` drops the first gap after every reset, so a stall spanning a sample,
+ * including one a connecting client triggers, never showed in it.
+ */
+export const makeLagTracker = (timerMs: number, startedAt: number) => {
+  let previousAt = startedAt;
+  let maxLagMs = 0;
+  const tick = (now: number) => {
+    maxLagMs = Math.max(maxLagMs, now - previousAt - timerMs);
+    previousAt = now;
+  };
+  return {
+    tick,
+    take: (now: number) => {
+      tick(now);
+      const lagMs = maxLagMs;
+      maxLagMs = 0;
+      return lagMs;
+    },
+  };
+};
+
 const makeNodeSampler = Effect.gen(function* () {
-  const histogram = yield* Effect.acquireRelease(
-    Effect.sync(() => {
-      const histogram = NodePerfHooks.monitorEventLoopDelay({ resolution: RESOLUTION_MS });
-      histogram.enable();
-      return histogram;
-    }),
-    (histogram) => Effect.sync(() => histogram.disable()),
+  const lag = makeLagTracker(LAG_TIMER_MS, NodePerfHooks.performance.now());
+  yield* Effect.sync(() => lag.tick(NodePerfHooks.performance.now())).pipe(
+    Effect.repeat(Schedule.spaced(`${LAG_TIMER_MS} millis`)),
+    Effect.forkScoped,
   );
   let elu = NodePerfHooks.performance.eventLoopUtilization();
   let usage = process.resourceUsage();
@@ -73,7 +92,7 @@ const makeNodeSampler = Effect.gen(function* () {
     const memory = process.memoryUsage();
     const loop = NodePerfHooks.performance.eventLoopUtilization(nextElu, elu);
     const readings: EventLoopReadings = {
-      delayMaxNs: histogram.max,
+      delayMaxMs: Math.round(lag.take(nextSampledAt)),
       activeMs: loop.active,
       utilization: loop.utilization,
       usage: {
@@ -91,7 +110,6 @@ const makeNodeSampler = Effect.gen(function* () {
       loadAverage: NodeOS.loadavg()[0] || undefined,
       cpuCount: NodeOS.availableParallelism(),
     };
-    histogram.reset();
     elu = nextElu;
     usage = nextUsage;
     sampledAt = nextSampledAt;
@@ -99,11 +117,10 @@ const makeNodeSampler = Effect.gen(function* () {
   });
 });
 
-const stallMs = ({ delayMaxNs, activeMs }: EventLoopReadings) => {
-  const delayMs = Math.round(delayMaxNs / 1e6) - RESOLUTION_MS;
+const stallMs = ({ delayMaxMs, activeMs }: EventLoopReadings) => {
   // libuv clocks run during macOS/Windows sleep; idle poll time distinguishes it from stalls.
-  if (delayMs <= STALL_THRESHOLD_MS || activeMs < delayMs) return undefined;
-  return delayMs;
+  if (delayMaxMs <= STALL_THRESHOLD_MS || activeMs < delayMaxMs) return undefined;
+  return delayMaxMs;
 };
 
 const layerWith = (

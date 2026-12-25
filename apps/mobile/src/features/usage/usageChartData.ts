@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@offgrid/contracts";
+import type { UsageProviderKind } from "@offgrid/contracts/usage";
 import type { DailyTotals } from "@offgrid/shared/usageMerge";
 
 import { PROVIDER_ORDER } from "./usageProviders";

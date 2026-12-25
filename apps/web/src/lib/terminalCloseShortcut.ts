@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@offgrid/contracts";
+import type { ResolvedKeybindingsConfig } from "@offgrid/contracts/keybindings";
 
 import { isTerminalCloseShortcut, type ShortcutEventLike } from "../keybindings";
 

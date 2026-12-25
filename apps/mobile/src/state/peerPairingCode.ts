@@ -1,6 +1,7 @@
 import { createPeerPairingCodeCommand } from "@offgrid/client-runtime/state/peerPairingCode";
 import { runAtomCommand, squashAtomCommandFailure } from "@offgrid/client-runtime/state/runtime";
-import type { AuthMcpClientAccess, EnvironmentId } from "@offgrid/contracts";
+import type { AuthMcpClientAccess } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

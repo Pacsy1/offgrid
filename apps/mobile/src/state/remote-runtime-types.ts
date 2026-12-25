@@ -1,6 +1,7 @@
 import { type EnvironmentConnectionPhase } from "@offgrid/client-runtime/connection";
 import type { MarkedText } from "@offgrid/client-runtime/errors";
-import { EnvironmentId, ThreadId, type ServerConfig } from "@offgrid/contracts";
+import { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ServerConfig } from "@offgrid/contracts/server";
 
 export interface EnvironmentRuntimeState {
   readonly connectionState: EnvironmentConnectionPhase;

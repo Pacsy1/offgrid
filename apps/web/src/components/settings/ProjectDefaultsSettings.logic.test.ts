@@ -1,4 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@offgrid/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider } from "@offgrid/contracts/server";
 import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@offgrid/contracts/settings";
 import { createModelSelection } from "@offgrid/shared/model";
 import { describe, expect, it } from "vite-plus/test";

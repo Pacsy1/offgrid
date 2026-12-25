@@ -1,10 +1,9 @@
+import type { SecretReference } from "@offgrid/contracts/secretReference";
+import { secretSettingsFields, type ServerSettings } from "@offgrid/contracts/settings";
 import {
   isSecretReference,
   secretReferencesInSettings,
-  secretSettingsFields,
-  type SecretReference,
-  type ServerSettings,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/settingsSecretValue";
 import type * as SecretResolver from "@offgrid/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 

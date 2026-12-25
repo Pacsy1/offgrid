@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { GitPreparePullRequestThreadResult } from "@offgrid/contracts";
+import type { GitPreparePullRequestThreadResult } from "@offgrid/contracts/git";
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";

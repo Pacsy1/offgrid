@@ -1,4 +1,4 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@offgrid/contracts";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@offgrid/contracts/settings";
 import {
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,

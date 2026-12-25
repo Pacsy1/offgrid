@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@offgrid/contracts";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@offgrid/contracts/speech";
 import { expect } from "e2e";
 
 import { test, WEB } from "./offgrid.ts";

@@ -1,5 +1,5 @@
 import type { DeviceHubAccess } from "@offgrid/client-runtime/device/hub-access";
-import type { PreviewStreamHostSetup } from "@offgrid/contracts";
+import type { PreviewStreamHostSetup } from "@offgrid/contracts/preview";
 import type {
   PreviewStreamControl,
   PreviewStreamDownload,

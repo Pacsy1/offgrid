@@ -16,13 +16,10 @@ import {
   type ThreadRepositorySection,
   type ThreadRepositorySections,
 } from "@offgrid/client-runtime/state/thread-repositories";
-import {
-  AuthFilesystemReadScope,
-  type EnvironmentId,
-  type ProjectId,
-  type ScopedThreadRef,
-  type TaskFolder,
-} from "@offgrid/contracts";
+import { AuthFilesystemReadScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import type { TaskFolder } from "@offgrid/contracts/workspaceFolders";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react-native";
 import { memo, useState } from "react";
 

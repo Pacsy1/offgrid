@@ -1,4 +1,5 @@
-import { ServerSettings, SourceControlProviderKind } from "@offgrid/contracts";
+import { ServerSettings } from "@offgrid/contracts/settings";
+import { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

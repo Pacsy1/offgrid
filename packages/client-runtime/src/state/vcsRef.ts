@@ -1,8 +1,5 @@
-import type {
-  EnvironmentId,
-  VcsListRefsResult,
-  VcsRef as ContractVcsRef,
-} from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { VcsListRefsResult, VcsRef as ContractVcsRef } from "@offgrid/contracts/git";
 
 export interface VcsRefTarget {
   readonly environmentId: EnvironmentId | null;

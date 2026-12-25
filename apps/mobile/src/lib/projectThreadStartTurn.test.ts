@@ -1,4 +1,5 @@
-import { ProjectId, ProviderInstanceId } from "@offgrid/contracts";
+import { ProjectId } from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import { serializeComposerMessageForServer } from "./composerContext";
@@ -37,7 +38,6 @@ describe("project thread title", () => {
       branch: null,
       worktreePath: null,
       startFromOrigin: false,
-      worktreeBranchName: "unused",
     } satisfies ProjectThreadStartTurnSpec;
     const input = buildProjectThreadStartTurnInput(spec);
 
@@ -74,14 +74,14 @@ describe("project thread title", () => {
       worktreePath: null,
       startFromOrigin: false,
       worktreeRepositories: ["/workspace/api"],
-      worktreeBranchName: "offgrid/new",
     });
 
     expect(input.bootstrap.prepareWorktree).toEqual({
       projectCwd: "/workspace",
       baseBranch: "HEAD",
-      branch: "offgrid/new",
       repositories: [{ path: "/workspace/api" }],
     });
+    // The server names an unnamed worktree's branch with the project's naming settings.
+    expect(input.bootstrap.prepareWorktree).not.toHaveProperty("branch");
   });
 });

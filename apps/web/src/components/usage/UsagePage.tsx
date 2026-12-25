@@ -3,13 +3,13 @@ import { usesChatGptSharing } from "@offgrid/shared/usageLimits";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { useAtomValue } from "@effect/atom-react";
 import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
-  type EnvironmentId,
   type UsageProviderKind,
   type UsageSummaryInput,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/usage";
 import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
 import { T, useGT, useLocale, useMessages, Var, plural, part } from "gt-react";
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
@@ -46,7 +46,8 @@ import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/ser
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { isModelPickerOpen } from "../../modelPickerVisibility";
 import { shortcutLabelForCommand } from "../../keybindings";
-import { useUsage, type EnvironmentUsageStatus } from "../../state/usage";
+import type { EnvironmentUsageStatus } from "@offgrid/client-runtime/state/usage-selection";
+import { useUsage } from "../../state/usage";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {
   enumerateDays,
@@ -59,7 +60,11 @@ import {
   formatUsd,
   makeWindow,
 } from "@offgrid/shared/usageFormat";
-import { formatUsageContractMismatch, usageSourceMessages } from "@offgrid/shared/usageFormatCopy";
+import {
+  formatUsageContractMismatch,
+  formatCacheSavings,
+  usageSourceMessages,
+} from "@offgrid/shared/usageFormatCopy";
 import { Button, InlineButton } from "../ui/button";
 import { ProjectPinButton } from "../ProjectPinButton";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
@@ -84,7 +89,8 @@ import {
   WorkspaceBreadcrumbText,
 } from "../WorkspaceBreadcrumb";
 import { WorkspacePageContainer } from "../WorkspacePageContainer";
-import { UsageAccessQuestion, type UsageAccessPrompt } from "./UsageAccessDialog";
+import type { UsageAccessPrompt } from "@offgrid/client-runtime/state/usage-access";
+import { UsageAccessQuestion } from "./UsageAccessDialog";
 import { UsageLimitsSection } from "./UsageLimits";
 import { UsagePriceOverrides } from "./UsagePriceOverrides";
 import { UsageProviderChart } from "./UsageProviderChart";
@@ -278,7 +284,11 @@ export function UsagePage() {
           if (presentation.connection.phase === "connected" && presentation.serverConfig !== null) {
             return refreshUsageLimits(
               environmentId,
-              () => refreshProviders({ environmentId, input: { limitsOnly: true } }),
+              () =>
+                refreshProviders({
+                  environmentId,
+                  input: { limitsOnly: true, fresh: !automatic },
+                }),
               automatic,
             );
           }
@@ -706,7 +716,7 @@ function UsageOverview({
             >
               {metric === "cost"
                 ? formatUsd(merged.costUsd, locale)
-                : formatTokens(merged.totalTokens)}
+                : formatTokens(merged.totalTokens, locale)}
             </p>
             <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
               <span>
@@ -795,7 +805,7 @@ function UsageOverview({
                       ? "-"
                       : metric === "cost"
                         ? formatUsd(totals?.costUsd ?? 0, locale)
-                        : formatTokens(totals?.totalTokens ?? 0)}
+                        : formatTokens(totals?.totalTokens ?? 0, locale)}
                   </dd>
                 </dl>
                 <p
@@ -806,7 +816,7 @@ function UsageOverview({
                   )}
                 >
                   {metric === "cost"
-                    ? gt`${{ share: formatPercent(share, undefined, locale) }} of cost · ${{ tokens: formatTokens(totals?.totalTokens ?? 0) }} ${plural(
+                    ? gt`${{ share: formatPercent(share, undefined, locale) }} of cost · ${{ tokens: formatTokens(totals?.totalTokens ?? 0, locale) }} ${plural(
                         { n: Math.round(totals?.totalTokens ?? 0) },
                         {
                           one: "token",
@@ -854,27 +864,27 @@ function UsageOverview({
           <Metric
             loading={loadingPartial}
             label={gt`Processed tokens`}
-            value={formatTokens(merged.totalTokens)}
+            value={formatTokens(merged.totalTokens, locale)}
           />
           <Metric
             loading={loadingPartial}
             label={gt`Cached input`}
-            value={formatTokens(merged.cachedInputTokens)}
+            value={formatTokens(merged.cachedInputTokens, locale)}
           />
           <Metric
             loading={loadingPartial}
             label={gt`Uncached input`}
-            value={formatTokens(merged.uncachedInputTokens)}
+            value={formatTokens(merged.uncachedInputTokens, locale)}
           />
           <Metric
             loading={loadingPartial}
             label={gt({ context: "output tokens" })`Output`}
-            value={formatTokens(merged.outputTokens)}
+            value={formatTokens(merged.outputTokens, locale)}
           />
           <Metric
             loading={loadingPartial}
             label={gt`Cache savings`}
-            value={formatUsd(merged.costQuality.cacheSavingsUsd, locale)}
+            value={formatCacheSavings(merged.costQuality, m, locale)}
           />
         </dl>
       </section>
@@ -887,7 +897,7 @@ function UsageOverview({
             <UsageShareBar
               label={gt`Tokens by type`}
               segments={tokenTypeSegments(merged)}
-              format={formatTokens}
+              format={(value) => formatTokens(value, locale)}
             />
           ) : (
             <>
@@ -1012,7 +1022,7 @@ function UsageOverview({
                         {share === null ? "" : formatPercent(share, undefined, locale)}
                       </td>
                       <td className={cn("py-2.5 pr-2 pl-6", rowFigures)}>
-                        {formatTokens(model.totalTokens)}
+                        {formatTokens(model.totalTokens, locale)}
                       </td>
                     </tr>
                   );
@@ -1099,7 +1109,7 @@ function UsageOverview({
                           figureClass(loadingPartial),
                         )}
                       >
-                        {formatTokens(period.totalTokens)}
+                        {formatTokens(period.totalTokens, locale)}
                       </td>
                     </tr>
                   ))
@@ -1330,7 +1340,9 @@ function UsageEnvironmentFilter({
                 }}
               >
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="min-w-0 flex-1 truncate">{environment.label}</span>
+                  <span dir="auto" className="min-w-0 flex-1 truncate">
+                    {environment.label}
+                  </span>
                   {showUsageStatus ? (
                     <span
                       className={cn(

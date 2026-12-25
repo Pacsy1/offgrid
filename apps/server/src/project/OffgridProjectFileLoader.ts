@@ -6,7 +6,10 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { OFFGRID_PROJECT_FILE_NAME, type OffgridProjectFile } from "@offgrid/contracts";
+import {
+  OFFGRID_PROJECT_FILE_NAME,
+  type OffgridProjectFile,
+} from "@offgrid/contracts/offgridProjectFile";
 import { OffgridProjectFileFromJson } from "@offgrid/shared/offgridProjectFile";
 
 const decodeOffgridProjectFileJson = Schema.decodeEffect(OffgridProjectFileFromJson);

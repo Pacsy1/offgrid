@@ -1,4 +1,4 @@
-import type { ModelSelection } from "@offgrid/contracts";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,

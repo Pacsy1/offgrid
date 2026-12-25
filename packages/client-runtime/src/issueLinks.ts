@@ -1,10 +1,10 @@
+import type { RepositoryIdentity } from "@offgrid/contracts/environment";
 import {
   IssueTrackerKind,
   issueTrackerBindingScopes,
   type IssueRef,
   type IssueTrackerConnectionList,
-  type RepositoryIdentity,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/issue";
 import {
   LINEAR_HOST,
   LINEAR_KIND,

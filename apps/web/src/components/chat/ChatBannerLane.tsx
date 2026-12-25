@@ -1,10 +1,7 @@
-import type {
-  EnvironmentId,
-  OrchestrationV2ProviderFailureClass,
-  ProviderInstanceId,
-  ServerProvider,
-  ThreadId,
-} from "@offgrid/contracts";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { OrchestrationV2ProviderFailureClass } from "@offgrid/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider } from "@offgrid/contracts/server";
 import type { Dispatch, SetStateAction } from "react";
 import {
   dismissProviderStatusBannerForSession,

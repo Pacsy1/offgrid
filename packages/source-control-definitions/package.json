@@ -3,17 +3,12 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./registry": {
-      "types": "./src/registry.ts",
-      "import": "./src/registry.ts"
-    }
-  },
-  "scripts": {
-    "typecheck": "effect-tsgo tsrs --noEmit"
+    "./registry": "./src/registry.ts"
   },
   "dependencies": {
     "@offgrid/source-control-azure-devops": "workspace:*",
     "@offgrid/source-control-bitbucket": "workspace:*",
+    "@offgrid/source-control-bitbucket-data-center": "workspace:*",
     "@offgrid/source-control-core": "workspace:*",
     "@offgrid/source-control-cursor-origin": "workspace:*",
     "@offgrid/source-control-forgejo": "workspace:*",

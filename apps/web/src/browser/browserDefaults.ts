@@ -2,11 +2,13 @@ import {
   DEFAULT_BROWSER_PROFILE_ID,
   resolveBrowserProfiles,
   type BrowserProfile,
-  type DesktopPreviewTabDefaults,
-  type PreviewAppearancePreference,
-  type PreviewViewportSetting,
-  type PreviewZoomFactor,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/browserProfile";
+import type { DesktopPreviewTabDefaults } from "@offgrid/contracts/ipc";
+import type {
+  PreviewAppearancePreference,
+  PreviewViewportSetting,
+  PreviewZoomFactor,
+} from "@offgrid/contracts/preview";
 
 import {
   ensureClientSettingsHydrated,

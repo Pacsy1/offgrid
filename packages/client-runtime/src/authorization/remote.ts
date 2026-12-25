@@ -1,13 +1,13 @@
 import {
   AuthAccessTokenType,
-  type AuthClientPresentationMetadata,
   AuthEnvironmentBootstrapTokenType,
   AuthTokenExchangeGrantType,
-  type ClientConnectionMethod,
+  type AuthClientPresentationMetadata,
   type AuthEnvironmentScope,
   type AuthWebSocketTicketResult,
   type AuthWebSocketTicketUse,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/auth";
+import type { ClientConnectionMethod } from "@offgrid/contracts/baseSchemas";
 import { encodeOAuthScope } from "@offgrid/shared/oauthScope";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -15,6 +15,7 @@ import * as Schema from "effect/Schema";
 import { environmentEndpointUrl } from "../environment/endpoint.ts";
 import {
   executeEnvironmentHttpRequest,
+  hedgeIdempotentRequest,
   makeEnvironmentHttpApiGroupClient,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentRequestError,
@@ -154,9 +155,13 @@ export const issueRemoteWebSocketTicket = Effect.fn(
     executeEnvironmentHttpRequest(
       environmentEndpointUrl(input.httpBaseUrl, webSocketTicketPath(use)),
       input.timeoutMs ?? DEFAULT_REMOTE_REQUEST_TIMEOUT_MS,
-      use === undefined
-        ? client.webSocketTicket({ headers })
-        : client.webSocketTicketFor({ headers, params: { use } }),
+      // Bearer tickets are stateless and short-lived, so an unused duplicate is harmless.
+      // DPoP tickets are not hedged: the server rejects a replayed proof.
+      hedgeIdempotentRequest(
+        use === undefined
+          ? client.webSocketTicket({ headers })
+          : client.webSocketTicketFor({ headers, params: { use } }),
+      ),
     ),
   );
 });
@@ -194,7 +199,7 @@ export const issueRemoteDpopWebSocketTicket = Effect.fn(
   );
 });
 
-function rpcSocketUrl(wsBaseUrl: string): URL {
+export function rpcSocketUrl(wsBaseUrl: string): URL {
   const url = new URL(wsBaseUrl);
   if (url.pathname === "" || url.pathname === "/") {
     url.pathname = "/ws";
@@ -202,21 +207,17 @@ function rpcSocketUrl(wsBaseUrl: string): URL {
   return url;
 }
 
-export const resolveDirectBearerWebSocketConnection = Effect.fn(
-  "clientRuntime.authorization.resolveDirectBearerWebSocketConnection",
-)(function* (input: {
+export const resolveDirectBearerWebSocketConnection = (input: {
   readonly wsBaseUrl: string;
   readonly bearerToken: string;
   readonly clientMetadata?: AuthClientPresentationMetadata;
   readonly connectionMethod?: ClientConnectionMethod;
-}) {
+}) =>
   // Offgrid sends no client device or connection details with the socket URL.
-  const url = rpcSocketUrl(input.wsBaseUrl);
-  return {
-    socketUrl: url.toString(),
+  Effect.sync(() => ({
+    socketUrl: rpcSocketUrl(input.wsBaseUrl).toString(),
     socketHeaders: { authorization: `Bearer ${input.bearerToken}` },
-  };
-});
+  })).pipe(Effect.withSpan("clientRuntime.authorization.resolveDirectBearerWebSocketConnection"));
 
 export const resolveRemoteWebSocketConnectionUrl = Effect.fn(
   "clientRuntime.authorization.resolveRemoteWebSocketConnectionUrl",

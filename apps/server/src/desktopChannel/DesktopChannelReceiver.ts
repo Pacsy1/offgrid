@@ -1,19 +1,19 @@
-// @effect-diagnostics nodeBuiltinImport:off
+// oxlint-disable effecttsgo/node-builtin-import -- writes to a raw file descriptor and edits Node's default TLS CA list; neither has an Effect service
 import * as NodeFS from "node:fs";
 import * as NodeNet from "node:net";
 import * as NodeTls from "node:tls";
 
 import * as NodeStream from "@effect/platform-node/NodeStream";
+import type { DesktopUpdateChannel } from "@offgrid/contracts/ipc";
 import {
   DesktopHostMessage,
+  DesktopChannelControlMessage,
   type DesktopHostMessage as DesktopHostMessageValue,
   type DesktopHostSnapshot,
   type DesktopShellEnvironmentSnapshot,
-  DesktopChannelControlMessage,
-  type DesktopUpdateChannel,
   type DesktopUpdateStatusReport,
   type DesktopChannelStatus,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/desktopChannel";
 import { resolveServerBackgroundActivitySettings } from "@offgrid/shared/backgroundActivitySettings";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import { applyShellEnvironment } from "@offgrid/shared/shell";
@@ -159,9 +159,9 @@ export interface DesktopChannelReceiverHealth {
   readonly lastError: Option.Option<string>;
 }
 
-/** Moves the desktop app to `channel` and installs only `targetVersion`. */
-export interface DesktopTrackSwitch {
-  readonly channel: DesktopUpdateChannel;
+/** Only an explicit track switch changes the desktop's saved channel. */
+export interface DesktopUpdateTarget {
+  readonly channel?: DesktopUpdateChannel;
   readonly targetVersion: string;
 }
 
@@ -193,7 +193,7 @@ export class DesktopChannelReceiver extends Context.Service<
     readonly announceServerReady: Effect.Effect<void, DesktopChannelControlError>;
     readonly requestDesktopUpdate: (
       requestId: string,
-      trackSwitch?: DesktopTrackSwitch,
+      target?: DesktopUpdateTarget,
     ) => Effect.Effect<void, DesktopChannelControlError>;
     readonly commitDesktopUpdate: (
       requestId: string,
@@ -201,6 +201,10 @@ export class DesktopChannelReceiver extends Context.Service<
     readonly cancelDesktopUpdate: (
       requestId: string,
     ) => Effect.Effect<void, DesktopChannelControlError>;
+    /** False when no desktop app hosts this server, so nothing was asked to reveal the item. */
+    readonly revealItemInFolder: (
+      path: string,
+    ) => Effect.Effect<boolean, DesktopChannelControlError>;
     readonly desktopUpdates: Effect.Effect<
       {
         readonly latest: Option.Option<DesktopUpdateStatusReport>;
@@ -272,7 +276,6 @@ function makeApplyDesktopShellEnvironmentSnapshot(
         ),
       );
     }
-    if (message.discovered) delete environment.OFFGRID_DESKTOP_SHELL_DISCOVERY_PENDING;
   });
 }
 
@@ -735,12 +738,12 @@ export const make = Effect.fn("resourceTelemetry.desktopTelemetryReceiver.make")
       Effect.withSpan("DesktopChannelReceiver.announceServerReady"),
     ),
     requestDesktopUpdate: Effect.fn("DesktopChannelReceiver.requestDesktopUpdate")(
-      function (requestId, trackSwitch) {
+      function (requestId, target) {
         return sendControlMessage({
           version: 1,
           type: "requestDesktopUpdate",
           requestId,
-          ...trackSwitch,
+          ...target,
         });
       },
     ),
@@ -754,6 +757,11 @@ export const make = Effect.fn("resourceTelemetry.desktopTelemetryReceiver.make")
         return sendControlMessage({ version: 1, type: "cancelDesktopUpdate", requestId });
       },
     ),
+    revealItemInFolder: Effect.fn("DesktopChannelReceiver.revealItemInFolder")(function* (path) {
+      if (config.desktopChannelControlFd === undefined) return false;
+      yield* sendControlMessage({ version: 1, type: "revealItemInFolder", path });
+      return true;
+    }),
     desktopUpdates: Effect.gen(function* () {
       const subscription = yield* PubSub.subscribe(updateReportChanges);
       const initial = yield* Ref.get(latestUpdateReport);
@@ -811,6 +819,9 @@ export const layerTest = (
       }),
       cancelDesktopUpdate: Effect.fn("DesktopChannelReceiver.cancelDesktopUpdate")(function () {
         return Effect.void;
+      }),
+      revealItemInFolder: Effect.fn("DesktopChannelReceiver.revealItemInFolder")(function () {
+        return Effect.succeed(false);
       }),
       desktopUpdates:
         overrides.desktopUpdates ??

@@ -1,5 +1,5 @@
 import { parseScopedThreadKey, scopedThreadKey } from "@offgrid/client-runtime/environment";
-import { type ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { resolveStorage } from "./lib/storage";

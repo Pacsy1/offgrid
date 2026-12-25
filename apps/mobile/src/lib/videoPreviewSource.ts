@@ -1,9 +1,6 @@
-import {
-  SOURCE_CONTROL_MEDIA_ASSET,
-  type AssetResource,
-  type ChatFileAttachment,
-  type EnvironmentId,
-} from "@offgrid/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@offgrid/contracts/assets";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ChatFileAttachment } from "@offgrid/contracts/chatAttachment";
 import { videoMimeType } from "@offgrid/shared/video";
 
 import type { DraftComposerFileAttachment } from "./composerImages";

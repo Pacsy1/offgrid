@@ -4,9 +4,10 @@ import {
   createLinkedPullRequestSummaryAtomFamily,
   pullRequestDetailToVcsStatus,
 } from "@offgrid/client-runtime/state/pull-requests";
-import type { EnvironmentId, PullRequestSummary } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { PullRequestSummary } from "@offgrid/contracts/pullRequest";
 import * as Effect from "effect/Effect";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react-native";
 import { use, useMemo } from "react";
 

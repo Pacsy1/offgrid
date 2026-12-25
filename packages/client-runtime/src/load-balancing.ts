@@ -1,4 +1,4 @@
-import type { HostResourcesSnapshot } from "@offgrid/contracts";
+import type { HostResourcesSnapshot } from "@offgrid/contracts/hostResources";
 
 /** Callers supply only connected machines hosting the project and selected provider. */
 export function chooseLoadBalancedEnvironment(

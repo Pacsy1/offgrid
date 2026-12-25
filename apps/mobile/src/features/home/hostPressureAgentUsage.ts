@@ -1,4 +1,4 @@
-import type { HostPressureAgent } from "@offgrid/contracts";
+import type { HostPressureAgent } from "@offgrid/contracts/hostResources";
 import { formatBytes } from "@offgrid/shared/formatBytes";
 import { part, plural, type useGT } from "gt-react-native";
 

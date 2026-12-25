@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@offgrid/contracts";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
 
 interface FilterProject {
   readonly id: ProjectId;

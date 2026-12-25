@@ -1,6 +1,6 @@
 import { withDeviceHubQuery } from "@offgrid/client-runtime/state/deviceHubAccess";
 import type { DeviceHubAccess } from "@offgrid/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform } from "@offgrid/contracts";
+import type { DevicePlatform } from "@offgrid/contracts/device";
 
 export interface DeviceAxElement {
   readonly id: string;

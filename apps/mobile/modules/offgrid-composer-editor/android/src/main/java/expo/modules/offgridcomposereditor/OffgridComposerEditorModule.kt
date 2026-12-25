@@ -167,6 +167,9 @@ class OffgridComposerEditorModule : Module() {
       Prop("placeholder") { view: OffgridComposerEditorView, placeholder: String ->
         view.setPlaceholder(placeholder)
       }
+      Prop("placeholderHint") { view: OffgridComposerEditorView, placeholderHint: String ->
+        view.setPlaceholderHint(placeholderHint)
+      }
       Prop("fontFamily") { view: OffgridComposerEditorView, fontFamily: String ->
         view.setFontFamily(fontFamily)
       }
@@ -232,6 +235,9 @@ class OffgridComposerEditorModule : Module() {
       }
       AsyncFunction("blur") { view: OffgridComposerEditorView ->
         view.blurEditor()
+      }
+      AsyncFunction("readState") { view: OffgridComposerEditorView ->
+        view.readState()
       }
       AsyncFunction("setSelection") { view: OffgridComposerEditorView, start: Int, end: Int ->
         view.setSelection(start, end)

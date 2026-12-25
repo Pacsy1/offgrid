@@ -1,4 +1,4 @@
-import { RunId } from "@offgrid/contracts";
+import { RunId } from "@offgrid/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,4 +1,4 @@
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@offgrid/contracts";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@offgrid/contracts/model";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 

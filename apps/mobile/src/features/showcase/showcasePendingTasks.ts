@@ -1,12 +1,10 @@
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/shell";
+import { CommandId, MessageId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import {
-  CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_RUNTIME_MODE,
-  MessageId,
-  ProviderInstanceId,
-  ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/providerPolicy";
 
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 

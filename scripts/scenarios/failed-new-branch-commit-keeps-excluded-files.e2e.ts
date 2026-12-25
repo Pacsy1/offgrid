@@ -26,7 +26,7 @@ test(
       }),
     );
 
-    await offgrid.open(thread);
+    await offgrid.open(thread, { threadDetailsItems: { gitActions: true } });
     const openCommit = async () => {
       await screen.getByRole("button", "Git action options").tap();
       await screen.getByRole("menuitem", "Commit", { exact: true }).tap();

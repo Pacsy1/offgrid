@@ -1,11 +1,8 @@
 import { parseScopedThreadKey } from "@offgrid/client-runtime/environment";
-import {
-  AuthPreviewOperateScope,
-  type DesktopPreviewBridge,
-  type DesktopPreviewOpenLinkEvent,
-  type EnvironmentId,
-  FILL_PREVIEW_VIEWPORT,
-} from "@offgrid/contracts";
+import { AuthPreviewOperateScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { DesktopPreviewBridge, DesktopPreviewOpenLinkEvent } from "@offgrid/contracts/ipc";
+import { FILL_PREVIEW_VIEWPORT } from "@offgrid/contracts/preview";
 import { useAtomValue } from "@effect/atom-react";
 import { runAtomCommand } from "@offgrid/client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";

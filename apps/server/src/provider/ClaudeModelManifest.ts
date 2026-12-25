@@ -1,4 +1,4 @@
-import { TrimmedNonEmptyString } from "@offgrid/contracts";
+import { TrimmedNonEmptyString } from "@offgrid/contracts/baseSchemas";
 import { compareSemverVersions, parseSemver } from "@offgrid/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

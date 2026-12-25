@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@offgrid/contracts/baseSchemas";
 
 export function scopedProjectKey(environmentId: EnvironmentId, projectId: ProjectId): string {
   return `${environmentId}:${projectId}`;

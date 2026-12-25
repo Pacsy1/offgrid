@@ -1,10 +1,5 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  ThreadId,
-  type ScopedProjectRef,
-  type ScopedThreadRef,
-} from "@offgrid/contracts";
+import { EnvironmentId, ProjectId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@offgrid/contracts/environment";
 import * as Schema from "effect/Schema";
 
 export class InvalidScopedProjectKeyError extends Schema.TaggedError<InvalidScopedProjectKeyError>()(

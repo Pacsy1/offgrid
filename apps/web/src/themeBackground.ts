@@ -1,6 +1,6 @@
 import { resolveAssetUrl } from "@offgrid/client-runtime/state/assets";
 import { executeAtomQuery } from "@offgrid/client-runtime/state/runtime";
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

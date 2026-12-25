@@ -1,10 +1,9 @@
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import {
-  type EnvironmentId,
   isListedThreadLineage,
   type OrchestrationV2ThreadShell,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/orchestrationV2";
 
 import { threadKey } from "./entities.ts";
 

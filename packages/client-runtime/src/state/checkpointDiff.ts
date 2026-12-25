@@ -1,9 +1,8 @@
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
-  ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/checkpointDiff";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult

@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, type PullRequestReaction } from "@offgrid/contracts";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { PullRequestReaction } from "@offgrid/contracts/pullRequest";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

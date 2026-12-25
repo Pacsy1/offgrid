@@ -1,4 +1,4 @@
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@offgrid/contracts";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@offgrid/contracts/ipc";
 import * as SharedObservability from "@offgrid/shared/observability";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

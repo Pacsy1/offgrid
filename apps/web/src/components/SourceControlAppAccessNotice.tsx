@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import {
   readHostCredentialSettings,
   sourceControlClients,

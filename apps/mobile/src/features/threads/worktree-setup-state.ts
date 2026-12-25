@@ -1,4 +1,5 @@
-import type { ThreadId, WorktreeSetupSnapshot } from "@offgrid/contracts";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { WorktreeSetupSnapshot } from "@offgrid/contracts/worktreeSetup";
 import {
   holdWorktreeSetupSnapshot,
   worktreeSetupSettledTurn,

@@ -1,8 +1,10 @@
 import { assert, describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ProviderInstanceId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 
 import {
   OFFGRID_MCP_BEARER_ENV,
+  OFFGRID_MCP_BROWSER_TOOLS_ENV,
   OFFGRID_MCP_URL_ENV,
   OFFGRID_PI_RUNTIME_MODE_ENV,
   OFFGRID_PI_MCP_EXTENSION_PATH_ENV,
@@ -67,6 +69,15 @@ describe("pi Offgrid MCP injection", () => {
     assert.notInclude(launch.args, "--no-extensions");
     assert.equal(launch.env[OFFGRID_MCP_URL_ENV], "http://127.0.0.1:43123/mcp");
     assert.equal(launch.env[OFFGRID_MCP_BEARER_ENV], "secret-pi-token");
+    for (const preview of [false, true]) {
+      const gated = buildPiRpcLaunch({
+        launchArgs: [],
+        environment: {},
+        extensionPath: "/tmp/extension.ts",
+        mcpSession: { ...mcpSession, capabilities: new Set(preview ? ["preview" as const] : []) },
+      });
+      assert.equal(gated.env[OFFGRID_MCP_BROWSER_TOOLS_ENV], preview ? "1" : "0");
+    }
     assert.equal(launch.env[OFFGRID_PI_RUNTIME_MODE_ENV], "approval-required");
     assert.equal(
       launch.env[OFFGRID_PI_MCP_EXTENSION_PATH_ENV],
@@ -78,6 +89,7 @@ describe("pi Offgrid MCP injection", () => {
       environment: {
         [OFFGRID_MCP_URL_ENV]: "http://127.0.0.1:9999/stale",
         [OFFGRID_MCP_BEARER_ENV]: "stale-token",
+        [OFFGRID_MCP_BROWSER_TOOLS_ENV]: "1",
         [OFFGRID_PI_MCP_EXTENSION_PATH_ENV]: "/stale/extension.ts",
       },
       mcpSession: undefined,
@@ -92,6 +104,7 @@ describe("pi Offgrid MCP injection", () => {
     ]);
     assert.isUndefined(permissionOnly.env[OFFGRID_MCP_URL_ENV]);
     assert.isUndefined(permissionOnly.env[OFFGRID_MCP_BEARER_ENV]);
+    assert.isUndefined(permissionOnly.env[OFFGRID_MCP_BROWSER_TOOLS_ENV]);
     assert.equal(permissionOnly.env[OFFGRID_PI_RUNTIME_MODE_ENV], "auto-accept-edits");
     assert.equal(
       permissionOnly.env[OFFGRID_PI_MCP_EXTENSION_PATH_ENV],

@@ -1,5 +1,5 @@
 import { Discovery } from "@offgrid/client-runtime/relay";
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 

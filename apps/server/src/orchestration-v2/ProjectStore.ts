@@ -1,14 +1,13 @@
+import type { ApplicationProjectEvent } from "@offgrid/contracts/applicationEvent";
+import { IsoDateTime, ProjectId } from "@offgrid/contracts/baseSchemas";
+import { ThreadEnvMode } from "@offgrid/contracts/environment";
+import { ModelSelection } from "@offgrid/contracts/modelSelection";
+import type { OrchestrationProjectShell } from "@offgrid/contracts/orchestrationProject";
 import {
-  type ApplicationProjectEvent,
-  IsoDateTime,
-  ModelSelection,
-  type OrchestrationProjectShell,
   StoredProjectIcon,
-  ProjectId,
   ProjectScript,
   ProjectTrackedFolders,
-  ThreadEnvMode,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/project";
 import * as Context from "effect/Context";
 import * as NodeSqliteClient from "@offgrid/shared/nodeSqliteClient";
 import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "@offgrid/shared/path";

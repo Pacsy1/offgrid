@@ -1,11 +1,9 @@
+import { EnvironmentId, MessageId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import {
   ComposerContextId,
-  EnvironmentId,
-  MessageId,
-  ThreadId,
   type OrchestrationMessageContext,
-  type ServerProviderSkill,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/composerContext";
+import type { ServerProviderSkill } from "@offgrid/contracts/server";
 import { collectComposerInlineTokens } from "@offgrid/shared/composerInlineTokens";
 import { markdownMathRanges } from "@offgrid/shared/markdownMath";
 import { serializeAssistantCitation } from "@offgrid/shared/assistantCitations";

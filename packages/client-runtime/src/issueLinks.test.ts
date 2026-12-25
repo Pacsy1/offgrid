@@ -1,10 +1,6 @@
-import {
-  EnvironmentId,
-  IssueTrackerAccountId,
-  IssueTrackerKind,
-  ProjectId,
-  SourceControlProviderKind,
-} from "@offgrid/contracts";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import { IssueTrackerAccountId, IssueTrackerKind } from "@offgrid/contracts/issue";
+import { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mayContainStandaloneIssueLink, resolveIssueLinkTarget } from "./issueLinks.ts";

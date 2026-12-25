@@ -1,7 +1,10 @@
-import type { EnvironmentId, SidebarProjectGroupingMode } from "@offgrid/contracts";
-import { DEFAULT_SIDEBAR_PROJECT_SORT_ORDER } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import {
+  type SidebarProjectGroupingMode,
+  DEFAULT_SIDEBAR_PROJECT_SORT_ORDER,
+} from "@offgrid/contracts/settings";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { createContext, createElement, useContext, useState, type PropsWithChildren } from "react";
 
 import type { ThreadListFilters } from "../../persistence/mobile-preferences";

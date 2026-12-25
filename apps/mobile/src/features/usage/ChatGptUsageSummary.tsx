@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { CHATGPT_USAGE_URL } from "@offgrid/shared/usageLimits";
 import { collectExternalUsageLinks } from "@offgrid/shared/usageLimitsCopy";
 import { T, useMessages, Var } from "gt-react-native";

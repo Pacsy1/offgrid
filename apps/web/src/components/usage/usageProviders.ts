@@ -1,6 +1,6 @@
-import type { UsageProviderKind } from "@offgrid/contracts";
-
-import { PROVIDER_DISPLAY_NAMES, ProviderDriverKind } from "@offgrid/contracts";
+import { PROVIDER_DISPLAY_NAMES } from "@offgrid/contracts/model";
+import { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
+import type { UsageProviderKind } from "@offgrid/contracts/usage";
 
 import type { UsageMetric } from "./usageShortcuts";
 
@@ -45,6 +45,11 @@ export const PROVIDER_PRESENTATION = {
     label: "Pi",
     color: "#4d9f8a",
     driverKind: ProviderDriverKind.make("pi"),
+  },
+  githubCopilot: {
+    label: "GitHub Copilot",
+    color: "#be62bb",
+    driverKind: ProviderDriverKind.make("githubCopilot"),
   },
   muse: {
     label: "Muse Code",

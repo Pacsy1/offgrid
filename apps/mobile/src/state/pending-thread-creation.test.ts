@@ -3,10 +3,10 @@ import {
   EnvironmentId,
   MessageId,
   ProjectId,
-  ProviderInstanceId,
   RunId,
   ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { isThreadWorking } from "@offgrid/client-runtime/state/thread-inbox";
 import { describe, expect, it } from "vite-plus/test";
 

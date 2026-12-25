@@ -1,5 +1,5 @@
 import { deadlineAfter } from "@offgrid/client-runtime/clock";
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

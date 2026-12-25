@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, type ModelCapabilities } from "@offgrid/contracts";
+import type { ModelCapabilities } from "@offgrid/contracts/model";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 
 import {
   applyClaudePromptEffortPrefix,

@@ -6,11 +6,12 @@ import {
 import {
   type AuthEnvironmentScope,
   type AuthSessionState,
-  type EnvironmentId,
   sessionGrantsScope,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useMemo } from "react";
 
 import { connectionAtomRuntime } from "../connection/runtime";

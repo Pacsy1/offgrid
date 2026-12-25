@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, type ProjectCloneSnapshot } from "@offgrid/contracts";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ProjectCloneSnapshot } from "@offgrid/contracts/projectClone";
 import { scopeProjectRef } from "@offgrid/client-runtime/environment";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

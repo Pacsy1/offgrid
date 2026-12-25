@@ -1,9 +1,9 @@
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import {
   OFFGRID_PROJECT_FILE_NAME,
-  type EnvironmentId,
   type OffgridProjectFile,
   type OffgridProjectFileScript,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/offgridProjectFile";
 import { parseOffgridProjectFile } from "@offgrid/shared/offgridProjectFile";
 
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";

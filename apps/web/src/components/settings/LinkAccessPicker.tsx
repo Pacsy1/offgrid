@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@offgrid/contracts";
+import { AuthMcpClientAccess } from "@offgrid/contracts/auth";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

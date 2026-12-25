@@ -1,4 +1,4 @@
-import { OrchestrationV2ThreadShellJson } from "@offgrid/contracts";
+import { OrchestrationV2ThreadShellJson } from "@offgrid/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

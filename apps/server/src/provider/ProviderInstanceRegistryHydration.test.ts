@@ -1,12 +1,11 @@
+import { ProjectId } from "@offgrid/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import { SecretProviderId } from "@offgrid/contracts/secretReference";
 import {
   DEFAULT_SERVER_SETTINGS,
-  ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  SecretProviderId,
   SecretProviderKind,
   type ServerSettings,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/settings";
 import { it as effectIt } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

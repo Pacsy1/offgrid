@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { ComposerContextId, GuestMessageId } from "@offgrid/contracts";
+import { GuestMessageId } from "@offgrid/contracts/baseSchemas";
+import { ComposerContextId } from "@offgrid/contracts/composerContext";
 
 import { resolveUserMessageFileCards, resolveUserMessagePresentation } from "./userMessage.ts";
 

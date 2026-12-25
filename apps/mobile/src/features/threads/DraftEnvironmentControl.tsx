@@ -1,6 +1,6 @@
 import { T, useGT, Var } from "gt-react-native";
 import { Pressable } from "react-native";
-import type { EnvironmentMachineKind } from "@offgrid/contracts";
+import type { EnvironmentMachineKind } from "@offgrid/contracts/environment";
 import type { EnvironmentConnectionPhase } from "@offgrid/client-runtime/connection";
 import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
 import { AppText as Text } from "../../components/ui/AppText";

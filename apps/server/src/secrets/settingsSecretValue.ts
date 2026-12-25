@@ -2,9 +2,9 @@ import {
   isSecretReference,
   secretReferencesInSettings,
   SettingsSecretUnresolvedError,
-  type SettingsSecretValue,
   withSettingsSecrets,
-} from "@offgrid/contracts";
+  type SettingsSecretValue,
+} from "@offgrid/contracts/settingsSecretValue";
 import type * as SecretResolver from "@offgrid/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";

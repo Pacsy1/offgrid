@@ -17,7 +17,7 @@ test(
         ),
       );
     await write("app.ts", "export {};\n// Changed\n");
-    await offgrid.open(thread);
+    await offgrid.open(thread, { threadDetailsItems: { gitActions: true } });
 
     const changes = screen.getByRole("button", /^Changes\b/);
     const changesLabel = changes.getByText("Changes", { exact: true });

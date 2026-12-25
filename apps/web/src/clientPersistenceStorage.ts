@@ -1,4 +1,4 @@
-import { ClientSettingsSchema, type ClientSettings } from "@offgrid/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@offgrid/contracts/settings";
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 

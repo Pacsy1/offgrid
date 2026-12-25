@@ -1,4 +1,4 @@
-import { trimAsciiWhitespace } from "@offgrid/contracts";
+import { trimAsciiWhitespace } from "@offgrid/contracts/baseSchemas";
 
 export function parseRemoteNamesInGitOrder(stdout: string): ReadonlyArray<string> {
   const remoteNames: Array<string> = [];

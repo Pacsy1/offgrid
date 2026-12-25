@@ -1,4 +1,4 @@
-import { trimUnescapedCliArgEdges } from "@offgrid/contracts";
+import { trimUnescapedCliArgEdges } from "@offgrid/contracts/baseSchemas";
 import { tokenizeCliArgs } from "@offgrid/shared/cliArgs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -8,6 +8,7 @@ import {
   PI_OFFGRID_MCP_EXTENSION_FILENAME,
   PI_OFFGRID_MCP_EXTENSION_SOURCE,
   OFFGRID_MCP_BEARER_ENV,
+  OFFGRID_MCP_BROWSER_TOOLS_ENV,
   OFFGRID_MCP_URL_ENV,
   OFFGRID_PI_RUNTIME_MODE_ENV,
   OFFGRID_PI_MCP_EXTENSION_PATH_ENV,
@@ -300,6 +301,7 @@ export function buildPiRpcLaunch(input: {
   // MCP credentials belong to this Offgrid session; discard inherited server/parent credentials.
   delete environment[OFFGRID_MCP_URL_ENV];
   delete environment[OFFGRID_MCP_BEARER_ENV];
+  delete environment[OFFGRID_MCP_BROWSER_TOOLS_ENV];
   delete environment[OFFGRID_PI_MCP_EXTENSION_PATH_ENV];
 
   return {
@@ -318,6 +320,8 @@ export function buildPiRpcLaunch(input: {
       ...(hasOffgridMcp && input.mcpSession !== undefined
         ? {
             [OFFGRID_MCP_URL_ENV]: input.mcpSession.endpoint,
+            [OFFGRID_MCP_BROWSER_TOOLS_ENV]:
+              input.mcpSession.capabilities?.has("preview") === true ? "1" : "0",
             [OFFGRID_MCP_BEARER_ENV]: bearerTokenFromAuthorizationHeader(
               input.mcpSession.authorizationHeader,
             ),

@@ -1,7 +1,7 @@
-import { AuthFilesystemReadScope } from "@offgrid/contracts";
+import { AuthFilesystemReadScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { readEnvironmentScope } from "../../state/session";
 import { executeAtomQuery } from "@offgrid/client-runtime/state/runtime";
-import type { EnvironmentId } from "@offgrid/contracts";
 import {
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,

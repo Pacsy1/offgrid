@@ -1,5 +1,5 @@
 import { pushHooksApprovalRows } from "@offgrid/client-runtime/state/thread-requests";
-import type { ProviderApprovalPushHooks } from "@offgrid/contracts";
+import type { ProviderApprovalPushHooks } from "@offgrid/contracts/providerPolicy";
 import { useMessages } from "gt-react";
 
 /** The branch and hooks a push hooks approval names, under its question. */

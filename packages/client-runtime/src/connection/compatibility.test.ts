@@ -1,8 +1,8 @@
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import {
-  EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/environment";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

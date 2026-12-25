@@ -1,5 +1,7 @@
-import type { DesktopSshPasswordPromptRequest } from "@offgrid/contracts";
-import { DesktopSshPasswordPromptResolutionInputSchema } from "@offgrid/contracts";
+import {
+  type DesktopSshPasswordPromptRequest,
+  DesktopSshPasswordPromptResolutionInputSchema,
+} from "@offgrid/contracts/ipc";
 import type { SshPasswordRequest } from "@offgrid/ssh/auth";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";

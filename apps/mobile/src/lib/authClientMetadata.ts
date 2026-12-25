@@ -1,4 +1,4 @@
-import type { AuthClientPresentationMetadata } from "@offgrid/contracts";
+import type { AuthClientPresentationMetadata } from "@offgrid/contracts/auth";
 import * as Device from "expo-device";
 import { Platform } from "react-native";
 

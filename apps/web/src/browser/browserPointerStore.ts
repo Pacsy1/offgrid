@@ -1,4 +1,4 @@
-import type { DesktopPreviewPointerEvent } from "@offgrid/contracts";
+import type { DesktopPreviewPointerEvent } from "@offgrid/contracts/ipc";
 import { create } from "zustand";
 
 interface BrowserPointerStoreState {

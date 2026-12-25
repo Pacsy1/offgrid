@@ -148,11 +148,19 @@ export const DesktopChannelServerReady = Schema.Struct({
 });
 export type DesktopChannelServerReady = typeof DesktopChannelServerReady.Type;
 
+/** Selects the file in the running Explorer; `explorer.exe /select` leaves a process behind per reveal. */
+export const DesktopChannelRevealItemInFolder = Schema.Struct({
+  version: Schema.Literal(1),
+  type: Schema.Literal("revealItemInFolder"),
+  path: Schema.NonEmptyString,
+});
+
 export const DesktopChannelControlMessage = Schema.Union([
   DesktopChannelServerReady,
   DesktopChannelSetHostPowerIntervals,
   DesktopChannelRequestDesktopUpdate,
   DesktopChannelCommitDesktopUpdate,
   DesktopChannelCancelDesktopUpdate,
+  DesktopChannelRevealItemInFolder,
 ]);
 export type DesktopChannelControlMessage = typeof DesktopChannelControlMessage.Type;

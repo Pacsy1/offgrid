@@ -1,5 +1,6 @@
+import type { WorkEntryIconName } from "@offgrid/client-runtime/work-log/entry-icon";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { type ToolActivityIcon } from "@offgrid/contracts";
+import type { ToolActivityIcon } from "@offgrid/contracts/providerRuntime";
 import { toolActivityFaviconUrl } from "@offgrid/shared/favicon";
 import { getProjectFaviconCacheKey } from "@offgrid/shared/projectFavicon";
 import { use, useState } from "react";
@@ -32,29 +33,6 @@ export const failedToolIconClassName = "text-tool-error-icon/40";
 export function toolIconAcceptsTint(toolIcon: ToolActivityIcon | undefined): boolean {
   return toolIcon === undefined;
 }
-
-export type WorkEntryIconName =
-  | "bot"
-  | "brain"
-  | "browser"
-  | "check"
-  | "list-todo"
-  | "circle-alert"
-  | "computer"
-  | "code"
-  | "device"
-  | "eye"
-  | "globe"
-  | "hammer"
-  | "message-circle"
-  | "search"
-  | "square-pen"
-  | "terminal"
-  | "pull-request"
-  | "offgrid"
-  | "wrench"
-  | "x"
-  | "zap";
 
 function BrowserAppIcon({ className }: { className: string }) {
   return (

@@ -1,7 +1,7 @@
 import { safeErrorLogAttributes } from "@offgrid/client-runtime/errors";
 import { Persistence } from "@offgrid/client-runtime/platform";
 import { clearIssueCommentDraftsEnvironment } from "@offgrid/client-runtime/state/issues";
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

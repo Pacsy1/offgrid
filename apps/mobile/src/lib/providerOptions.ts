@@ -1,11 +1,11 @@
 import type {
   ModelCapabilities,
-  ModelSelection,
-  ProviderInstanceId,
   ProviderOptionDescriptor,
   ProviderOptionSelection,
-  ServerProviderModel,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/model";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
+import type { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerProviderModel } from "@offgrid/contracts/server";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionDescriptors,

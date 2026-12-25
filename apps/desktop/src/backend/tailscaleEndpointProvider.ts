@@ -1,9 +1,9 @@
 import { createAdvertisedEndpoint } from "@offgrid/shared/advertisedEndpoint";
-import {
-  ExecutionEnvironmentDescriptor,
-  type AdvertisedEndpoint,
-  type AdvertisedEndpointProvider,
-} from "@offgrid/contracts";
+import { ExecutionEnvironmentDescriptor } from "@offgrid/contracts/environment";
+import type {
+  AdvertisedEndpoint,
+  AdvertisedEndpointProvider,
+} from "@offgrid/contracts/remoteAccess";
 import {
   buildTailscaleHttpsBaseUrl,
   isTailscaleIpv4Address,

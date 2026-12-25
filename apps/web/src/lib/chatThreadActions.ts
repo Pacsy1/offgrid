@@ -1,11 +1,8 @@
 import { scopeProjectRef } from "@offgrid/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@offgrid/client-runtime/state/shell";
-import type {
-  EnvironmentId,
-  ModelSelection,
-  ProjectId,
-  ScopedProjectRef,
-} from "@offgrid/contracts";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@offgrid/contracts/environment";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

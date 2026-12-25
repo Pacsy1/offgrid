@@ -1,6 +1,6 @@
 import type { EnvironmentConnectionPhase } from "@offgrid/client-runtime/connection";
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/models";
-import { EnvironmentId } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { act, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";

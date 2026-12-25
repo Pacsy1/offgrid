@@ -1,4 +1,5 @@
-import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@offgrid/contracts";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
+import type { OrchestrationV2ProviderCapabilities } from "@offgrid/contracts/orchestrationV2";
 
 export interface ProviderSelectionTransitionInput {
   readonly current: ModelSelection;

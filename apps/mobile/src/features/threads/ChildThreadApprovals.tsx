@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@offgrid/contracts";
+import { AuthOrchestrationOperateScope } from "@offgrid/contracts/auth";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import type { ChildThreadApproval } from "@offgrid/client-runtime/state/thread-requests";
 import {
   isAtomCommandInterrupted,
@@ -29,6 +30,7 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
         </T>
       </AppText>
       <PendingApprovalCard
+        environmentId={entry.thread.environmentId}
         canOperateThread={canRespond}
         approval={entry.approval}
         respondingApprovalId={responding ? entry.approval.requestId : null}

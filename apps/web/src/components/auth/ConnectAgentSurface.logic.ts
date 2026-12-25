@@ -2,9 +2,9 @@ import {
   type AuthMcpApprovalDecision,
   type AuthMcpApprovalDetails,
   type AuthMcpClientAccess,
-  isRuntimeModeAbove,
   parseMcpApprovalCode,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/auth";
+import { isRuntimeModeAbove } from "@offgrid/contracts/providerPolicy";
 import { isLoopbackHost } from "@offgrid/shared/preview";
 
 /**

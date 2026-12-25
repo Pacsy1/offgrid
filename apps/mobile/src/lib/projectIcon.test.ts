@@ -1,4 +1,4 @@
-import type { ProjectIconOverride } from "@offgrid/contracts";
+import type { ProjectIconOverride } from "@offgrid/contracts/project";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveProjectChipIcon } from "./projectIcon";

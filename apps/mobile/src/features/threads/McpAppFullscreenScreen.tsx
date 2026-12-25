@@ -1,5 +1,5 @@
 import { useIsFocused, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId, ThreadId, TurnItemId } from "@offgrid/contracts";
+import { EnvironmentId, ThreadId, TurnItemId } from "@offgrid/contracts/baseSchemas";
 import type { EnvironmentThreadShell } from "@offgrid/client-runtime/state/shell";
 import { turnItemDetailRevision } from "@offgrid/client-runtime/work-log/item-detail";
 import { mcpAppFromToolItem } from "@offgrid/shared/toolOutput";

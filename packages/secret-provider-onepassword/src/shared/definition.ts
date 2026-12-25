@@ -1,4 +1,4 @@
-import { SecretProviderKind } from "@offgrid/contracts";
+import { SecretProviderKind } from "@offgrid/contracts/settings";
 import { defineSecretProvider } from "@offgrid/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 

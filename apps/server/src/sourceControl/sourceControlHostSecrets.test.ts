@@ -1,5 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { DeviceHostId, SecretProviderId, UsageLimitSourceId } from "@offgrid/contracts";
+import { DeviceHostId } from "@offgrid/contracts/device";
+import { SecretProviderId } from "@offgrid/contracts/secretReference";
+import { UsageLimitSourceId } from "@offgrid/contracts/usageLimitSourceId";
 import * as SecretResolver from "@offgrid/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 
@@ -149,7 +151,12 @@ it.effect("reads a collected reference again once it is invalidated", () =>
       resolver,
       Effect.succeed({
         sourceControlHosts: hosts,
-        cloudSpeechCredentials: { openai: source("voice#key"), xai: "", openrouter: "" },
+        cloudSpeechCredentials: {
+          openai: source("voice#key"),
+          xai: "",
+          openrouter: "",
+          elevenlabs: "",
+        },
         usageLimitSources,
         textGenerators: {},
         easDeviceHosts,

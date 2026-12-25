@@ -7,13 +7,9 @@ import {
   squashAtomCommandFailure,
 } from "@offgrid/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/shell";
-import {
-  AuthFilesystemReadScope,
-  AuthOrchestrationOperateScope,
-  PROJECT_TRACKED_FOLDERS_MAX,
-  type ProjectTrackedFolder,
-  type WorkspaceFolderState,
-} from "@offgrid/contracts";
+import { AuthFilesystemReadScope, AuthOrchestrationOperateScope } from "@offgrid/contracts/auth";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@offgrid/contracts/project";
+import type { WorkspaceFolderState } from "@offgrid/contracts/workspaceFolders";
 import { msg, T, useGT, useMessages, type Msg } from "gt-react-native";
 import { useState } from "react";
 import { Pressable } from "react-native";

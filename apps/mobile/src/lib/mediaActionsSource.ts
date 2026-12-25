@@ -1,5 +1,6 @@
 import type { MediaReference } from "@offgrid/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, ThreadId } from "@offgrid/contracts";
+import type { AssetResource } from "@offgrid/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import type { FileBackedComposerAttachment } from "./composerImages";
 
 export type AttachPreviewFile = (

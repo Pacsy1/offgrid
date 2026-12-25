@@ -1,12 +1,11 @@
 import {
   AuthFilesystemReadScope,
   AuthTerminalOperateScope,
-  EnvironmentId,
-  ProjectId,
   type AuthEnvironmentScope,
-  type ManagedPolicySummary,
-  type WorktreeLayoutCommand,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/auth";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@offgrid/contracts/managedPolicy";
+import type { WorktreeLayoutCommand } from "@offgrid/contracts/workspaceFolders";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const environmentId = EnvironmentId.make("environment:layout");

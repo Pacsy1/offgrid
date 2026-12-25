@@ -1,5 +1,6 @@
 import { providerClients } from "@offgrid/client-runtime/provider-clients";
-import type { EnvironmentId, UsageLimitsReport } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@offgrid/contracts/providerUsageLimits";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

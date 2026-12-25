@@ -2,7 +2,8 @@ import { parsePullRequestAnchor } from "@offgrid/shared/pullRequestAnchor";
 import { resolveChangeRequestLinkTarget } from "@offgrid/client-runtime/change-request-links";
 import { sourceControlClients } from "@offgrid/client-runtime/source-control-clients";
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, type IssueRef } from "@offgrid/contracts";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { IssueRef } from "@offgrid/contracts/issue";
 
 /** The PullRequest route for a change request link from a project, or null for the browser. */
 export function nativePullRequestDestination(

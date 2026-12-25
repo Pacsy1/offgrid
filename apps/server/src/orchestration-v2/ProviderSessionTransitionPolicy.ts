@@ -1,9 +1,6 @@
-import type {
-  ModelSelection,
-  ProviderDriverKind,
-  ProviderInteractionMode,
-  RuntimeMode,
-} from "@offgrid/contracts";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
+import type { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@offgrid/contracts/providerPolicy";
 import { modelSelectionsEqual } from "@offgrid/shared/model";
 
 import type { ProviderContinuationIdentity } from "@offgrid/provider-core/server/driver";

@@ -3,16 +3,16 @@ import { parseScopedThreadKey, scopedThreadKey } from "@offgrid/client-runtime/e
 import { PREVIEW_STREAM_BASE_PATH } from "@offgrid/client-runtime/preview/server-browser-stream";
 import { createPreviewEnvironmentAtoms } from "@offgrid/client-runtime/state/preview";
 import { resolveDeviceHubAccess } from "@offgrid/client-runtime/state/deviceHubAccess";
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   PreviewEvent,
   PreviewListResult,
   PreviewSessionSnapshot,
-  ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/preview";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "./atom-registry";
@@ -56,6 +56,8 @@ function applyEvent(current: ThreadPreviewTabs, event: PreviewEvent): ThreadPrev
           code: event.code,
           description: event.description,
         },
+        canGoBack: event.canGoBack ?? existing.canGoBack,
+        canGoForward: event.canGoForward ?? existing.canGoForward,
         updatedAt: event.createdAt,
       };
     }

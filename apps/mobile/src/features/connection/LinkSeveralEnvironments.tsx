@@ -10,11 +10,8 @@ import {
 } from "@offgrid/client-runtime/link-batch";
 import { offersLinkedEnvironments } from "@offgrid/client-runtime/link-request";
 import { squashAtomCommandFailure } from "@offgrid/client-runtime/state/runtime";
-import {
-  AuthAccessWriteScope,
-  type AuthMcpClientAccess,
-  type EnvironmentId,
-} from "@offgrid/contracts";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages, plural, part, n } from "gt-react-native";
 import { useMemo, useRef, useState } from "react";

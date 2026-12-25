@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@offgrid/contracts";
+import { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import type {

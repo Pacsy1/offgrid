@@ -1,4 +1,4 @@
-import type { ComposerContextClipboardFragment } from "@offgrid/contracts";
+import type { ComposerContextClipboardFragment } from "@offgrid/contracts/composerContextClipboard";
 import {
   formatComposerContextReference,
   replaceComposerContextReferences,

@@ -1,8 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { OrchestrationV2ThreadProjection, ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import type { OrchestrationV2ThreadProjection } from "@offgrid/contracts/orchestrationV2";
 import { isRepositoryCheckpointScope } from "@offgrid/client-runtime/state/thread-repositories";
 import { resolveWorkspaceFilePath } from "@offgrid/shared/path";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { createContext, useEffect, useRef, type ReactNode } from "react";
 
 import { projectEnvironment } from "../state/projects";

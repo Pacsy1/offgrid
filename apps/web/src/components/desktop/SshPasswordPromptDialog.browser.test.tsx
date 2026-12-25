@@ -1,4 +1,4 @@
-import type { DesktopSshPasswordPromptRequest } from "@offgrid/contracts";
+import type { DesktopSshPasswordPromptRequest } from "@offgrid/contracts/ipc";
 import { expect, it } from "vite-plus/test";
 
 import { render, stubGlobal } from "../../../test/render";

@@ -1,4 +1,5 @@
-import type { ScopedThreadRef, SourceControlProviderKind } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import type { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import { T, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
 

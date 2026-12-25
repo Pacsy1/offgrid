@@ -5,13 +5,12 @@ import * as Dialog from "./ui/Dialog";
 import { useOpenPullRequest } from "../native/useOpenPullRequest";
 import { SourceFileSurface } from "../features/files/SourceFileSurface";
 import { filePreviewKind } from "@offgrid/shared/filePreview";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
 import type {
   ComposerContextRecord,
   ElementContextSource,
-  EnvironmentId,
-  ProjectId,
-  ScopedThreadRef,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/composerContext";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import { formatAttachmentSize } from "@offgrid/client-runtime/state/attachments";
 import { useFormattingLocale } from "../i18n/formattingLocale";
 import { sourceControlClients } from "@offgrid/client-runtime/source-control-clients";

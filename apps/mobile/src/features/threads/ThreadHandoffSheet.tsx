@@ -3,7 +3,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@offgrid/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId, ThreadId } from "@offgrid/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import * as Haptics from "expo-haptics";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

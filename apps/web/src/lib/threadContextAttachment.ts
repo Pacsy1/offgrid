@@ -1,4 +1,5 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { OrchestrationV2ThreadTranscript } from "@offgrid/contracts/orchestrationV2";
 import { splitsSurrogatePair } from "@offgrid/shared/assistantCitations";
 import { toKindScopedComposerContextId } from "@offgrid/shared/composerContextReferences";
 import { threadTranscriptHeader } from "@offgrid/shared/threadTranscript";

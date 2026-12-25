@@ -1,4 +1,5 @@
-import type { SecretReference, SecretSourceCheckResult } from "@offgrid/contracts";
+import type { SecretReference } from "@offgrid/contracts/secretReference";
+import type { SecretSourceCheckResult } from "@offgrid/contracts/settingsSecretValue";
 import * as SecretResolver from "@offgrid/secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-import type { ClientSettings, VoiceMicrophoneEntry } from "@offgrid/contracts";
+import type { ClientSettings, VoiceMicrophoneEntry } from "@offgrid/contracts/settings";
 
 import type { BrowserMicrophone } from "./browserMicrophones";
 

@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@offgrid/contracts";
+import type { UsageProviderKind } from "@offgrid/contracts/usage";
 import type { TranscriptUsageFormat } from "@offgrid/provider-core/server/usage";
 import { piUsageFormat } from "@offgrid/provider-pi/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";

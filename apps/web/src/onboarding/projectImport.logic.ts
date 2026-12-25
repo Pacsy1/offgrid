@@ -2,7 +2,8 @@ import {
   findProjectByPath,
   normalizeProjectPathForComparison,
 } from "@offgrid/client-runtime/state/projects";
-import type { AgentSessionProjectCandidate, EnvironmentId, ProjectId } from "@offgrid/contracts";
+import type { AgentSessionProjectCandidate } from "@offgrid/contracts/agentSessions";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
 
 const RECENT_PROJECT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DEFAULT_SELECTION_MIN_THREADS = 3;

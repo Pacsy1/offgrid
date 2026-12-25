@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { EnvironmentId, MessageId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import { serializeAssistantCitation } from "@offgrid/shared/assistantCitations";
 import * as NodeSqliteClient from "@offgrid/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { GitCommandError } from "@offgrid/contracts";
+import { GitCommandError } from "@offgrid/contracts/git";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import { SpawnExecutableResolution } from "@offgrid/shared/shell";
 import * as TestSourceControlHost from "@offgrid/source-control-testing/TestSourceControlHost";

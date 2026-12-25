@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@offgrid/contracts";
+import type { ProjectScript } from "@offgrid/contracts/project";
 
 export function getConfiguredPreviewUrls(
   scripts: ReadonlyArray<ProjectScript> | undefined,

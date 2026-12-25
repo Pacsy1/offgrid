@@ -1,5 +1,6 @@
 import { expect, it } from "vite-plus/test";
-import { DEFAULT_CLIENT_SETTINGS, type DesktopSnapShotState } from "@offgrid/contracts";
+import type { DesktopSnapShotState } from "@offgrid/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS } from "@offgrid/contracts/settings";
 
 import {
   snapShotStatus,

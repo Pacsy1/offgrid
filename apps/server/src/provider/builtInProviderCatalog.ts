@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@offgrid/contracts";
+import type { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider } from "@offgrid/contracts/server";
 import type * as Stream from "effect/Stream";
 import type { ManagedServerProvider } from "@offgrid/provider-core/server/snapshot";
 

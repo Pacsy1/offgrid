@@ -1,9 +1,7 @@
-import {
-  AuthFilesystemReadScope,
-  FILESYSTEM_METADATA_PATH_MAX_LENGTH,
-  type EnvironmentId,
-  type ScopedThreadRef,
-} from "@offgrid/contracts";
+import { AuthFilesystemReadScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import { FILESYSTEM_METADATA_PATH_MAX_LENGTH } from "@offgrid/contracts/filesystem";
 import {
   joinPath,
   parseFileUrlHref,

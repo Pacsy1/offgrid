@@ -1,4 +1,5 @@
-import { ProjectId, ThreadId, type DesktopAppActivationRequest } from "@offgrid/contracts";
+import { ProjectId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { DesktopAppActivationRequest } from "@offgrid/contracts/desktopAppActivation";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { DesktopAppActivationBroker } from "./DesktopAppActivationBroker.ts";

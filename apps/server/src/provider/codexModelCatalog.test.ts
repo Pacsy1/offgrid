@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ServerProviderModel } from "@offgrid/contracts";
+import type { ServerProviderModel } from "@offgrid/contracts/server";
 import type * as ModelCatalog from "@offgrid/provider-core/server/ModelCatalog";
 
 import { applyCodexModelCatalog } from "./codexModelCatalog.ts";

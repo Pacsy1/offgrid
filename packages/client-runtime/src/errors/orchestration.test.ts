@@ -1,4 +1,5 @@
-import { CommandId, OrchestrationV2ThreadLaunchError, ProjectId } from "@offgrid/contracts";
+import { CommandId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import { OrchestrationV2ThreadLaunchError } from "@offgrid/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 

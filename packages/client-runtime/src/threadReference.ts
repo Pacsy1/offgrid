@@ -1,13 +1,11 @@
-import type {
-  ComposerContextClipboardFragment,
-  ScopedThreadRef,
-  ThreadPullRequestLink,
-} from "@offgrid/contracts";
+import type { ComposerContextClipboardFragment } from "@offgrid/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import type { ThreadPullRequestLink } from "@offgrid/contracts/threadPullRequest";
 import { threadContextRecord } from "@offgrid/shared/composerContextReferences";
 import { hostedThreadLink } from "@offgrid/shared/threadLinks";
 
 import { resolveThreadCurrentPullRequestLink } from "./threadPullRequests.ts";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 export interface ThreadReferenceCopyTarget {
@@ -31,7 +29,7 @@ export function threadChipCopyTarget(
   threadRef: ScopedThreadRef,
   title: string,
   hostedAppUrl?: string,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): ThreadReferenceCopyTarget {
   const record = threadContextRecord(threadRef, title);
   return {
@@ -55,7 +53,7 @@ export function resolveThreadReferenceCopyTarget(
     readonly linkedPullRequestUrl?: string | null;
     readonly hostedAppUrl?: string | undefined;
   },
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): ThreadReferenceCopyTarget | null {
   if (input.openPanelPullRequestUrl === null) return null;
   const pullRequestUrl =

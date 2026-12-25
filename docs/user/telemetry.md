@@ -2,7 +2,8 @@
 
 Offgrid has no telemetry. The server, desktop app, web app and mobile app send no product usage
 events, crash reports, traces, metrics or logs to Offgrid or anyone else, and there is nothing to
-turn off. Offgrid also contacts nothing run by T3 Code or T3 Tools Inc.
+turn off. Offgrid also contacts nothing run by T3 Code or T3 Tools Inc., except the read-aloud
+download described below, which happens only if you use read aloud.
 
 ## What leaves your machine
 
@@ -25,23 +26,21 @@ Every connection Offgrid makes on its own is listed here:
 Everything else happens only when you use it: signing in to GitHub or another forge, cloning a
 repository, installing an agent, or opening a link.
 
+- **Read aloud.** The first time you use an on-device voice, Offgrid downloads the speech engine
+  from the audio.cpp project's GitHub releases (`github.com/pingdotgg/audio.cpp`, published by T3
+  Code's developers) and the voice model from Hugging Face. These are plain file downloads: nothing
+  about you, your threads or the text being read is sent.
+
 Logs, crash records and heap snapshots stay on the machine that wrote them, in
 `~/.t3/userdata/logs`. Share one only if you choose to, for example in a GitHub issue.
 
-## Offgrid Connect and hosted links are off
+## No hosted service
 
-Offgrid runs no hosted web app, sign-in service or relay. Offgrid Connect, hosted sign-in and
-`https://` thread links stay off unless whoever builds or runs your server sets their own
-addresses. Copied thread and prompt links use `offgrid://` links, which open the installed app.
-
-If you run your own relay from `infra/relay`, it exports no traces or logs; see its README.
-
-## Agent activity for mobile notifications
-
-When **Publish agent activity** is enabled on a host that has Offgrid Connect set up, it sends
-project and thread titles, model names, activity status, and environment and thread identifiers to
-that relay for [mobile notifications and live activities](./mobile-notifications.md). It is off
-until you turn it on.
+Offgrid runs no hosted web app, sign-in service or relay, so there is no account to sign in to.
+T3 Code's Connect, guest links and phone push notifications depend on such a service and are not
+part of Offgrid. Your devices talk straight to your own machine over your local network or
+Tailscale. Copied thread and prompt links use `offgrid://` links, which open the installed app,
+unless whoever runs your server sets a web address of their own.
 
 ## Correction in 1.0.0
 

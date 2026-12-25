@@ -1,13 +1,13 @@
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { ProjectReadFileResult } from "@offgrid/contracts/project";
 import {
   OFFGRID_PROJECT_FILE_NAME,
-  type EnvironmentId,
-  type ProjectReadFileResult,
   type OffgridProjectFile,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/offgridProjectFile";
 import { parseOffgridProjectFile } from "@offgrid/shared/offgridProjectFile";
 import { executeAtomQuery } from "@offgrid/client-runtime/state/runtime";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import {
   getProjectFileQueryAtom,
@@ -39,10 +39,13 @@ export async function readOffgridProjectFile(
   signal?: AbortSignal,
 ): Promise<OffgridProjectFile | null> {
   const query = getProjectFileQueryAtom(environmentId, workspaceRoot, OFFGRID_PROJECT_FILE_NAME);
+  const current = appAtomRegistry.get(query);
   // A refresh that fails, or stalls on a reconnecting host, keeps the last file read.
-  const lastRead = Option.getOrNull(AsyncResult.value(appAtomRegistry.get(query)));
+  const lastRead = Option.getOrNull(AsyncResult.value(current));
   const refreshWait = AbortSignal.timeout(REFRESH_WAIT_MS);
   const result = await executeAtomQuery(appAtomRegistry, query, {
+    // This read settles on a cached failure and unmounts before revalidate-on-mount can retry it.
+    refresh: AsyncResult.isFailure(current) && !current.waiting,
     reportDefect: false,
     reportFailure: false,
     signal:

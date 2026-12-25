@@ -2,12 +2,12 @@ import {
   EnvironmentId,
   MessageId,
   NodeId,
-  ProviderDriverKind,
   ProviderThreadId,
   RunId,
   RuntimeRequestId,
   TurnItemId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/baseSchemas";
+import { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@offgrid/contracts";
+import type { ProjectIconColor } from "@offgrid/contracts/project";
 import { projectIconColorClassName } from "../projectIconColors";
 import { cn } from "~/lib/utils";
 

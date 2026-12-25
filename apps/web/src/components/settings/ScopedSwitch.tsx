@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@offgrid/contracts";
+import type { ServerSettings } from "@offgrid/contracts/settings";
 import type { ComponentProps } from "react";
 
 import { Switch } from "../ui/switch";

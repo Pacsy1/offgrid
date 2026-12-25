@@ -1,11 +1,11 @@
-import type { ServerProviderUpdateRequiredModel } from "@offgrid/contracts";
+import { TrimmedNonEmptyString } from "@offgrid/contracts/baseSchemas";
+import type { ServerProviderUpdateRequiredModel } from "@offgrid/contracts/server";
 import * as ModelCatalog from "@offgrid/provider-core/server/ModelCatalog";
 import type { ServerProviderDraft } from "@offgrid/provider-core/server/snapshotProbe";
 import { codexModelFamily } from "@offgrid/shared/model";
 import { compareSemverVersions, parseSemver } from "@offgrid/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@offgrid/contracts";
 
 const CODEX_MATCHING: ModelCatalog.CatalogMatching = { family: codexModelFamily };
 

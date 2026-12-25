@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ThreadId } from "@offgrid/contracts";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
 import { causeErrorTag } from "@offgrid/shared/observability";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";

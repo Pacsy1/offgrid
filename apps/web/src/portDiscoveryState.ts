@@ -1,10 +1,9 @@
+import type { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 import {
   CONFIGURED_LOCAL_SERVER_URLS_MAX_ITEMS,
   PREVIEW_URL_MAX_LENGTH,
   type DiscoveredLocalServer,
-  type EnvironmentId,
-  type ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/preview";
 import { isLoopbackHost } from "@offgrid/shared/preview";
 
 import { previewEnvironment } from "./state/preview";

@@ -1,8 +1,8 @@
-import {
-  SourceControlProviderKind,
-  type PullRequestReviewCapabilities,
-  type PullRequestReviewerCapabilities,
-} from "@offgrid/contracts";
+import type {
+  PullRequestReviewCapabilities,
+  PullRequestReviewerCapabilities,
+} from "@offgrid/contracts/pullRequest";
+import { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,

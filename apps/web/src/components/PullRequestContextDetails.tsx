@@ -1,4 +1,4 @@
-import type { PullRequestContextMetadata } from "@offgrid/contracts";
+import type { PullRequestContextMetadata } from "@offgrid/contracts/composerContext";
 import { sourceControlClients } from "@offgrid/client-runtime/source-control-clients";
 import { useGT, useMessages, select } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";

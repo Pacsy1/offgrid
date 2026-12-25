@@ -1,4 +1,5 @@
-import { managedCapabilityDenial, type ServerConfig } from "@offgrid/contracts";
+import { managedCapabilityDenial } from "@offgrid/contracts/managedPolicy";
+import type { ServerConfig } from "@offgrid/contracts/server";
 
 /**
  * Whether an environment offers "Share with guest": the user may create links there, and its

@@ -1,6 +1,6 @@
 import type { DeviceHubAccess } from "@offgrid/client-runtime/device/hub-access";
 import { isMarked } from "@offgrid/client-runtime/errors";
-import type { DevicePlatform } from "@offgrid/contracts";
+import type { DevicePlatform } from "@offgrid/contracts/device";
 import type { PlatformOSType } from "react-native";
 
 export interface DeviceStreamConfiguration {

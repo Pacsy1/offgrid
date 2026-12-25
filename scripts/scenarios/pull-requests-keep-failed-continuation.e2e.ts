@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
-import type { PullRequestListInput, PullRequestListResult, ProjectId } from "@offgrid/contracts";
+import type { ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { PullRequestListInput, PullRequestListResult } from "@offgrid/contracts/pullRequest";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";

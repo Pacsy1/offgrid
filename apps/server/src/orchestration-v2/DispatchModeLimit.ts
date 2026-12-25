@@ -1,10 +1,10 @@
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@offgrid/contracts/orchestrationV2";
 import {
   isRuntimeModeAbove,
-  type OrchestrationV2DomainEvent,
   type ProviderInteractionMode,
   type RuntimeMode,
-  type ThreadId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import type * as Ref from "effect/Ref";
 

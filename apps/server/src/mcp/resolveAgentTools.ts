@@ -2,15 +2,20 @@ import {
   type AgentToolsList,
   type AgentToolsMcpServer,
   type AgentToolsSkill,
-  mcpServerTransportSummary,
-  type ProjectId,
-  type ProviderInstanceId,
   type ResolvedMcpServer,
-  type ServerProvider,
-  type ServerSettings,
   type ThreadToolOverrides,
-} from "@offgrid/contracts";
-import { applyThreadToolOverrides, isSkillDisabled } from "@offgrid/shared/agentTools";
+  mcpServerTransportSummary,
+} from "@offgrid/contracts/agentTools";
+import type { ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider } from "@offgrid/contracts/server";
+import type { ServerSettings } from "@offgrid/contracts/settings";
+import {
+  applyThreadToolOverrides,
+  isSkillDisabled,
+  isOffgridMcpServer,
+  mcpServerStartsEagerly,
+} from "@offgrid/shared/agentTools";
 import { resolveProjectSettings } from "@offgrid/shared/projectSettings";
 
 import type { McpProviderSessionTools } from "@offgrid/provider-core/server/mcpSession";
@@ -31,21 +36,38 @@ export function resolveAgentTools(
   );
   const servers: ResolvedMcpServer[] = Object.entries(effective.mcpServers)
     .filter(([, server]) => server.enabled)
-    .map(([name, server]) => ({ name, transport: server.transport }))
+    .map(([name, { transport }]) => ({
+      name,
+      transport,
+      ...(transport.type === "stdio" && mcpServerStartsEagerly(settings, projectId, name)
+        ? { eager: true }
+        : {}),
+    }))
     .toSorted((left, right) => left.name.localeCompare(right.name));
-  return agentTools(servers, effective.disabledSkills);
+  // A server Offgrid itself gives the agent has its own switch; the list only reaches the agent's own.
+  const agentServersOff = settings.disabledAgentMcpServers.filter(
+    (name) => !isOffgridMcpServer(settings, name),
+  );
+  return agentTools(servers, effective.disabledSkills, agentServersOff);
 }
 
 export function agentTools(
   servers: ReadonlyArray<ResolvedMcpServer>,
   skills: ReadonlyArray<string>,
+  agentServersOff: ReadonlyArray<string> = [],
 ): McpProviderSessionTools {
   const disabledSkills = [...new Set(skills)].toSorted();
+  const disabledAgentMcpServers = [...new Set(agentServersOff)].toSorted();
   const fingerprint =
-    servers.length === 0 && disabledSkills.length === 0
+    servers.length === 0 && disabledSkills.length === 0 && disabledAgentMcpServers.length === 0
       ? ""
-      : JSON.stringify({ servers, disabledSkills });
-  return { servers, disabledSkills, fingerprint };
+      : JSON.stringify({ servers, disabledSkills, disabledAgentMcpServers });
+  return {
+    servers,
+    disabledSkills,
+    ...(disabledAgentMcpServers.length === 0 ? {} : { disabledAgentMcpServers }),
+    fingerprint,
+  };
 }
 
 const byName = (left: { readonly name: string }, right: { readonly name: string }) =>

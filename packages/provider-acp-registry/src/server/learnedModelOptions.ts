@@ -1,10 +1,7 @@
-import {
-  ProviderOptionDescriptor,
-  type ProviderInstanceId,
-  type ServerProvider,
-  type ServerProviderModel,
-  type ServerSettings,
-} from "@offgrid/contracts";
+import { ProviderOptionDescriptor } from "@offgrid/contracts/model";
+import type { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@offgrid/contracts/server";
+import type { ServerSettings } from "@offgrid/contracts/settings";
 import { createModelCapabilities } from "@offgrid/shared/model";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";

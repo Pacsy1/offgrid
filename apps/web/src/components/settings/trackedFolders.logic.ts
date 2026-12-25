@@ -1,4 +1,4 @@
-import type { ProjectTrackedFolder } from "@offgrid/contracts";
+import type { ProjectTrackedFolder } from "@offgrid/contracts/project";
 import {
   hasTrailingPathSeparator,
   resolveProjectPathForDispatch,

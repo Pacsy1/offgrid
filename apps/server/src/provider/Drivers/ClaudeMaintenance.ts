@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@offgrid/contracts";
+import { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
 import {
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,

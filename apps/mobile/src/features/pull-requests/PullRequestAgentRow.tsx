@@ -1,4 +1,4 @@
-import type { PullRequestDetail } from "@offgrid/contracts";
+import type { PullRequestDetail } from "@offgrid/contracts/pullRequest";
 import { Menu } from "../../components/ui/Menu";
 import { PullRequestCardRow } from "./PullRequestControls";
 import type { PullRequestAgentTask } from "@offgrid/client-runtime/pull-request-agent-tasks";

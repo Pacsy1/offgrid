@@ -1,9 +1,6 @@
-import type {
-  GuestShareView,
-  GuestThreadModel,
-  OrchestrationV2AppThread,
-  ServerProvider,
-} from "@offgrid/contracts";
+import type { GuestShareView, GuestThreadModel } from "@offgrid/contracts/guestStream";
+import type { OrchestrationV2AppThread } from "@offgrid/contracts/orchestrationV2";
+import type { ServerProvider } from "@offgrid/contracts/server";
 
 /** The thread's model as the owner's composer labels it, from the configured providers. */
 export function guestThreadModel(

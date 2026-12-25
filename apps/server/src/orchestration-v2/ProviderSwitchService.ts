@@ -1,9 +1,6 @@
-import {
-  ModelSelection,
-  OrchestrationV2ThreadProjection,
-  ProviderSessionId,
-  ThreadId,
-} from "@offgrid/contracts";
+import { ProviderSessionId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { ModelSelection } from "@offgrid/contracts/modelSelection";
+import { OrchestrationV2ThreadProjection } from "@offgrid/contracts/orchestrationV2";
 import { modelSelectionsEqual } from "@offgrid/shared/model";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

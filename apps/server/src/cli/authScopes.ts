@@ -1,5 +1,5 @@
-import { AuthGrantScope } from "@offgrid/contracts";
-import { Flag } from "effect/cli";
+import { AuthGrantScope } from "@offgrid/contracts/auth";
+import * as Flag from "effect/cli/Flag";
 
 export const authScopesFlag = (defaults: ReadonlyArray<AuthGrantScope>) =>
   Flag.Literals("scope", AuthGrantScope.literals).pipe(

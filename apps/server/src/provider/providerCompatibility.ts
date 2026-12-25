@@ -1,12 +1,11 @@
+import { TrimmedNonEmptyString } from "@offgrid/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
+import { ProviderSetupError } from "@offgrid/contracts/providerSetup";
 import {
-  ProviderSetupError,
-  TrimmedNonEmptyString,
   ServerProviderCompatibilityStatus,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderCompatibilityAdvisory,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/server";
 import { brokenVersionDetail } from "@offgrid/provider-core/server/compatibility";
 import { satisfiesSemverRange } from "@offgrid/shared/semver";
 import * as Schema from "effect/Schema";

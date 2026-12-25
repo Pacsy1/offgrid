@@ -1,4 +1,4 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedProjectRef, ScopedThreadRef } from "@offgrid/contracts/environment";
 import { scopedThreadKey } from "@offgrid/client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";

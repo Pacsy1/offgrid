@@ -1,12 +1,9 @@
-import type {
-  EnvironmentId,
-  OrchestrationProjectShell,
-  OrchestrationV2ShellSnapshot,
-  ProjectId,
-  ScopedProjectRef,
-  ServerConfig,
-} from "@offgrid/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@offgrid/contracts/environment";
+import type { OrchestrationProjectShell } from "@offgrid/contracts/orchestrationProject";
+import type { OrchestrationV2ShellSnapshot } from "@offgrid/contracts/orchestrationV2";
+import type { ServerConfig } from "@offgrid/contracts/server";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentProject } from "./models.ts";
 import { scopeProject } from "./models.ts";

@@ -7,15 +7,14 @@ import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type {
-  ChangeRequest,
   PullRequestActor,
   PullRequestCheck,
   PullRequestCheckStatus,
   PullRequestChecksState,
   PullRequestMergeability,
   PullRequestState,
-} from "@offgrid/contracts";
-import { SourceControlProviderKind } from "@offgrid/contracts";
+} from "@offgrid/contracts/pullRequest";
+import { type ChangeRequest, SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import { quoteGitPatchPath } from "@offgrid/shared/gitPatchPath";
 import { parseChangeRequestUrl } from "../shared/definition.ts";
 

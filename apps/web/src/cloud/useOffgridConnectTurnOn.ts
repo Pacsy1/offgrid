@@ -1,15 +1,12 @@
-import {
-  AuthRelayReadScope,
-  AuthRelayWriteScope,
-  type EnvironmentId,
-  managedCapabilityDenial,
-} from "@offgrid/contracts";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { managedCapabilityDenial } from "@offgrid/contracts/managedPolicy";
 
 import { useManagedPolicy } from "../state/managedPolicy";
 import { useEnvironmentCanConfigureRelay, useEnvironmentScope } from "../state/session";
 import { useCloudLinkState } from "./cloudLinkState";
 import { hasCloudPublicConfig } from "./publicConfig";
-import { resolveOffgridConnectTurnOn } from "./offgridConnectState";
+import { resolveOffgridConnectTurnOn } from "@offgrid/client-runtime/offgrid-connect-state";
 
 /** Whether this client can turn on Offgrid Connect for `environmentId`, and if not, why. */
 export function useOffgridConnectTurnOn(environmentId: EnvironmentId | null) {

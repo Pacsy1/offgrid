@@ -1,4 +1,4 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@offgrid/contracts";
+import type { PullRequestInvolvement, PullRequestListState } from "@offgrid/contracts/pullRequest";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

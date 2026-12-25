@@ -1,5 +1,5 @@
 import type { ElementType } from "react";
-import type { SourceControlProviderInfo } from "@offgrid/contracts";
+import type { SourceControlProviderInfo } from "@offgrid/contracts/sourceControl";
 import { sourceControlClients } from "@offgrid/client-runtime/source-control-clients";
 import type {
   ChangeRequestTerminology,

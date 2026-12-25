@@ -1,10 +1,10 @@
+import { TextGenerationError } from "@offgrid/contracts/git";
 import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   MUSE_DEFAULT_MODEL,
-  type ModelSelection,
-  type ServerProviderModel,
-  TextGenerationError,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/model";
+import type { ModelSelection } from "@offgrid/contracts/modelSelection";
+import type { ServerProviderModel } from "@offgrid/contracts/server";
 import type { MuseSettings } from "../settings.ts";
 import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@offgrid/shared/git";
 import { getModelSelectionStringOptionValue } from "@offgrid/shared/model";
@@ -26,6 +26,7 @@ import type { ProviderTextGeneration } from "@offgrid/provider-core/server/textG
 import {
   generatedThreadTitle,
   investigationUnsupported,
+  timeoutResponse,
   TranscriptionPostProcessingOutput,
 } from "@offgrid/provider-core/server/textGenerationOperations";
 import {
@@ -370,7 +371,9 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
       operation: "generateBranchName",
       ...buildBranchNamePrompt(input),
       modelSelection: input.modelSelection,
-    });
+    }).pipe(
+      timeoutResponse({ operation: "generateBranchName", responseTimeout: input.responseTimeout }),
+    );
     return { branch: sanitizeBranchFragment(generated.branch) };
   });
   const generateThreadTitle: ProviderTextGeneration["generateThreadTitle"] = Effect.fn(
@@ -381,7 +384,10 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
       ...buildThreadTitlePrompt(input),
       modelSelection: input.modelSelection,
     });
-    return { title: yield* generatedThreadTitle(generated.title) };
+    return {
+      title: yield* generatedThreadTitle(generated.title),
+      ...("declined" in generated && generated.declined ? { declined: true } : {}),
+    };
   });
   const generateTranscriptionPostProcessing: ProviderTextGeneration["generateTranscriptionPostProcessing"] =
     Effect.fn("MuseTextGeneration.generateTranscriptionPostProcessing")(function* (input) {

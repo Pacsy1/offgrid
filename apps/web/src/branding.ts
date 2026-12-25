@@ -1,4 +1,4 @@
-import type { DesktopAppBranding } from "@offgrid/contracts";
+import type { DesktopAppBranding } from "@offgrid/contracts/ipc";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

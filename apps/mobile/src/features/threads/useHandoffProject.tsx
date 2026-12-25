@@ -1,14 +1,15 @@
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { getCloneDirectoryName } from "@offgrid/client-runtime/operations/projects";
+import {
+  getCloneDirectoryName,
+  projectSubdirectory,
+} from "@offgrid/client-runtime/operations/projects";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-  type EnvironmentId,
-  type ProjectId,
-  type ScopedThreadRef,
-  type ThreadHandoffProjectChoice,
-  type TurnItemId,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/auth";
+import type { EnvironmentId, ProjectId, TurnItemId } from "@offgrid/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@offgrid/contracts/rpc";
 import { withoutRemoteUrlCredentials } from "@offgrid/shared/cloneUrl";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
@@ -72,6 +73,9 @@ export function useHandoffProject(
                 remoteUrl,
                 repositoryTitle: source?.title,
                 repositoryName: getCloneDirectoryName(remoteUrl),
+                subdirectory: source
+                  ? projectSubdirectory(source.repositoryIdentity?.rootPath, source.workspaceRoot)
+                  : "",
                 handoff: { ...threadRef, turnItemId },
               }),
             )

@@ -1,7 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { canShareWithGuest } from "@offgrid/client-runtime/state/guest-share";
-import type { EnvironmentId } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 
+import { hasCloudPublicConfig } from "../cloud/publicConfig";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../state/server";
 
 /**
@@ -11,7 +12,10 @@ import { environmentServerConfigsAtom, serverEnvironment } from "../../state/ser
  */
 export function useCanShareWithGuest(environmentId: EnvironmentId | null): boolean {
   const permitted = useAtomValue(serverEnvironment.createGuestShare.permissionAtom(environmentId));
-  return useAtomValue(environmentServerConfigsAtom, (configs) =>
-    canShareWithGuest(permitted, environmentId === null ? undefined : configs.get(environmentId)),
+  return useAtomValue(
+    environmentServerConfigsAtom,
+    (configs) =>
+      hasCloudPublicConfig() &&
+      canShareWithGuest(permitted, environmentId === null ? undefined : configs.get(environmentId)),
   );
 }

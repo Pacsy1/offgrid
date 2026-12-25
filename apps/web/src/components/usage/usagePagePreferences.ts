@@ -1,4 +1,4 @@
-import { UsageProviderKind } from "@offgrid/contracts";
+import { UsageProviderKind } from "@offgrid/contracts/usage";
 import * as Schema from "effect/Schema";
 
 import { getLocalStorageItem, setLocalStorageItem } from "../../hooks/useLocalStorage";

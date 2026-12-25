@@ -57,6 +57,9 @@ export type OffgridMcpToolSummaryAction =
   | "environment-update"
   | "theme-read"
   | "theme-set"
+  | "widget-set"
+  | "widget-list"
+  | "widget-delete"
   | "mcp-server-list"
   | "mcp-server-update"
   | "mcp-server-remove"
@@ -92,7 +95,9 @@ export type OffgridMcpToolSummaryAction =
   | "device"
   | "html-preview"
   | "html-render"
-  | "send-to-user";
+  | "send-to-user"
+  | "feedback"
+  | "tool-search";
 
 export interface OffgridMcpToolDefinition {
   readonly displayName: string;
@@ -111,13 +116,7 @@ function tool(
 }
 
 // Codex registers "offgrid-direct" for Offgrid tools kept out of Code Mode.
-const OFFGRID_MCP_SERVER_ALIASES = new Set([
-  "offgrid",
-  "offgrid",
-  "offgrid",
-  "offgrid-direct",
-  "offgrid_direct",
-]);
+const OFFGRID_MCP_SERVER_ALIASES = new Set(["offgrid", "offgrid-direct", "offgrid_direct"]);
 
 // `server: null` removes the server, so that call reads as a removal.
 const MCP_SERVER_REMOVE = tool(
@@ -131,7 +130,7 @@ const PULL_REQUEST_SEARCH = tool(
   "pull-request",
 );
 
-const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
+const OFFGRID_MCP_TOOL_DEFINITIONS = {
   link_pull_request: tool(
     ["Link", "Linking", "Linked", "a pull request"],
     "link-pr",
@@ -260,6 +259,10 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
     "background-wait",
   ),
   offgrid_thread_interrupt: tool(
+    ["Interrupt", "Interrupting", "Requested an interrupt of", "an Offgrid thread"],
+    "thread-interrupt",
+  ),
+  offgrid_thread_force_stop: tool(
     ["Interrupt", "Interrupting", "Requested an interrupt of", "an Offgrid thread"],
     "thread-interrupt",
   ),
@@ -439,6 +442,10 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
     ["Organize", "Organizing", "Organized", "a thread"],
     "thread-organize",
   ),
+  offgrid_thread_group: tool(
+    ["Organize", "Organizing", "Organized", "a thread"],
+    "thread-organize",
+  ),
   offgrid_thread_update: tool(
     ["Update", "Updating", "Updated", "Offgrid thread metadata"],
     "thread-update",
@@ -476,6 +483,12 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
   ),
   offgrid_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   offgrid_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
+  offgrid_widget_set: tool(["Set", "Setting", "Set", "a Home Screen widget"], "widget-set"),
+  offgrid_widget_list: tool(["List", "Listing", "Listed", "Home Screen widgets"], "widget-list"),
+  offgrid_widget_delete: tool(
+    ["Delete", "Deleting", "Deleted", "a Home Screen widget"],
+    "widget-delete",
+  ),
   offgrid_mcp_servers_read: tool(["List", "Listing", "Listed", "MCP servers"], "mcp-server-list"),
   offgrid_mcp_server_update: tool(
     ["Set up", "Setting up", "Set up", "an MCP server"],
@@ -513,7 +526,15 @@ const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> = {
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
-};
+  offgrid_feedback: tool(["Write", "Writing", "Wrote", "Offgrid feedback"], "feedback"),
+  tool_search: tool(["Search", "Searching", "Searched", "Offgrid tools"], "tool-search"),
+} satisfies Record<string, OffgridMcpToolDefinition>;
+
+/** Every Offgrid MCP tool with row and summary copy; the server type-checks its toolkits against it. */
+export type OffgridMcpToolId = keyof typeof OFFGRID_MCP_TOOL_DEFINITIONS;
+
+const OFFGRID_MCP_TOOLS: Readonly<Record<string, OffgridMcpToolDefinition>> =
+  OFFGRID_MCP_TOOL_DEFINITIONS;
 
 export const OFFGRID_MCP_TOOL_NAMES: ReadonlySet<string> = new Set(Object.keys(OFFGRID_MCP_TOOLS));
 
@@ -550,15 +571,16 @@ function parseOffgridMcpToolName(value: string): string | null {
       : null;
   }
 
-  const namespaceMatch =
-    /^(?<server>offgrid[-_]code[-_]direct|offgrid|offgrid|offgrid)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
-      label,
-    );
+  const namespaceMatch = /^(?<server>offgrid[-_]direct|offgrid)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
+    label,
+  );
   if (namespaceMatch?.groups) {
     return namespaceMatch.groups.tool ?? null;
   }
 
-  const prefixed = /^(?:mcp[-_]{1,2})?offgrid[-_ ]?code(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
+  // Some tools carry the server's name themselves, such as offgrid_queue.
+  if (Object.hasOwn(OFFGRID_MCP_TOOLS, label)) return label;
+  const prefixed = /^(?:mcp[-_]{1,2})?offgrid(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(OFFGRID_MCP_TOOLS, candidate)) return candidate;
   // OpenCode 2 thread prefixes can contain underscores; choose the longest known tool-name suffix.
@@ -568,6 +590,10 @@ function parseOffgridMcpToolName(value: string): string | null {
     if (label.endsWith(`_${tool}`) && tool.length > (longest?.length ?? 0)) longest = tool;
   }
   return longest;
+}
+
+export function isOffgridMcpServerName(server: string): boolean {
+  return OFFGRID_MCP_SERVER_ALIASES.has(server.toLowerCase());
 }
 
 export function resolveOffgridMcpToolId(toolName: string | null | undefined): string | null {
@@ -606,6 +632,19 @@ export function resolveOffgridMcpToolDefinition(
     if (typeof query === "string" && query.trim() !== "") return PULL_REQUEST_SEARCH;
   }
   if (name === "offgrid_mcp_server_update" && fields?.server === null) return MCP_SERVER_REMOVE;
+  if (
+    name === "offgrid_thread_configure" &&
+    fields &&
+    (fields.modelSelection ?? asSummaryInput(fields.args)?.modelSelection) === undefined
+  ) {
+    return OFFGRID_MCP_TOOLS.offgrid_thread_configuration!;
+  }
+  if (
+    name === "schedule_task" &&
+    (fields?.scheduledTaskId ?? asSummaryInput(fields?.args)?.scheduledTaskId) != null
+  ) {
+    return OFFGRID_MCP_TOOLS.update_scheduled_task!;
+  }
   const action = fields?.action;
   const actionTool = typeof action === "string" ? ACTION_TOOLS[name]?.(action) : undefined;
   return actionTool !== undefined && Object.hasOwn(OFFGRID_MCP_TOOLS, actionTool)
@@ -613,25 +652,11 @@ export function resolveOffgridMcpToolDefinition(
     : OFFGRID_MCP_TOOLS[name]!;
 }
 
-/** Tools whose summary depends on which fields a call sets. */
-const ACTION_SUMMARIES: Readonly<
-  Record<string, (input: SummaryInput) => OffgridMcpToolSummaryAction | undefined>
-> = {
-  offgrid_thread_configure: ({ modelSelection }) =>
-    modelSelection === undefined ? "thread-configuration" : "thread-configure",
-  schedule_task: ({ scheduledTaskId }) =>
-    scheduledTaskId === undefined ? "schedule-create" : "schedule-update",
-};
-
 export function resolveOffgridMcpSummaryAction(
   toolName: string | null | undefined,
   input: unknown,
 ): OffgridMcpToolSummaryAction | null {
-  const definition = resolveOffgridMcpToolDefinition(toolName, input);
-  if (definition === null) return null;
-  const summarize = ACTION_SUMMARIES[resolveOffgridMcpToolName(toolName!) ?? ""];
-  const fields = asSummaryInput(input);
-  return (fields && summarize?.(fields)) ?? definition.summaryAction;
+  return resolveOffgridMcpToolDefinition(toolName, input)?.summaryAction ?? null;
 }
 
 export function resolveOffgridMcpToolPresentation(

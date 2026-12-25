@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { ModelCapabilities } from "@offgrid/contracts";
+import type { ModelCapabilities } from "@offgrid/contracts/model";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import { createModelCapabilities } from "@offgrid/shared/model";
 import * as Effect from "effect/Effect";

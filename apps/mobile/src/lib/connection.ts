@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import { type EnvironmentConnectionPhase } from "@offgrid/client-runtime/connection";
 
 export interface SavedRemoteConnection {

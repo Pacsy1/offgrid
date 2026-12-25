@@ -45,6 +45,33 @@ Use **one** source per machine (having both a native policy and a policy file pr
 - **Windows GPO**: Generate `windows/offgrid.admx` and `windows/en-US/offgrid.adml` with `offgrid policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Offgrid**, set **Organization**, run `gpupdate /target:computer /force`, and restart Offgrid.
 - **Windows registry**: Set `Policy` (`REG_SZ`) to single-line JSON (do not mix with GPO template values).
 
+## Host the policy remotely
+
+Deploy a pointer once, then change the policy by replacing one file on a web server:
+
+1. Create a signing key: `openssl genpkey -algorithm ed25519 -out key.pem`, then `openssl pkey -in key.pem -pubout`. Keep `key.pem` private.
+2. Sign the policy and publish the result at an `https` URL that needs no sign-in and does not redirect: `offgrid policy sign policy.json --key key.pem --url https://it.example.com/offgrid.jwt > offgrid.jwt`.
+3. Deploy this pointer in any location above, except the Windows GPO template: use the registry `Policy` value or the policy file there. It cannot hold `settings` or `limits` of its own. `offgrid policy check` on the pointer confirms that the published policy works.
+
+```json
+{
+  "schemaVersion": 1,
+  "organization": "Example Corp",
+  "remote": {
+    "url": "https://it.example.com/offgrid.jwt",
+    "publicKeys": ["-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"]
+  }
+}
+```
+
+Offgrid downloads the policy every time it starts. If it cannot download or use it, it applies the last copy that worked. With no such copy, it **refuses to start**, so make sure each machine can reach the URL the first time.
+
+To start without restrictions in that case instead, add `"required": false` to `remote`. Do not use this when the policy is a security control: the saved copy is in the user's home folder, so a user who deletes it and blocks the URL gets around the policy.
+
+Offgrid also accepts any earlier policy you signed for the same URL. To retire one, sign with a new key and remove the old key from the pointer.
+
+To change the signing key, deploy both public keys in `publicKeys`, publish a policy signed with the new key, then remove the old one. Versions without remote policy support refuse to start with a pointer, so update Offgrid first.
+
 ## Check what the server loaded
 
 Run `offgrid policy show` as the user running Offgrid to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `offgrid service restart`. Removing a policy restores the user's own saved settings.
@@ -58,13 +85,12 @@ Run `offgrid policy settings` to list every manageable path from `settings.json`
 - `"locked": false` sets a default (users can override).
 - `"locked": true` enforces the value across Settings and project overrides.
 
-Locking `linkedEnvironmentsEnabled` to `false` also disables existing links. Offgrid stops reading, waiting on, or interrupting threads through those links and stops checking whether linked machines are reachable. You can still unlink and revoke access. Saved links work again after removing the policy and restarting Offgrid if the links are still valid and linked environments are enabled.
-
 Key constraints:
 
 - Lock `worktreeCleanup` together with `storageCleanup` worktree rules.
 - Manage `idleCompaction` (not legacy `compactIdleThreads`).
 - Lock `providerInstances.<id>` as a whole, or pin per-driver fields under [`limits.providers.instances`](#providers).
+- A locked object also locks the fields you leave out, at their defaults. This includes fields a later version adds.
 
 ## Limits
 
@@ -101,7 +127,7 @@ Key constraints:
 
 When `maxRuntimeMode` is set, users cannot modify provider launch settings (`binaryPath`, `launchArgs`, config home, or env vars)—pin required values (including absolute `binaryPath`s so user `PATH` entries can't shadow them) in `providers.instances`. Leave `acpRegistry` out of `allowedDrivers` if you don't want users adding arbitrary ACP Registry agents.
 
-### Clients and Offgrid Connect
+### Clients
 
 `clients` allows any subset of `desktop`, `local-browser`, and `remote` (keep `desktop` on desktop machines).
 
@@ -119,8 +145,7 @@ address or `localhost`. A [background service](./background-service.md) installe
 `OFFGRID_LAN` existed keeps private-network access, so without `remote` it refuses to start.
 Run `offgrid up --no-lan` when its `service.env` sets no `OFFGRID_HOST`, or set
 `OFFGRID_HOST=127.0.0.1` in `service.env`, then run `offgrid service restart`. The desktop app starts
-with network access and Tailscale Serve off, whatever the user chose. That also turns off
-Offgrid Connect. To keep other remote access but turn off Offgrid Connect alone, set `"connect": false`.
+with network access and Tailscale Serve off, whatever the user chose.
 
 When it starts, the server also turns off each Tailscale Serve route, HTTPS or TCP, that forwards
 to it, such as one `offgrid pair --tailscale` set up, and leaves other routes alone. It does not start
@@ -135,26 +160,17 @@ so restart Offgrid after that.
 
 ### Other capabilities
 
-- `webhookTasks: false`: scheduled tasks cannot use webhook triggers. Existing webhook tasks stay
-  but do not run, and cannot be turned back on. Users can still edit or delete them.
-  Workflow webhooks are refused too.
-- `browserCookieImport: false`: users cannot import cookies from another browser into Offgrid's
-  browser.
-- `previewTunnel: false`: other devices cannot load this machine's `localhost` pages themselves.
-  Browser tabs stream from it instead, and port forwarding and **Open on this device** are
-  unavailable. This wins over the user's
-  [Preview tunnel setting](./remote-access.md#browser-on-a-remote-environment).
-- `worktreeLayoutCommands: false`: Offgrid does not run the
-  [worktree layout commands](./multi-repo-projects.md#lay-the-folder-out-yourself) a project's
-  `offgrid.json` declares, whether or not a user approved them. Such a project gets no new worktree
-  threads; existing thread folders are restored as plain checkouts and removed without the
-  project's `remove` command.
-- `telemetry`: accepted so older policy files still load, and has no effect. Offgrid
-  [sends no telemetry](./telemetry.md).
+- `webhookTasks: false`: Disables scheduled-task and workflow webhooks.
+- `browserCookieImport: false`: Disables importing cookies from other browsers.
+- `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
+- `worktreeLayoutCommands: false`: Disables `offgrid.json` `worktreeLayout` `create`/`remove` commands.
+- `linkedEnvironments: false`: Disables [linked environments](remote-access.md), including existing links: Offgrid stops reading, waiting on, or interrupting threads through them and stops checking whether linked machines are reachable. Users can still unlink and revoke access. Policies that lock the older `linkedEnvironmentsEnabled` setting to `false` keep working and mean the same.
+- `mcpGateway: false`: Leaves [MCP](tools.md) sign-in to the agents, and starts Offgrid's command servers with every Claude session. Policies that lock the older `mcpGatewayEnabled` setting to `false` keep working and mean the same.
+- `telemetry`: accepted so older policy files still load, and has no effect. Offgrid [sends no telemetry](./telemetry.md).
 
 ### Providers
 
-- `providers.allowedDrivers`: Whitelist of driver IDs (`codex`, `claudeAgent`, `cursor` (Grok Build), `opencode`, `antigravity`, `fx`, `kiro`, `pi`, `muse`, `acpRegistry`).
+- `providers.allowedDrivers`: Whitelist of driver IDs (`codex`, `claudeAgent`, `cursor` (Grok Build), `opencode`, `githubCopilot`, `antigravity`, `fx`, `kiro`, `pi`, `muse`, `acpRegistry`).
 - `providers.instances`: Sets or locks (`"locked": true`) fields across all instances of a driver (e.g., Bedrock/gateway env vars, `binaryPath`, `launchArgs`). Locking `codex` (or using `maxRuntimeMode`) disables ChatGPT-managed Codex; locking `opencode` disables external `serverUrl`.
 
 ### Updates

@@ -1,6 +1,6 @@
 import { bootstrapRemoteBearerSession } from "@offgrid/client-runtime/authorization";
 import type { RemoteEnvironmentRequestError } from "@offgrid/client-runtime/rpc";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@offgrid/contracts";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@offgrid/contracts/ipc";
 import { currentDesktopBootstrapToken } from "@offgrid/shared/desktopBootstrapToken";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

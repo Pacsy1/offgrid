@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind } from "@offgrid/contracts";
+import { resolveEnvironmentMachineKind } from "@offgrid/contracts/server";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

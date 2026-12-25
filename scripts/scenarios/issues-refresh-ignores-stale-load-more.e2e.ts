@@ -1,10 +1,6 @@
 /// <reference lib="dom" />
-import type {
-  IssueListInput,
-  IssueListResult,
-  IssueTrackerKind,
-  ProjectId,
-} from "@offgrid/contracts";
+import type { ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { IssueListInput, IssueListResult, IssueTrackerKind } from "@offgrid/contracts/issue";
 import { expect } from "e2e";
 
 import { test, WEB } from "./offgrid.ts";

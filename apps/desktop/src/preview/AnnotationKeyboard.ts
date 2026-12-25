@@ -1,4 +1,4 @@
-import type { PreviewAnnotationSubmission } from "@offgrid/contracts";
+import type { PreviewAnnotationSubmission } from "@offgrid/contracts/ipc";
 
 interface AnnotationKeyboardEvent {
   readonly isTrusted: boolean;

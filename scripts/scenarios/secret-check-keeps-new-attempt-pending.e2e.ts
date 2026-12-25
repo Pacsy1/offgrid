@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
-import { SecretProviderId, SecretProviderKind } from "@offgrid/contracts";
+import { SecretProviderId } from "@offgrid/contracts/secretReference";
+import { SecretProviderKind } from "@offgrid/contracts/settings";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

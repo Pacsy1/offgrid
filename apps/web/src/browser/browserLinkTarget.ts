@@ -1,13 +1,11 @@
-import {
-  AuthPreviewOperateScope,
-  type BrowserLinkTarget,
-  type ScopedThreadRef,
-} from "@offgrid/contracts";
+import { AuthPreviewOperateScope } from "@offgrid/contracts/auth";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
+import type { BrowserLinkTarget } from "@offgrid/contracts/settings";
 
 import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/useSettings";
 import { readEnvironmentScope } from "~/state/session";
 import { isPreviewAvailableFor } from "./previewRuntime";
-import { isWebUrl } from "./webUrl";
+import { isWebUrl } from "@offgrid/shared/url";
 
 export { isWebUrl };
 

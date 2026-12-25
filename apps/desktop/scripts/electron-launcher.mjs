@@ -18,7 +18,7 @@ const APP_BUNDLE_ID = isDevelopment
   ? `com.offgrid.offgrid.dev.${devBundleIdSuffix || "local"}`
   : "com.offgrid.offgrid";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["offgrid-dev"] : ["offgrid"];
-const LAUNCHER_VERSION = 20;
+const LAUNCHER_VERSION = 22;
 const productionMacIconPngPath = NodePath.join(repoRoot, "assets", "prod", "black-macos-1024.png");
 // oxlint-disable-next-line offgrid/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
 const hostPlatform = NodeOS.platform();
@@ -78,8 +78,8 @@ function setPlistJson(plistPath, key, value) {
   throw new Error(`Failed to update plist key "${key}" at ${plistPath}: ${details}`.trim());
 }
 
-function runChecked(command, args) {
-  const result = NodeChildProcess.spawnSync(command, args, { encoding: "utf8" });
+function runChecked(command, args, input) {
+  const result = NodeChildProcess.spawnSync(command, args, { encoding: "utf8", input });
   if (result.status === 0) {
     return;
   }
@@ -100,11 +100,12 @@ function shellSingleQuote(value) {
   return `'${value.replaceAll("'", "'\\''")}'`;
 }
 
-function makeDevelopmentEnvironmentScript(environment) {
+export function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
     ["OFFGRID_PORT", environment.OFFGRID_PORT],
     ["OFFGRID_HOME", environment.OFFGRID_HOME],
+    ["OFFGRID_DESKTOP_USER_DATA_DIR", environment.OFFGRID_DESKTOP_USER_DATA_DIR],
     ["OFFGRID_COMMIT_HASH", environment.OFFGRID_COMMIT_HASH],
     ["OFFGRID_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
   ].filter((entry) => typeof entry[1] === "string" && entry[1].trim().length > 0);
@@ -175,10 +176,9 @@ function registerMacLauncherBundle(appBundlePath) {
   }
 
   for (const scheme of APP_PROTOCOL_SCHEMES) {
-    runChecked("osascript", [
-      "-l",
-      "JavaScript",
-      "-e",
+    runChecked(
+      "osascript",
+      ["-l", "JavaScript", "-"],
       [
         'ObjC.import("CoreServices");',
         `const scheme = $.NSString.alloc.initWithUTF8String(${JSON.stringify(scheme)});`,
@@ -186,7 +186,7 @@ function registerMacLauncherBundle(appBundlePath) {
         "const status = $.LSSetDefaultHandlerForURLScheme(scheme, bundle);",
         "if (status !== 0) throw new Error(`LSSetDefaultHandlerForURLScheme failed: ${status}`);",
       ].join(" "),
-    ]);
+    );
   }
 }
 

@@ -1,4 +1,7 @@
-import type { ProviderUserInputAnswers, UserInputAttachments } from "@offgrid/contracts";
+import type {
+  ProviderUserInputAnswers,
+  UserInputAttachments,
+} from "@offgrid/contracts/providerPolicy";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

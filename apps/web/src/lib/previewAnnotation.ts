@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@offgrid/contracts";
+import type { PreviewAnnotationPayload } from "@offgrid/contracts/ipc";
 
 import { dataUrlToFile } from "./imageCompression";
 

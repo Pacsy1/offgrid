@@ -1,5 +1,6 @@
 import { expect, it } from "vite-plus/test";
-import { AuthMcpClientAccess, RuntimeMode } from "@offgrid/contracts";
+import { AuthMcpClientAccess } from "@offgrid/contracts/auth";
+import { RuntimeMode } from "@offgrid/contracts/providerPolicy";
 
 import {
   agentRedirectUrl,

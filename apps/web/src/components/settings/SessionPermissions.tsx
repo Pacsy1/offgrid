@@ -1,4 +1,5 @@
-import { type EnvironmentId, sessionGrantsScope } from "@offgrid/contracts";
+import { sessionGrantsScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,

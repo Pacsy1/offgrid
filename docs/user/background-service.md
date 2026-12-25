@@ -19,20 +19,15 @@ Install the `offgrid` CLI first ([Command line](./install.md#command-line)), the
 - Pairing codes are never written to logs; run `offgrid pair` or `offgrid up` on the host to connect a device.
 - `offgrid update` asks before restarting (pass `--yes` in scripts). Pin a version with `offgrid update 0.0.42`, switch tracks with `--channel nightly`, or downgrade with `--allow-downgrade`.
 
+## Use the desktop app on the same computer
+
+Only one server can use an Offgrid home at a time. If the service is already running when you open the desktop app, choose **Turn off and open**. This turns off **Settings → Environments → Local environment** and leaves the service running.
+
+If your projects don't appear, run `offgrid pair` and add the link in **Settings → Environments**. To go back to the app's own server, run `offgrid service uninstall`, then turn **Local environment** back on.
+
 ## Local network access
 
-A new service answers only on this machine. Other devices reach it through
-Offgrid Connect, or directly once you choose the local network in `offgrid up` (or run
-`offgrid up --lan`, which sets `OFFGRID_LAN=true` in `service.env`). It then listens on
-your local network and Tailscale addresses, so the desktop and mobile apps on
-the same network connect directly instead of through Offgrid Connect. It still does
-not answer on public addresses. Anyone on the same network can reach the port,
-so a pairing code is all that keeps them out. A hosted web app
-stays on Offgrid Connect, because browsers block plain HTTP from an HTTPS page.
-
-A service installed before `OFFGRID_LAN` existed keeps listening on the local
-network. `offgrid status` says so, and `offgrid up --no-lan` turns it off. Any
-`OFFGRID_HOST` value replaces this setting.
+To pair devices over your LAN or tailnet, run `offgrid up --lan` (sets `OFFGRID_LAN=true` in `service.env`), or `offgrid up --no-lan` to stop. `OFFGRID_HOST` overrides `OFFGRID_LAN`.
 
 ## Configure the service environment
 
@@ -49,10 +44,8 @@ OFFGRID_HOST=127.0.0.1
 ## Platform support
 
 - **Linux**: Requires systemd user services with lingering enabled so Offgrid starts at boot and survives logout.
-- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `offgrid` path in `~/Library/LaunchAgents/com.offgrid.offgrid.service.plist`.
+- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `offgrid` path in `~/Library/LaunchAgents/com.offgrid.offgrid.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
 - **Windows**: Runs windowless via Task Scheduler (`offgrid-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
-
-> Note: Signing out of Offgrid Connect does not stop or uninstall the background service.
 
 ## Keep the server responsive under memory pressure (Linux)
 
@@ -67,7 +60,8 @@ It previews system changes, asks for confirmation and `sudo`, and optionally pro
 When the host is in trouble, the sidebar (or a pill at the bottom of the thread
 list on mobile) says so: **Low on memory** (this can happen before
 memory runs out), **Almost out of disk space** (where Offgrid keeps its data and
-worktrees), or **Machine overloaded** (work waiting for a CPU or for the disk).
+worktrees), **Machine overloaded** (work waiting for a CPU), or **Disk I/O waits**
+(some tasks are waiting for disk reads or writes).
 A machine that is merely busy shows nothing. With several machines in trouble,
 one notice covers them all. On Linux the warning names the agents using the most
 memory or CPU, and you can force stop one there to free the machine for the
@@ -122,12 +116,19 @@ Downloads, it may need Full Disk Access for the `offgrid` executable listed in
 `ProgramArguments` in
 `~/Library/LaunchAgents/com.offgrid.offgrid.service.plist`.
 
-For failures after signing in to Offgrid Connect, see
-[connection troubleshooting](./offgrid-connect-troubleshooting.md).
-
 ## Reclaim database space
 
-Offgrid automatically prunes old internal history while keeping conversations. Older databases that still hold freed space show a **Reclaim** button in **Settings → Maintenance** when at least 1 GiB is reclaimable (pauses the server/agents during repair).
+Offgrid automatically prunes old internal history while keeping conversations. To keep large databases small, turn on **Settings → Labs → Delete old tool calls** on each machine. Once its database passes 1 GiB, Offgrid then permanently deletes tool calls, their output and reasoning that nobody has needed for a while:
+
+- **Subagents:** after 2 days without activity. The parent thread keeps the prompt and the answer.
+- **Other threads:** after 30 days without activity.
+- **Compacted threads:** 2 days after a compaction, long tool input and output from before it goes. The calls stay with the start and end of a long input, and commands keep the last 2,000 characters of their output.
+
+Messages, answers, plans, failed steps, checkpoints, rendered pages, side chats and anything a live fork still shows stay. Turning it off stops the deletion but does not bring anything back. The provider's own session files are separate and are not changed.
+
+With or without it, very long tool input and output is shortened when it is saved.
+
+Offgrid returns freed space to the disk in the background while you keep working. With 1 GiB or more to return, that takes minutes to a few hours. To get it back at once, use **Reclaim** in **Settings → Maintenance** on any client. Offgrid on that machine goes offline for a few minutes, and running agents stop. Databases from older versions never shrink on their own until you do this once.
 
 For manually started servers (or CLI use), stop any hand-started server or desktop app and run:
 

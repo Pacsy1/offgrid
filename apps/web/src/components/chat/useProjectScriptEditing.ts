@@ -1,15 +1,11 @@
-import { msg } from "gt-react";
+import { useMessages, msg } from "gt-react";
 import { thrownErrorMessage } from "@offgrid/client-runtime/errors";
-import { m } from "~/i18n/messages";
-import type {
-  KeybindingCommand,
-  ProjectId,
-  ProjectScript,
-  EnvironmentId,
-  ServerSettings,
-} from "@offgrid/contracts";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@offgrid/contracts";
-import type { UnifiedSettings } from "@offgrid/contracts/settings";
+
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@offgrid/contracts/auth";
+import type { ProjectId, EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { KeybindingCommand } from "@offgrid/contracts/keybindings";
+import type { ProjectScript } from "@offgrid/contracts/project";
+import type { ServerSettings, UnifiedSettings } from "@offgrid/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
@@ -19,7 +15,7 @@ import {
 import type { EnvironmentProject } from "@offgrid/client-runtime/state/shell";
 import { resolveProjectScripts } from "@offgrid/shared/projectScripts";
 import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
@@ -48,6 +44,7 @@ export function useProjectScriptEditing(input: {
   readonly project: EnvironmentProject | null;
   readonly settings: UnifiedSettings;
 }) {
+  const m = useMessages();
   const { environmentId, project } = input;
   const allProjects = useProjects();
   const queue = useRef<Promise<unknown>>(Promise.resolve());

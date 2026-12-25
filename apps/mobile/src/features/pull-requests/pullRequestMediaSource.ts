@@ -1,5 +1,6 @@
 import { sourceControlClients } from "@offgrid/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type EnvironmentId } from "@offgrid/contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@offgrid/contracts/assets";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 import type { AssetUrlState } from "../../state/asset-url-state";
 

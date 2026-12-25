@@ -2,8 +2,8 @@ import { managedRuntimeModeDenial } from "@offgrid/client-runtime/contract-label
 import {
   clampManagedRuntimeMode,
   type ManagedPolicySummary,
-  type RuntimeMode,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/managedPolicy";
+import type { RuntimeMode } from "@offgrid/contracts/providerPolicy";
 import { useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";
 

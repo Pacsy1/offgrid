@@ -1,12 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  type EnvironmentId,
-  PROVIDER_DISPLAY_NAMES,
-  type ProviderDriverKind,
-  type ProviderInstanceId,
-} from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@offgrid/contracts/model";
+import type { ProviderDriverKind, ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import { brandProviderInstanceEntries, deriveProviderInstanceEntries } from "~/providerInstances";
 import { serverEnvironment } from "~/state/server";

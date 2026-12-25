@@ -2,7 +2,7 @@ import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/orchestrationV2";
 import { boundedSnapshotProjection } from "@offgrid/shared/orchestrationV2BoundedSnapshot";
 
 import {
@@ -11,7 +11,9 @@ import {
 } from "./orchestrationV2Projection.ts";
 import {
   mergeOlderHistoryIntoProjection,
+  mergeOlderMessagesIntoProjection,
   mergeOlderSubagentsIntoProjection,
+  mergeRestoredHistoryMessagesIntoProjection,
 } from "./threadHistoryMerge.ts";
 
 /**
@@ -27,6 +29,9 @@ export interface ThreadStreamState {
   /** Where "Load earlier turns" continues, or null once the whole thread is loaded. */
   readonly historyCursor: string | null;
 }
+
+export const THREAD_SUBSCRIPTION_RETRY_DELAY = "250 millis";
+export const MAX_TEXT_DELTA_RESYNCS = 2;
 
 export const initialThreadStreamState: ThreadStreamState = {
   projection: null,
@@ -102,18 +107,24 @@ export function applyThreadHistoryPage(
   return prependThreadHistory(state, page, page.hasMoreHistory ? page.nextCursor : null);
 }
 
-/** Adds older timeline rows and their subagent records, with the cursor that follows them. */
+/** Adds older timeline rows, subagents, and messages, with the cursor that follows them. */
 export function prependThreadHistory(
   state: ThreadStreamState,
-  history: Pick<OrchestrationV2ThreadHistoryPage, "items" | "subagents">,
+  history: Pick<OrchestrationV2ThreadHistoryPage, "items" | "subagents" | "messages">,
   nextCursor: string | null,
 ): ThreadStreamState {
   if (state.projection === null) return state;
   return {
     ...state,
-    projection: mergeOlderSubagentsIntoProjection(
-      mergeOlderHistoryIntoProjection(state.projection, history.items),
-      history.subagents,
+    projection: mergeRestoredHistoryMessagesIntoProjection(
+      mergeOlderMessagesIntoProjection(
+        mergeOlderSubagentsIntoProjection(
+          mergeOlderHistoryIntoProjection(state.projection, history.items),
+          history.subagents,
+        ),
+        history.messages,
+      ),
+      history.items,
     ),
     historyCursor: nextCursor,
   };

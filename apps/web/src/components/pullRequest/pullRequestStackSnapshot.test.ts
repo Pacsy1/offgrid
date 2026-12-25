@@ -1,7 +1,8 @@
-import type { ThreadPullRequestLink } from "@offgrid/contracts";
-import { ProjectId } from "@offgrid/contracts";
+import { ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@offgrid/contracts/threadPullRequest";
 import { describe, expect, it } from "vite-plus/test";
-import { savedPullRequestStack, pullRequestStackView } from "./pullRequestStackSnapshot";
+import { savedPullRequestStack } from "@offgrid/client-runtime/pull-request-stack";
+import { pullRequestStackView } from "./pullRequestStackSnapshot";
 
 const reference = {
   projectId: ProjectId.make("project"),

@@ -1,4 +1,4 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@offgrid/contracts";
+import { ORCHESTRATION_V2_WS_METHODS } from "@offgrid/contracts/orchestrationV2";
 import { createOrchestrationEnvironmentAtoms } from "@offgrid/client-runtime/state/orchestration";
 import { createEnvironmentRpcCommand } from "@offgrid/client-runtime/state/runtime";
 

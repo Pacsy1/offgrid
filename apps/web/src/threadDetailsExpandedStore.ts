@@ -1,5 +1,5 @@
 import { scopedThreadKey } from "@offgrid/client-runtime/environment";
-import type { ScopedThreadRef } from "@offgrid/contracts";
+import type { ScopedThreadRef } from "@offgrid/contracts/environment";
 import { useSyncExternalStore } from "react";
 
 import { createMemoryStorage } from "./lib/storage";

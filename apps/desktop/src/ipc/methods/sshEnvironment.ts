@@ -5,8 +5,16 @@ import {
   type RemoteEnvironmentAuthError,
 } from "@offgrid/client-runtime/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@offgrid/client-runtime/environment";
+import { AuthAccessTokenResult, AuthSessionState } from "@offgrid/contracts/auth";
+import { ExecutionEnvironmentDescriptor } from "@offgrid/contracts/environment";
+import { EnvironmentScopeRequiredError } from "@offgrid/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
+  EnvironmentInternalError,
+  EnvironmentOperationForbiddenError,
+  EnvironmentRequestInvalidError,
+} from "@offgrid/contracts/environmentHttp";
+import {
   DesktopDiscoveredSshHostSchema,
   DesktopSshBearerBootstrapInputSchema,
   DesktopSshBearerRequestInputSchema,
@@ -16,14 +24,7 @@ import {
   DesktopSshHttpBaseUrlInputSchema,
   DesktopSshPasswordPromptCancelledType,
   DesktopSshPasswordPromptResolutionInputSchema,
-  ExecutionEnvironmentDescriptor,
-  EnvironmentInternalError,
-  EnvironmentOperationForbiddenError,
-  EnvironmentRequestInvalidError,
-  EnvironmentScopeRequiredError,
-  AuthAccessTokenResult,
-  AuthSessionState,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/ipc";
 import { SshHttpBridgeError } from "@offgrid/ssh/errors";
 import { resolveLoopbackSshHttpBaseUrl } from "@offgrid/ssh/tunnel";
 import * as Effect from "effect/Effect";

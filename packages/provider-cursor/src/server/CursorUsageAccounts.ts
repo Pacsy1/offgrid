@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@offgrid/contracts";
+import type { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import * as ProviderHost from "@offgrid/provider-core/server/ProviderHost";
 import type { ProviderUsageScan } from "@offgrid/provider-core/server/usage";
 import { writeFileStringAtomically } from "@offgrid/shared/atomicWrite";

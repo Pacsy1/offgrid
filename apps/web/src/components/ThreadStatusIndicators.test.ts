@@ -1,5 +1,6 @@
-import { SourceControlProviderKind } from "@offgrid/contracts";
-import { ProjectId, type VcsStatusResult } from "@offgrid/contracts";
+import { ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { VcsStatusResult } from "@offgrid/contracts/git";
+import { SourceControlProviderKind } from "@offgrid/contracts/sourceControl";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

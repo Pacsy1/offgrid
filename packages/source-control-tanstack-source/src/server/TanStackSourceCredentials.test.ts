@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { VcsProcessExitError } from "@offgrid/contracts";
+import { VcsProcessExitError } from "@offgrid/contracts/vcs";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import type * as SourceControlHost from "@offgrid/source-control-core/server/SourceControlHost";
 import * as TestSourceControlHost from "@offgrid/source-control-testing/TestSourceControlHost";

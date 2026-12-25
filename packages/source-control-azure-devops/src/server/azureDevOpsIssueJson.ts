@@ -16,7 +16,7 @@ import type {
   IssueReaction,
   IssueReactionContent,
   IssueState,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/issue";
 import { decodeJsonResult } from "@offgrid/shared/schemaJson";
 import type { TrackerIssueSummary } from "@offgrid/source-control-core/server/IssueTracker";
 

@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import { NonNegativeInt, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import { NonBlankString, NonNegativeInt, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
 
 export const HostPressureLevel = Schema.Literals(["none", "elevated", "severe"]);
 export type HostPressureLevel = typeof HostPressureLevel.Type;
@@ -45,6 +45,15 @@ export const HostPressure = Schema.Struct({
   diskFreeBytes: Schema.NullOr(NonNegativeInt),
   /** The largest agents by the resource under pressure; empty while memory and CPU are calm. */
   heaviestAgents: Schema.Array(HostPressureAgent),
+  /** Null when macOS reports pressure but Offgrid is below the alert threshold or cannot be measured. */
+  macOSMemory: Schema.optionalKey(
+    Schema.NullOr(
+      Schema.Struct({
+        since: NonNegativeInt,
+        agentBytes: Schema.NullOr(NonNegativeInt),
+      }),
+    ),
+  ),
   /** Older servers omit it. */
   severeSince: Schema.optionalKey(HostPressureSevereSince),
 });
@@ -72,21 +81,48 @@ export function severeHostPressureKinds(pressure: HostPressure): ReadonlyArray<H
   return HOST_PRESSURE_KINDS.filter((kind) => pressure[kind] === "severe");
 }
 
-/** What `heaviestAgents` is ranked by: the more pressured of memory and CPU, memory on a tie. */
-export function hostPressureRanking(pressure: HostPressure): "memory" | "cpu" {
+/** macOS only measures agent memory. Linux ranks by the higher pressure, memory on a tie. */
+export function hostPressureRanking(
+  pressure: Pick<HostPressure, "cpu" | "memory" | "macOSMemory">,
+): "memory" | "cpu" {
+  if (pressure.macOSMemory) return "memory";
   return HOST_PRESSURE_RANK[pressure.cpu] > HOST_PRESSURE_RANK[pressure.memory] ? "cpu" : "memory";
 }
 
-/** The thread's agent when it is among the heaviest while memory or CPU is severe. */
+/** macOS warns before critical pressure can suspend the whole app. */
+export function hostPressureWarningKinds(pressure: HostPressure): ReadonlyArray<HostPressureKind> {
+  const severe = severeHostPressureKinds(pressure);
+  if (pressure.macOSMemory === null) return severe.filter((kind) => kind !== "memory");
+  return pressure.macOSMemory && pressure.memory === "elevated" ? ["memory", ...severe] : severe;
+}
+
+/** The thread's agent when it is among the heaviest during a warning. */
 export function hostPressureCulprit(
   pressure: HostPressure | undefined,
   threadId: ThreadId,
 ): HostPressureAgent | null {
-  if (pressure === undefined || (pressure.memory !== "severe" && pressure.cpu !== "severe")) {
+  if (
+    pressure === undefined ||
+    (!pressure.macOSMemory && pressure.memory !== "severe" && pressure.cpu !== "severe")
+  ) {
     return null;
   }
   return pressure.heaviestAgents.find((agent) => agent.threadId === threadId) ?? null;
 }
+
+export const HostDiskSnapshot = Schema.Struct({
+  /** Mount point or drive root, such as `/`, `/work`, `/Volumes/External`, or `C:\`. */
+  mount: NonBlankString,
+  /** Volume label when distinct from the mount path, such as `Samsung T7` or `Windows`. */
+  label: Schema.optionalKey(TrimmedNonEmptyString),
+  freeBytes: NonNegativeInt,
+  totalBytes: NonNegativeInt,
+  /** True when Offgrid keeps its data or worktrees on this volume. */
+  isOffgridStorage: Schema.optionalKey(Schema.Boolean),
+  /** A Windows drive mounted in WSL can also hold the distro's virtual disk. */
+  isWslDrive: Schema.optionalKey(Schema.Boolean),
+});
+export type HostDiskSnapshot = typeof HostDiskSnapshot.Type;
 
 export const HostResourcesSnapshot = Schema.Struct({
   sampledAt: NonNegativeInt,
@@ -97,5 +133,7 @@ export const HostResourcesSnapshot = Schema.Struct({
   /** Absent from older servers. */
   diskFreeBytes: Schema.optionalKey(Schema.NullOr(NonNegativeInt)),
   diskTotalBytes: Schema.optionalKey(Schema.NullOr(NonNegativeInt)),
+  /** Mounted local storage volumes on the host; absent from older servers or when unreadable. */
+  disks: Schema.optionalKey(Schema.Array(HostDiskSnapshot)),
 });
 export type HostResourcesSnapshot = typeof HostResourcesSnapshot.Type;

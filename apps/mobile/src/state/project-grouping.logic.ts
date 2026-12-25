@@ -1,5 +1,5 @@
 import type { ProjectGroupingSettings } from "@offgrid/client-runtime/state/project-grouping";
-import type { SidebarProjectGroupingMode } from "@offgrid/contracts";
+import type { SidebarProjectGroupingMode } from "@offgrid/contracts/settings";
 
 import type { Preferences } from "../persistence/mobile-preferences";
 

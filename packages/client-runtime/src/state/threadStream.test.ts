@@ -2,16 +2,18 @@ import {
   EnvironmentId,
   EventId,
   MessageId,
-  ORCHESTRATION_V2_WS_METHODS,
   RunId,
   TurnItemId,
+} from "@offgrid/contracts/baseSchemas";
+import {
+  ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2SubscribeThreadInput,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
-  type ServerConfig,
-} from "@offgrid/contracts";
+} from "@offgrid/contracts/orchestrationV2";
+import type { ServerConfig } from "@offgrid/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -35,8 +37,12 @@ import type { RpcSession } from "../rpc/session.ts";
 import { v2Now, v2Projection, v2ThreadId } from "./orchestrationV2TestFixtures.ts";
 import * as ThreadSnapshotLoader from "./threadSnapshotHttp.ts";
 import { EMPTY_ENVIRONMENT_THREAD_STATE, type EnvironmentThreadState } from "./threadState.ts";
-import { applyThreadStreamItem, initialThreadStreamState } from "./threadStream.ts";
-import { makeEnvironmentThreadState } from "./threads.ts";
+import {
+  applyThreadHistoryPage,
+  applyThreadStreamItem,
+  initialThreadStreamState,
+} from "./threadStream.ts";
+import { makeEnvironmentThreadState } from "./environmentThreads.ts";
 
 const LATER = DateTime.makeUnsafe("2026-06-20T00:00:01.000Z");
 const MESSAGE_ID = MessageId.make("msg-stream-delta");
@@ -127,6 +133,71 @@ describe("applyThreadStreamItem text-delta", () => {
       occurredAt: LATER,
     });
     expect(mismatched).toBe(updated);
+  });
+
+  it("restores pruned messages via applyThreadHistoryPage without overwriting live records", () => {
+    const seeded = applyThreadStreamItem(initialThreadStreamState, {
+      kind: "snapshot",
+      snapshotSequence: 10,
+      historyCursor: "cursor-1",
+      hasMoreHistory: true,
+      projection: streamingProjection("Live final", false),
+    });
+    const earlierId = MessageId.make("msg-earlier");
+    const earlierItem: OrchestrationV2TurnItem = {
+      id: TurnItemId.make("item-earlier"),
+      type: "assistant_message",
+      threadId: v2ThreadId,
+      runId: RUN_ID,
+      nodeId: null,
+      providerThreadId: null,
+      providerTurnId: null,
+      nativeItemRef: null,
+      parentItemId: null,
+      ordinal: 0,
+      status: "completed",
+      title: null,
+      startedAt: v2Now,
+      completedAt: v2Now,
+      updatedAt: v2Now,
+      messageId: earlierId,
+      text: "Earlier pruned reply",
+      streaming: false,
+    };
+    const duplicateLiveItem: OrchestrationV2TurnItem = {
+      ...earlierItem,
+      id: ITEM_ID,
+      ordinal: 1,
+      messageId: MESSAGE_ID,
+      text: "Stale page copy",
+    };
+
+    const paged = applyThreadHistoryPage(seeded, "cursor-1", {
+      snapshotSequence: 10,
+      items: [
+        {
+          position: 0,
+          visibility: "local",
+          sourceThreadId: v2ThreadId,
+          sourceItemId: earlierItem.id,
+          item: earlierItem,
+        },
+        {
+          position: 1,
+          visibility: "local",
+          sourceThreadId: v2ThreadId,
+          sourceItemId: duplicateLiveItem.id,
+          item: duplicateLiveItem,
+        },
+      ],
+      nextCursor: null,
+      hasMoreHistory: false,
+    });
+
+    expect(paged.projection?.messages.map((message) => [message.id, message.text])).toEqual([
+      [earlierId, "Earlier pruned reply"],
+      [MESSAGE_ID, "Live final"],
+    ]);
   });
 });
 
@@ -241,6 +312,7 @@ describe("makeEnvironmentThreadState text-delta resync", () => {
             projection: streamingProjection(options?.initialText ?? "Hel"),
           }),
         saveThread: () => Effect.void,
+        saveThreadIfNewer: () => Effect.succeed(false),
         removeThread: () => Effect.void,
         loadServerConfig: () => Effect.succeedNone,
         saveServerConfig: () => Effect.void,

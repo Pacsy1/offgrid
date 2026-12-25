@@ -38,7 +38,7 @@ taken out, not just turned off:
 - **No reports about your agents.** Agents are never asked to file feedback about Offgrid on your
   behalf.
 - **No T3 Code servers.** Offgrid contacts nothing run by T3 Code. It runs no hosted service of its
-  own either, so Offgrid Connect and hosted links stay off unless you deploy your own.
+  own either: your devices talk straight to your machine over your local network or Tailscale.
 
 Because the code is gone rather than switched off, there is no setting to forget, no environment
 variable to export, and no update that can quietly turn it back on.
@@ -108,6 +108,8 @@ Offgrid then needs one coding agent that is installed and signed in. For example
 [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install
 [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
 [Provider setup](./docs/user/install.md#providers) has the steps for each agent.
+
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
 ### Command line
 

@@ -1,4 +1,4 @@
-import { MessageId, RunId } from "@offgrid/contracts";
+import { MessageId, RunId } from "@offgrid/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 import { observeTimelineRun } from "./timelineScrollAnchoring";
 

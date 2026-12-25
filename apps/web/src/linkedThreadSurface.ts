@@ -1,5 +1,5 @@
 import type { LinkedThreadTarget } from "@offgrid/client-runtime/linked-thread";
-import { EnvironmentId, ThreadId } from "@offgrid/contracts";
+import { EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
 
 /** A linked environment's thread as a right panel tab, read through `viaEnvironmentId`. */
 export type LinkedThreadSurface = {

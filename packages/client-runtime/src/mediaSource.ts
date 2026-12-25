@@ -1,4 +1,5 @@
-import type { AssetResource, ThreadId } from "@offgrid/contracts";
+import type { AssetResource } from "@offgrid/contracts/assets";
+import type { ThreadId } from "@offgrid/contracts/baseSchemas";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,

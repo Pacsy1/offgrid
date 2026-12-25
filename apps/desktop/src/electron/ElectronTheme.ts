@@ -1,4 +1,4 @@
-import { DesktopThemeSchema, type DesktopTheme } from "@offgrid/contracts";
+import { DesktopThemeSchema, type DesktopTheme } from "@offgrid/contracts/ipc";
 import * as HostProcess from "@offgrid/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

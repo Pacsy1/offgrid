@@ -4,7 +4,7 @@
 
 No. A harness turns an LLM into an agent (tools, execution loop, and results)—like Claude Code's Agent SDK or Codex App Server. Offgrid drives those harnesses through one fast interface; it does not work without at least one installed agent.
 
-Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Kiro, Pi, Muse Code, fx, or any [ACP agent](./providers-acp.md). See [Provider setup](./install.md#providers). (Longer read: [What is a harness?](https://t3.gg/blog/post/what-is-a-harness))
+Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot, or any [ACP agent](./providers-acp.md). See [Provider setup](./install.md#providers). (Longer read: [What is a harness?](https://t3.gg/blog/post/what-is-a-harness))
 
 ## Why use Offgrid instead of Claude Code or the Codex app?
 
@@ -19,15 +19,15 @@ Yes.
 
 ## How much does Offgrid cost?
 
-Nothing. There's no way to pay us to use Offgrid. You bring your own sub. The source code is free and open source (MIT). You still pay your provider like you already do. Offgrid runs no hosted service, so there is nothing else to pay for. Remote access works over your local network or Tailscale, or through an Offgrid Connect relay you deploy yourself. [Install](./install.md)
+Nothing. There's no way to pay us to use Offgrid. You bring your own sub. The source code is free and open source (MIT). You still pay your provider like you already do. Offgrid runs no hosted service, so there is nothing else to pay for. Remote access works over your local network or Tailscale. [Install](./install.md)
 
 ## Can I fork or redistribute Offgrid?
 
 Yes. Offgrid's source code is MIT licensed, so you can fork, modify, and redistribute it. Keep the copyright notices in [LICENSE](../../LICENSE), and give your fork its own name and icons so people can tell the projects apart. See [TRADEMARK.md](../../TRADEMARK.md).
 
-## Can I connect more than 3 machines with Offgrid Connect?
+## How many machines can I connect?
 
-Each Offgrid Connect account links up to 3 machines by default. Whoever runs the relay can raise an account's limit in the relay database. Pairing over your local network or Tailscale has no limit.
+As many as you like. Pairing over your local network or Tailscale has no limit.
 
 ## Why is my Claude 5-hour limit draining so fast?
 
@@ -35,15 +35,15 @@ Since v0.1.7, Claude in Offgrid drains your 5-hour limit at the same rate as Cla
 
 ## How do I use Offgrid remotely?
 
-Your agents run wherever Offgrid runs: your desktop, a server, a VPS. You connect to it from anywhere. I do this constantly. Less than 5% of my prompts run on my laptop. Run `offgrid up` on that machine and you get really good remote support. Pair over your local network or Tailscale, and open the server's address in a browser to use the web client. Offgrid runs no hosted service, so Offgrid Connect needs a relay you deploy yourself. [Remote access](./remote-access.md)
+Your agents run wherever Offgrid runs: your desktop, a server, a VPS. You connect to it from anywhere. I do this constantly. Less than 5% of my prompts run on my laptop. Run `offgrid up` on that machine and you get really good remote support. Pair over your local network or Tailscale, and open the server's address in a browser to use the web client. [Remote access](./remote-access.md)
 
 ## How do I use Offgrid on my phone?
 
 Offgrid has no app in the App Store or Google Play yet. You can build the mobile app from `apps/mobile` and connect it to your computer with a pairing link. The phone is a remote. Your computer does the work and needs to stay on. [Mobile setup](./install.md#mobile-app) · [Remote access](./remote-access.md)
 
-## Why does Offgrid Connect keep disconnecting?
+## Why does my remote machine keep disconnecting?
 
-Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. See [Offgrid Connect troubleshooting](./offgrid-connect-troubleshooting.md). Tailscale also works great as a direct fallback.
+Open **Settings → Environments**, select the machine, and choose **Details**: the first failed check identifies the cause. The host has to stay awake and running.
 
 ## Will I get banned for using my subscription?
 
@@ -67,7 +67,7 @@ No. There are no Offgrid servers. Your code and prompts go from your machine to 
 
 ## Worktrees are eating my disk. How do I clean them up?
 
-Enable automatic cleanup or run **Delete now** in **Settings → Worktrees → Cleanup**. See [Storage cleanup](./project-settings.md#storage-cleanup).
+Enable automatic cleanup in **Settings → Worktrees → Cleanup**, or run **Delete now** in **Settings → Maintenance → Cleanup**. See [Storage cleanup](./project-settings.md#storage-cleanup).
 
 ## Is there voice input?
 

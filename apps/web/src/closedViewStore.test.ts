@@ -1,10 +1,7 @@
 import { scopeThreadRef } from "@offgrid/client-runtime/environment";
-import {
-  type EnvironmentId,
-  INCOGNITO_BROWSER_PROFILE_ID,
-  type PreviewSessionSnapshot,
-  ThreadId,
-} from "@offgrid/contracts";
+import { type EnvironmentId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@offgrid/contracts/browserProfile";
+import type { PreviewSessionSnapshot } from "@offgrid/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { type ClosedViewEntry, useClosedViewStore } from "./closedViewStore";

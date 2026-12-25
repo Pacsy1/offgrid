@@ -1,7 +1,7 @@
 import { DiffHunksRenderer, hydratePartialDiff, type FileDiffMetadata } from "@pierre/diffs";
 import { excerptRows, fileDiffRows, rowsToPatch } from "@offgrid/client-runtime/review-guide-tour";
-import { EnvironmentId } from "@offgrid/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it } from "vite-plus/test";
 
 import { createGitDiffFileContentsLoader } from "~/lib/diffFileContents";

@@ -1,8 +1,6 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  type ScopedProjectRef,
-  type OffgridProjectFile,
-} from "@offgrid/contracts";
+import type { ScopedProjectRef } from "@offgrid/contracts/environment";
+import { DEFAULT_SERVER_SETTINGS } from "@offgrid/contracts/settings";
+import type { OffgridProjectFile } from "@offgrid/contracts/offgridProjectFile";
 import { resolveNewThreadEnvMode, resolveProjectSettings } from "@offgrid/shared/projectSettings";
 
 import type { DraftSessionState } from "../composerDraftStore";

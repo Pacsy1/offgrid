@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingInput } from "@offgrid/contracts";
+import type { DesktopPreviewRecordingInput } from "@offgrid/contracts/ipc";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
 

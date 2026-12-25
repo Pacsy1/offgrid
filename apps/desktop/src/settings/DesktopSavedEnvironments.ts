@@ -1,4 +1,5 @@
-import { EnvironmentId, type PersistedSavedEnvironmentRecord } from "@offgrid/contracts";
+import { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { PersistedSavedEnvironmentRecord } from "@offgrid/contracts/ipc";
 import { fromLenientJson } from "@offgrid/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

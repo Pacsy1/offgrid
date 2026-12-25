@@ -1,4 +1,5 @@
-import { CommandId, ProviderInstanceId, ThreadId } from "@offgrid/contracts";
+import { CommandId, ThreadId } from "@offgrid/contracts/baseSchemas";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

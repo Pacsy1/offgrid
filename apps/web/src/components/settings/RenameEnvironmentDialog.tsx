@@ -1,9 +1,7 @@
-import {
-  AuthSettingsWriteScope,
-  ENVIRONMENT_NAME_MAX_LENGTH,
-  type EnvironmentId,
-  type ServerConfig,
-} from "@offgrid/contracts";
+import { AuthSettingsWriteScope } from "@offgrid/contracts/auth";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import { ENVIRONMENT_NAME_MAX_LENGTH } from "@offgrid/contracts/environment";
+import type { ServerConfig } from "@offgrid/contracts/server";
 import { useRef, useState } from "react";
 import { T, useGT } from "gt-react";
 

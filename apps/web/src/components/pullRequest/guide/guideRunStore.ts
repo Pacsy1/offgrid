@@ -1,4 +1,5 @@
-import type { EnvironmentId, PullRequestRef } from "@offgrid/contracts";
+import type { EnvironmentId } from "@offgrid/contracts/baseSchemas";
+import type { PullRequestRef } from "@offgrid/contracts/pullRequest";
 import { create } from "zustand";
 
 import type { PullRequestDetailTab } from "~/rightPanelStore";

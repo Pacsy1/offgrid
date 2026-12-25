@@ -1,4 +1,4 @@
-import type { PullRequestState } from "@offgrid/contracts";
+import type { PullRequestState } from "@offgrid/contracts/pullRequest";
 
 interface ObservedPullRequest {
   readonly state: PullRequestState;

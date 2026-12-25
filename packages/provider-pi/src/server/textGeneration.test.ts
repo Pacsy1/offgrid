@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@offgrid/contracts";
+import { ProviderInstanceId } from "@offgrid/contracts/providerInstance";
 import { createModelSelection } from "@offgrid/shared/model";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

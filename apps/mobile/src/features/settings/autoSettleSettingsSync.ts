@@ -1,4 +1,5 @@
-import type { EnvironmentId, ProjectId, ServerSettings } from "@offgrid/contracts";
+import type { EnvironmentId, ProjectId } from "@offgrid/contracts/baseSchemas";
+import type { ServerSettings } from "@offgrid/contracts/settings";
 
 export type AutoSettleSettings = Pick<
   ServerSettings,

@@ -2,12 +2,10 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import {
-  NonNegativeInt,
-  ProviderDriverKind,
-  settingsSecretLiteral,
-  TextGenerationError,
-} from "@offgrid/contracts";
+import { NonNegativeInt } from "@offgrid/contracts/baseSchemas";
+import { TextGenerationError } from "@offgrid/contracts/git";
+import { ProviderDriverKind } from "@offgrid/contracts/providerInstance";
+import { settingsSecretLiteral } from "@offgrid/contracts/settingsSecretValue";
 import { brokenVersionDetail } from "@offgrid/provider-core/server/compatibility";
 import type { OpenCodeSettings } from "../settings.ts";
 import { getModelSelectionStringOptionValue } from "@offgrid/shared/model";
@@ -221,7 +219,7 @@ export const makeOpenCodeTextGeneration = Effect.fn("makeOpenCodeTextGeneration"
         if (broken !== undefined) {
           return yield* new TextGenerationError({ operation: input.operation, detail: broken });
         }
-        const client = openCodeRuntime.createOpenCodeSdkClient({
+        const client = yield* openCodeRuntime.createOpenCodeSdkClient({
           baseUrl: server.url,
           directory: input.cwd,
           ...(server.serverPassword !== undefined ? { serverPassword: server.serverPassword } : {}),
