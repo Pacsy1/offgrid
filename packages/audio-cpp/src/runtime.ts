@@ -1,5 +1,5 @@
 /** A release of github.com/pingdotgg/audio.cpp, whose `Offgrid release` workflow builds these libraries. */
-export const AUDIO_CPP_VERSION = "offgrid-2026.12.19-signed";
+export const AUDIO_CPP_VERSION = "t3-2026.12.19-signed";
 
 export type AudioCppRuntime = {
   readonly filename: string;

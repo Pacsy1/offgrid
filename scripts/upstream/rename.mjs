@@ -22,6 +22,7 @@ const PROTECT = [
   /(?:pingdotgg|t3tools)\/t3code\b/gi,
   /t3dotgg/g,
   /[0-9]-t3.[0-9]+/g, // version tags baked into vendored tarballs
+  /\bt3-20\d\d\.\d+\.\d+/g, // release tags of pingdotgg/audio.cpp, which the app downloads from
   /\bt3tools\.com\b/g,
   /\bt3coderelay\.com\b/g,
   /\b(?:apps\.apple\.com|play\.google\.com)\/[^\s"'`)<>]*/g,
