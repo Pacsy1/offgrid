@@ -192,7 +192,8 @@ jobs:
           # tsdown caches target Node binaries under %LOCALAPPDATA%\tsdown\Caches on Windows.
           dest="$(cygpath -u "$LOCALAPPDATA")/tsdown/Caches/node/v$version/win-${{ matrix.arch }}"
           mkdir -p "$dest"
-          unzip -p "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
+          # The runner images no longer ship unzip; Windows' own tar reads zip files.
+          "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xOf "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
 
       - name: Build CLI single-executable
         if: matrix.cli
